@@ -1,0 +1,33 @@
+---
+title: "C'est à votre banque de plafonner les dépenses de l'agent"
+date: "2026-11-29"
+description: "Un essai britannique de commande de pizzas a inscrit le plafond de dépenses dans un mandat bancaire. L'agent peut lancer le paiement, la banque garde la main sur les limites."
+tags: ["Agents IA", "Produits IA", "Paiements", "Open Banking", "Régulation"]
+draft: false
+---
+
+## La version courte
+
+Un agent IA a commandé neuf mini-pizzas margherita. La décision qui mérite qu'on s'y attarde s'est prise dans l'application bancaire.
+
+Lors d'un essai britannique annoncé le 27 novembre, Papa Johns a utilisé le paiement par compte bancaire de TrueLayer pour permettre à son agent de lancer un paiement depuis un compte lié. Le client a confirmé la commande. La banque a contrôlé le paiement selon un mandat fixant des plafonds par opération et par mois. L'agent n'a jamais eu besoin du mot de passe bancaire du client. [Annonce de TrueLayer](https://truelayer.com/newsroom/announcements/papa-johns-truelayer-agentic-pay-by-bank/) · [Reportage du Guardian](https://www.theguardian.com/business/2026/nov/27/ai-agent-cardless-transaction-pizza-papa-john-uk-fca-truelayer)
+
+L'essai est modeste, et il répond bien à une question précise. Si l'agent demande à dépenser trop, qui peut effectivement bloquer le paiement ?
+
+## La limite doit s'appliquer au moment de payer
+
+Selon TrueLayer, le client établit le mandat dans l'application de sa banque. La banque vérifie chaque paiement au regard du mandat, que le client peut révoquer auprès du commerçant ou depuis l'application bancaire. L'essai s'appuie sur les API de paiements récurrents variables, qui permettent de payer des montants différents dans les limites convenues. [Les contrôles du pilote, selon TrueLayer](https://truelayer.com/newsroom/announcements/papa-johns-truelayer-agentic-pay-by-bank/)
+
+Écrire « ne dépense pas plus de 30 £ » dans le chat et fixer un plafond de 30 £ auprès de sa banque, ce sont deux gestes qui se ressemblent. Dans le second cas, le modèle peut toujours mal comprendre la consigne et demander un paiement. La banque qui déplace l'argent dispose de sa propre règle pour le refuser.
+
+On a déjà parlé ici des commerçants qui choisissent quels agents peuvent entrer dans leur boutique. Dans cet essai, l'agent est celui de Papa Johns. La question de l'accès était donc réglée. Ce qui change, c'est que le commerçant peut s'appuyer sur une autorisation que le client peut retirer. [The Debrief sur l'accord du commerçant](/fr/posts/amazon-says-your-ai-agent-is-not-you)
+
+## Il faut encore un reçu pour la commande
+
+La banque peut contrôler le montant et le bénéficiaire. Elle ne sait pas si l'agent a choisi les bonnes pizzas, envoyé deux commandes ou repris la mauvaise adresse. C'est au commerçant et à l'agent de gérer ces cas ensemble.
+
+Je testerais ce parcours en coupant la connexion juste après la demande de paiement. Avant de réessayer, l'agent sait-il si le premier paiement a abouti ? Le service client peut-il relier l'accord du client à la commande et à l'opération bancaire ? L'API de TrueLayer prévoit des requêtes idempotentes, ce qui permet au logiciel de renvoyer une même demande sans créer de deuxième paiement. Encore faut-il que le système de commande sache qu'il s'agit du même achat. [Documentation de paiement de TrueLayer](https://docs.truelayer.com/docs/sign-your-payments-requests)
+
+La transaction a eu lieu dans le cadre du programme d'expérimentation de la Financial Conduct Authority britannique. Le régulateur précise que la participation permet de tester un service et ne vaut ni approbation ni recommandation. Une commande confirmée laisse encore de quoi travailler sur la couverture bancaire, les remboursements et les litiges. [Programme Supercharged Sandbox de la FCA](https://www.fca.org.uk/firms/innovation/supercharged-sandbox)
+
+Je commencerais par choisir le commerçant, fixer le plafond dans mon application bancaire et vérifier que je peux y révoquer le mandat. Une fois la commande vérifiée, l'agent peut s'occuper du reste.

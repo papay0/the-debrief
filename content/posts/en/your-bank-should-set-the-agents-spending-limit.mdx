@@ -1,0 +1,33 @@
+---
+title: "Your Bank Should Set the Agent's Spending Limit"
+date: "2026-11-29"
+description: "A UK pizza pilot put the spending limit in a bank mandate. That's a concrete design for letting AI initiate payments while keeping control of the money outside the chat."
+tags: ["AI Agents", "AI Products", "Payments", "Open Banking", "Regulation"]
+draft: false
+---
+
+## The Short Version
+
+An AI agent ordered nine mini margherita pizzas. The decision worth looking at happened in the banking app.
+
+In a UK pilot announced on November 27, Papa Johns used TrueLayer's Pay by Bank to let its checkout agent initiate a payment from a linked bank account. The customer confirmed the pizza order. The bank enforced a mandate with limits on how much could be spent per transaction and per month. The agent never needed the customer's bank password. [TrueLayer announcement](https://truelayer.com/newsroom/announcements/papa-johns-truelayer-agentic-pay-by-bank/) · [The Guardian's reporting](https://www.theguardian.com/business/2026/nov/27/ai-agent-cardless-transaction-pizza-papa-john-uk-fca-truelayer)
+
+That's a small pilot with a good answer to a specific question. If an agent asks to spend too much, who can actually stop the payment?
+
+## Put the spending rule where the money moves
+
+TrueLayer says the customer sets up the mandate in the bank app. The bank checks each payment against the mandate, and the customer can revoke it through the merchant or the bank app. The pilot used variable recurring payment APIs, which allow payments of different amounts within the agreed limits. [TrueLayer on the pilot's controls](https://truelayer.com/newsroom/announcements/papa-johns-truelayer-agentic-pay-by-bank/)
+
+Think about the difference between writing “don't spend more than £30” in a chat and setting a £30 ceiling with your bank. In the second case, a bad interpretation by the model can still produce a payment request. The institution moving the money has a separate rule it can enforce.
+
+We've written before about merchants deciding which agents they let into their stores. Papa Johns ran the agent in this test, so that question was already settled. The new piece is a permission the retailer's checkout can use and the customer can take away. [The Debrief on merchant consent](/en/posts/amazon-says-your-ai-agent-is-not-you)
+
+## The order still needs a receipt
+
+A bank can enforce the amount and the recipient. It can't tell whether the agent picked the right pizzas, put two orders through, or used the wrong delivery address. Those are questions the merchant and agent need to handle together.
+
+My test for this checkout would be a dropped connection right after the payment request. Before the agent tries again, can it tell whether the first payment succeeded? Can support match the customer's approval to the order and the bank transaction? TrueLayer's payment API documents idempotent retries, which let software resend the same request without creating another payment. The checkout still needs to recognize that it is retrying the same purchase. [TrueLayer payment documentation](https://docs.truelayer.com/docs/sign-your-payments-requests)
+
+The transaction took place in the UK's Financial Conduct Authority sandbox. The regulator describes participation as a chance to test, and explicitly separates it from product approval or endorsement. A confirmed pizza order leaves plenty to learn about wider bank coverage, refunds, and disputes. [FCA Supercharged Sandbox](https://www.fca.org.uk/firms/innovation/supercharged-sandbox)
+
+I'd start by choosing the merchant, setting a limit in my bank app, and making sure I can turn off the mandate there too. The agent can take it from there once I've checked the order.

@@ -1,0 +1,33 @@
+---
+title: "Un agent peut rester lent même quand ses tokens défilent"
+date: "2026-11-29"
+description: "DFly2 permet à un modèle auxiliaire de réutiliser le cache d'attention du modèle principal. Chez Tencent, un décodage 3,82 fois plus rapide n'accélère une requête que d'un facteur 1,25."
+tags: ["Infrastructure IA", "Agents IA", "Inférence", "Open Source", "Tencent", "Outils développeurs"]
+draft: false
+---
+
+## La version courte
+
+Sur un test d'agents, Tencent a multiplié par 3,82 la vitesse de décodage de DeepSeek-V4.1-Flash.
+
+Sur la requête entière, le gain tombe à 1,25.
+
+Les deux chiffres figurent sur la même ligne du même tableau. C'est cette ligne que je mettrais à côté des graphiques en tokens par seconde quand une équipe doit choisir où faire tourner ses agents. [Rapport technique de DFly2, tableau 9](https://arxiv.org/html/2611.34776v1#S5.T9)
+
+Le 26 novembre, l'équipe infrastructure de Tencent Hunyuan a publié le code d'entraînement de DFly2, son rapport et les poids des modèles auxiliaires pour Hy4 flash, DeepSeek-V4.1-Flash et GLM-5.3-Flash. L'idée est d'accélérer l'inférence en réutilisant des calculs que ces modèles font déjà sur les longues requêtes. Les équipes qui les hébergent peuvent désormais tester le gain sur leurs propres charges. [Publication et poids sur AngelSpec](https://github.com/Tencent/AngelSpec#latest-news)
+
+## Le petit modèle peut réutiliser ce qui coûte cher
+
+Le décodage spéculatif confie une tâche à un petit modèle. Il propose plusieurs tokens à la fois, que le modèle principal vérifie en un seul passage. C'est toujours ce dernier qui détermine les tokens renvoyés. Le gain vient du nombre de tokens validés à chaque passage dans le modèle le plus coûteux.
+
+La proposition a elle aussi un coût. Certains modèles auxiliaires conservent leur propre cache KV, qui stocke l'état d'attention des tokens déjà traités. Quand le prompt est long, remplir ce deuxième cache ajoute du travail avant le premier token de réponse. Le garder en mémoire laisse moins de place aux autres requêtes. Se limiter aux derniers tokens économise de la mémoire, au risque de passer à côté d'une consigne ou d'une définition de code donnée bien plus tôt.
+
+DFly2 lit le cache du modèle principal et reprend les positions déjà sélectionnées par son attention parcimonieuse, en plus des tokens récents. Une ancienne définition peut donc encore servir si le modèle principal la sélectionne, sans que l'auxiliaire conserve sa propre copie de tout l'historique. Pour DeepSeek-V4.1-Flash, Tencent estime qu'un auxiliaire de trois couches avec son propre cache augmente d'environ 76 % la mémoire de cache par token qui croît avec le contexte. Ce chiffre se rapporte au cache, qui n'est qu'une partie de la mémoire GPU utilisée. [Rapport technique de DFly2, sections 3 et 4](https://arxiv.org/html/2611.34776v1#S3)
+
+## Chronométrez la requête que vous servez
+
+Le résultat le plus instructif du rapport montre ce qu'il advient d'un décodeur rapide quand le traitement initial du prompt coûte cher. Sur le même test d'agents avec DeepSeek, DFlash et son cache complet décodent 3,46 fois plus vite que le modèle seul. Pourtant, la vitesse sur la requête entière tombe à 0,69 fois celle du modèle seul. Le surcoût au départ a mangé le gain. DFly2 atteint un facteur de 1,25 sur ce test, et de 2,13 sur le test de développement logiciel à 64 000 tokens avec le même modèle. La moyenne des quatre tests d'agents s'établit à 1,50. Les auteurs ont réalisé ces mesures avec une seule requête à la fois et un décodage glouton. Leur mesure de bout en bout couvre le traitement du prompt et la génération. [Rapport technique de DFly2, section 5.3](https://arxiv.org/html/2611.34776v1#S5.SS3)
+
+Un agent de code peut reperdre ce temps à attendre les tests, à lire le résultat d'un outil ou à patienter dans la file d'inférence. C'est pour ça que je rejouerais des requêtes avec les longueurs de contexte et les taux de réutilisation du cache observés en production. À charge égale, comparez le délai avant le premier token et le temps total. Puis lancez la tâche complète pour voir ce qu'il reste du gain après les appels d'outils et les nouvelles tentatives.
+
+Pour l'équipe qui héberge le modèle, la question est de savoir combien de longues requêtes passent sur le même matériel avec une latence acceptable. Pour l'équipe qui construit l'agent, la question est de savoir combien de temps l'utilisateur récupère. Un test de décodage aide à expliquer les deux réponses. Il reste à chronométrer le travail.
