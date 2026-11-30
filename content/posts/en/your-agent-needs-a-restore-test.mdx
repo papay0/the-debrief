@@ -1,0 +1,35 @@
+---
+title: "Your Agent Needs a Restore Test"
+date: "2026-11-30"
+description: "OpenAI scheduled Agent Builder, hosted Evals, and reusable prompt objects for retirement on the same day. The migration exposes what an agent backup has to preserve, from tool permissions to the tests that prove they still work."
+tags: ["AI Agents", "OpenAI", "Developer Tools", "Evaluations", "Software Engineering"]
+draft: false
+---
+
+## The Short Version
+
+Imagine your support widget loads just fine this morning. The customer types a question. The first thing that fails is the workflow ID behind the chat box.
+
+That's a plausible failure for teams that left ChatKit connected to an OpenAI Agent Builder workflow. OpenAI set November 30 as the retirement date for Agent Builder, its hosted Evals product, and the reusable prompt objects API, with notice in June. ChatKit remains available, and the current deprecations table still labels Evals read-only. The table gives the scheduled date. It doesn't show which endpoints have already stopped responding. [OpenAI deprecations](https://developers.openai.com/api/docs/deprecations#feature-and-endpoint-deprecations) · [AgentKit wind-down notice](https://openai.com/index/introducing-agentkit/)
+
+Losing a workflow on the same date as the tests used to check it is the part worth remembering. A copy of the workflow lets you start rebuilding. A copy of the tests lets you tell when you're done.
+
+## A workflow export is a starting point
+
+OpenAI's migration guide points to Python or TypeScript export for the Agents SDK and to rebuilding in ChatGPT Workspace Agents for teams working inside ChatGPT. The guide flags control flow, triggers, tools, authentication, and permissions as things to review or recreate. A chat frontend that references a hosted workflow needs a working replacement backend. [Agent Builder migration guide](https://developers.openai.com/api/docs/guides/agent-builder/migrate-from-agent-builder)
+
+Take a support agent that drafts a refund and waits for a supervisor to confirm it. The export may give you the prompt and the tool call. You still have to know where approval was enforced, what happened when the supervisor said no, and whether a timed-out request could run twice.
+
+Ask the rebuilt agent a friendly question and it will probably look familiar. Try a declined refund or a tool timeout. That's where you find out how much of the old product was hiding in its configuration.
+
+## Keep the evidence with the workflow
+
+For Evals, OpenAI's cookbook describes manually recreating an evaluation in Promptfoo from its inputs, prompts, and scoring criteria. For reusable prompt objects, OpenAI recommends moving the prompt content into application code. Update the references that used a hosted prompt ID and keep the version and settings you actually deployed. [Evals migration cookbook](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo) · [Prompt migration guide](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object)
+
+I'd keep a small set of production-shaped cases under the team's control. For the refund agent, that means fixtures for approval, rejection, timeout, and duplicate requests, with expected tool calls as well as expected user-facing responses. Save the criteria and a baseline result with the workflow revision. Then make the migrated agent run against the same cases with test accounts and tools.
+
+## Try restoring it before you have to
+
+Managed builders earn their keep when you need a prototype in an afternoon. I'd ask for a restore test before putting one on the critical path. Can someone on the team start from the files we control, get the workflow running in a fresh environment, and prove the same approvals and failure paths still work?
+
+The right time to try that is while you can still ask the old system what it did.

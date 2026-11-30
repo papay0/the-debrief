@@ -1,0 +1,35 @@
+---
+title: "Votre agent a besoin d'un test de restauration"
+date: "2026-11-30"
+description: "OpenAI a prévu de retirer le même jour Agent Builder, Evals et ses prompts réutilisables hébergés. Cette migration montre ce qu'une sauvegarde d'agent doit garder, des permissions aux tests qui permettent de les vérifier."
+tags: ["Agents IA", "OpenAI", "Outils développeurs", "Évaluations", "Génie logiciel"]
+draft: false
+---
+
+## La version courte
+
+Imaginez que votre fenêtre de support s'ouvre normalement ce matin. Le client tape sa question. Le premier problème vient de l'identifiant du workflow derrière la fenêtre de chat.
+
+C'est un scénario plausible pour les équipes dont ChatKit pointe encore vers un workflow d'Agent Builder. OpenAI a annoncé en juin le retrait d'Agent Builder, de son service Evals et de l'API de prompts réutilisables pour le 30 novembre. ChatKit reste disponible, et le tableau des retraits affiche encore Evals en lecture seule. Ce tableau donne la date prévue, sans indiquer quelles interfaces ont déjà cessé de répondre. [Calendrier des retraits d'OpenAI](https://developers.openai.com/api/docs/deprecations#feature-and-endpoint-deprecations) · [Annonce du retrait dans AgentKit](https://openai.com/index/introducing-agentkit/)
+
+Ce qui mérite qu'on s'y arrête, c'est de perdre le workflow le même jour que les tests qui servaient à le vérifier. Une copie du workflow permet de commencer à le reconstruire. Une copie des tests permet de savoir quand on a fini.
+
+## L'export du workflow est un point de départ
+
+Le guide d'OpenAI propose un export Python ou TypeScript pour l'Agents SDK. Il propose aussi de recréer l'agent dans ChatGPT Workspace Agents pour les équipes qui travaillent dans ChatGPT. Le guide invite à vérifier ou à reconstituer les embranchements, les déclencheurs, les outils, l'authentification et les permissions. Si le chat pointe vers un workflow hébergé, il lui faut un nouveau service derrière. [Guide de migration d'Agent Builder](https://developers.openai.com/api/docs/guides/agent-builder/migrate-from-agent-builder)
+
+Prenons un agent de support qui prépare un remboursement et attend l'accord d'un responsable. L'export vous donnera peut-être le prompt et l'appel d'outil. Il faut encore savoir où la validation était imposée, ce qui se passait en cas de refus et si une requête qui expirait pouvait être exécutée deux fois.
+
+Posez une question facile à l'agent reconstruit et vous aurez probablement l'impression de le reconnaître. Simulez un remboursement refusé ou un outil qui ne répond plus. C'est là qu'on découvre tout ce que l'ancien produit devait à sa configuration.
+
+## Gardez les preuves avec le workflow
+
+Pour Evals, OpenAI explique comment recréer une évaluation à la main dans Promptfoo à partir de ses données d'entrée, de ses prompts et de ses critères de notation. Pour les prompts réutilisables, l'entreprise recommande de remettre le texte dans le code de l'application. Remplacez les références aux identifiants de prompts hébergés et conservez la version et les réglages qui tournaient en production. [Guide de migration vers Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo) · [Guide de migration des prompts](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object)
+
+Je garderais sous le contrôle de l'équipe quelques cas proches de la production. Pour les remboursements, je couvrirais l'accord, le refus, l'expiration d'une requête et les doublons, en précisant les appels d'outils et les réponses attendus. Je conserverais les critères et un résultat de référence avec la version du workflow. Puis je rejouerais les mêmes cas sur le nouvel agent avec des comptes et outils de test.
+
+## Essayez de restaurer l'agent avant d'en avoir besoin
+
+Un outil hébergé vaut le coup quand il faut sortir un prototype en une après-midi. Avant de lui confier un parcours critique, je ferais un test de restauration. Quelqu'un dans l'équipe peut-il repartir des fichiers qu'on maîtrise, relancer le workflow dans un environnement neuf et vérifier que les mêmes validations et les mêmes cas d'erreur tiennent encore ?
+
+Le bon moment pour essayer, c'est quand on peut encore demander à l'ancien système ce qu'il faisait.
