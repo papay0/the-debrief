@@ -1,0 +1,23 @@
+---
+title: "The Transcript Can't See the Video"
+date: "2026-12-01"
+description: "Mistral's Clipstral lets a text query find matching video clips. For footage search, the first product decision is how much of a scene to put in each result."
+tags: ["Mistral", "AI Models", "Search", "Video", "Open Source"]
+draft: false
+---
+
+## The Short Version
+
+Someone drops a small part during an assembly demo, picks it up, and keeps talking. Try finding that moment by searching the transcript.
+
+Mistral's Clipstral, released November 30, gives a search engine another place to look. It represents a photo, a short video clip, or a piece of multilingual text as a vector in the same space. A search for “the operator drops a screw” can rank clips by how closely their images and motion match the words. Mistral released the 1.24-billion-parameter model's weights and inference code under Apache 2.0. [Mistral's announcement](https://mistral.ai/news/mistral-multimodal-embed/) · [Model card](https://huggingface.co/mistralai/mistral-multimodal-embed-1B)
+
+## Decide what a result should contain
+
+Clipstral makes one embedding per clip, and Mistral used 16 frames per clip for training and evaluation. If you spread those frames across a long recording, a short event can fall between samples. If you crop the clip too tightly, you might catch the screw on the floor and miss who dropped it. The model card scopes this release to natural images and video and suggests segmenting or sampling more frames for longer footage. [Model card and scope](https://huggingface.co/mistralai/mistral-multimodal-embed-1B#scope)
+
+I'd index timestamped clips and keep the transcript as a second way in. Someone looking for the exact part number said out loud can use text. Someone looking for an action can search what the camera saw. Both paths should take the viewer to the source and the moment that matched.
+
+## Test whether people can find the moment
+
+Mistral reports a video retrieval score of 64.0% recall at rank one, averaged across benchmarks and both search directions, using each model's best tested resolution and input transform. That's ahead of the models up to four billion parameters in its comparison. The larger Qwen reference reaches 66.2%. Those numbers are a reason to test Clipstral on your footage. Start with the maddening queries people already fail to answer, then check whether the first few hits take them to the right seconds in the recording. [Clipstral technical report](https://arxiv.org/abs/2611.40240)

@@ -1,0 +1,23 @@
+---
+title: "La transcription ne voit pas la vidéo"
+date: "2026-12-01"
+description: "Clipstral, le modèle de Mistral, permet de retrouver un extrait vidéo à partir d'une phrase. Pour que la recherche soit utile, il faut d'abord choisir ce que contiendra chaque extrait."
+tags: ["Mistral", "Modèles IA", "Recherche", "Vidéo", "Open Source"]
+draft: false
+---
+
+## La version courte
+
+Pendant une démonstration de montage, quelqu'un fait tomber une petite pièce, la ramasse et continue de parler. Allez retrouver ce passage dans la transcription.
+
+Avec Clipstral, sorti le 30 novembre, Mistral donne au moteur de recherche une autre piste. Une photo, un court extrait vidéo ou un texte dans l'une des langues prises en charge donnent chacun un vecteur dans le même espace. Une recherche comme « l'opérateur fait tomber une vis » peut classer des extraits selon ce que leurs images et leurs mouvements ont en commun avec la phrase. Mistral a publié les poids et le code d'inférence de ce modèle de 1,24 milliard de paramètres sous licence Apache 2.0. [Annonce de Mistral](https://mistral.ai/news/mistral-multimodal-embed/) · [Fiche du modèle](https://huggingface.co/mistralai/mistral-multimodal-embed-1B)
+
+## Choisissez ce qu'un résultat doit montrer
+
+Clipstral produit un vecteur par extrait. Pour entraîner et évaluer le modèle, Mistral a utilisé 16 images par extrait. Si vous répartissez ces images sur un long enregistrement, une action brève peut se glisser entre deux images. Si vous découpez trop court, vous verrez peut-être la vis au sol sans voir qui l'a fait tomber. La fiche cible les photos et les vidéos de scènes réelles et suggère de découper les enregistrements longs ou d'en échantillonner davantage d'images. [Périmètre du modèle](https://huggingface.co/mistralai/mistral-multimodal-embed-1B#scope)
+
+J'indexerais des extraits horodatés et je garderais la transcription comme deuxième porte d'entrée. Pour retrouver une référence de pièce prononcée à voix haute, on peut passer par le texte. Pour chercher un geste, on peut interroger ce que la caméra a filmé. Dans les deux cas, le résultat doit ramener à l'enregistrement et au passage qui correspond.
+
+## Vérifiez qu'on retombe sur le bon passage
+
+Mistral annonce un rappel au premier résultat de 64,0 % en recherche vidéo. Le chiffre est une moyenne sur plusieurs jeux de données, dans les deux sens de recherche, avec la meilleure résolution et la meilleure transformation testées pour chaque modèle. Clipstral devance les modèles de quatre milliards de paramètres ou moins dans ce comparatif. La référence Qwen, plus grosse, atteint 66,2 %. Ça donne envie de l'essayer sur ses propres vidéos. Je partirais des requêtes qui font déjà perdre du temps aux gens, puis je vérifierais si les premiers résultats les ramènent au bon moment dans l'enregistrement. [Rapport technique de Clipstral](https://arxiv.org/abs/2611.40240)

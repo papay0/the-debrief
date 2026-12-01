@@ -1,0 +1,27 @@
+---
+title: "L'IA chiffrée pose d'abord une question de clés"
+date: "2026-12-01"
+description: "Bel-0, le prototype de Belfort, exécute un modèle de langage directement sur des requêtes chiffrées. La clé commune de la démo et le coût des clés séparées montrent ce qu'il reste à résoudre pour en faire un service privé."
+tags: ["Infrastructure IA", "Confidentialité", "Cryptographie", "Inférence", "Startups"]
+draft: false
+---
+
+## La version courte
+
+Dans le nouveau chatbot de Belfort, le serveur sait travailler sur une requête chiffrée. Avant de confier un vrai document à un service de ce genre, ma première question serait de savoir qui détient la clé.
+
+Le 30 novembre, Belfort a ouvert Bel-0, un prototype de recherche qui fait tourner Llama 3.1 8B Instruct de Meta sous chiffrement entièrement homomorphe. Le navigateur chiffre la requête, le serveur travaille sur les données chiffrées et le navigateur déchiffre la réponse. La démo publique utilise une seule clé commune, dont le mode de génération est public. Belfort demande de s'en tenir à des données de test. On peut donc y voir fonctionner l'inférence chiffrée. Pour en faire un service privé, il faudrait que chaque client maîtrise la clé qui permet de lire ses données. [Rapport de Belfort](https://bel.belfortlabs.com/about) · [Limites du prototype](https://bel.belfortlabs.com/about/limitations) · [Reportage de WIRED](https://www.wired.com/story/bel-zero-end-to-end-encrypted-llm-research-preview/)
+
+## Le moment délicat, c'est le calcul
+
+HTTPS protège une requête pendant le trajet vers le serveur. Le chiffrement du stockage protège ce que le service écrit sur disque. Pour un fournisseur d'IA, la difficulté se situe entre les deux, quand le modèle doit traiter les données. Faire tourner le modèle sur son propre matériel permet de garder la main sur ce calcul. Un service de calcul confidentiel peut déchiffrer les données à l'intérieur d'un environnement d'exécution protégé. Avec le chiffrement homomorphe, le matériel distant fait les calculs sur les données qui restent chiffrées. [Comparaison des modes de déploiement par Belfort](https://bel.belfortlabs.com/about/trust)
+
+Ça change qui doit avoir accès aux données. Ça change aussi la facture. Sur huit GPU NVIDIA B200, Belfort annonce 4,8 secondes avant le premier token, puis 1,7 token par seconde. À cette cadence, une réponse de 100 tokens prend environ une minute. La démo traite une seule requête à la fois, limite le prompt à 128 tokens et ne garde pas l'historique. Selon les estimations de Belfort, sa configuration chiffrée la plus économique produit environ 2 000 fois moins de tokens par dollar qu'un modèle de référence exécuté en clair sur site. Les deux configurations diffèrent, et le coût de l'option chiffrée la moins chère est extrapolé à partir de mesures avec un seul utilisateur. [Mesures et modèle de coûts de Belfort](https://bel.belfortlabs.com/about/results) · [Limites du prototype](https://bel.belfortlabs.com/about/limitations)
+
+## Dans la prochaine démo, j'aimerais voir deux clients
+
+Belfort dit que des testeurs ont déjà fait tourner Bel-0 avec leurs propres clés. Servir beaucoup de clients dans ces conditions, c'est un autre problème. Dans la version actuelle, chaque clé secrète distincte demande environ 45 Go de clés auxiliaires côté serveur. Elles permettent le calcul sur les données chiffrées. Elles ne remplacent pas la clé privée qui ouvre la réponse, mais il faut tout de même les transférer et les stocker. Avec une clé commune, la démo n'en conserve qu'un seul jeu. [Contraintes de gestion des clés et de déploiement](https://bel.belfortlabs.com/about/limitations)
+
+J'aimerais voir deux organisations lancer des traitements en parallèle avec des clés qu'elles détiennent chacune, et pouvoir lire le débit mesuré. Je demanderais aussi qui contrôle le logiciel client, qui voit le texte d'origine, et ce que le serveur peut apprendre de la taille et de l'heure des requêtes. Pouvoir déchiffrer une réponse laisse une autre question entière : le fournisseur a-t-il vraiment exécuté le modèle convenu ? Belfort précise que cette garantie sort du périmètre de Bel-0. [Modèle de sécurité de Belfort](https://bel.belfortlabs.com/about/limitations#security-model)
+
+À cette vitesse, je penserais à un traitement de nuit bien avant de remplacer une fenêtre de chat. Le scénario qui m'intéresse est simple. Mon organisation garde la clé, le cloud fournit le calcul, et le prix nous laisse relancer le traitement une deuxième fois.
