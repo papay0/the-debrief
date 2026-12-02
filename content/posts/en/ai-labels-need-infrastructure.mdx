@@ -1,10 +1,20 @@
 ---
 title: "AI Labels Need Infrastructure, Not Stickers"
-date: "2026-08-15"
-description: "OpenAI's text watermark can show that AI touched the words. Its own investigation into fake journalists and a fake think tank shows what the watermark cannot verify: the person, institution, and intent behind them."
+date: "2026-12-02"
+description: "The EU's transition period for machine-readable AI markings has ended for older systems. The operational test is whether the signal can be detected in the file a user actually receives."
 tags: ["AI Regulation", "EU AI Act", "AI Safety", "AI Products"]
 draft: false
 ---
+
+## December 2 update: check the exported file
+
+The AI Act's transparency rules started to apply on August 2. December 2 is the end of a narrower transition period. Under the amended Article 111, providers of systems that generate synthetic audio, images, video or text and were placed on the market before August 2 had until today to comply with Article 50(2). That paragraph covers machine-readable marking and detectability, with exceptions including assistance with standard editing. [Article 111](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111) · [Article 50](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50) · [Le Monde's coverage](https://www.lemonde.fr/pixels/article/2026/12/02/les-contenus-generes-par-ia-doivent-desormais-etre-marques-d-un-filigrane-dans-l-union-europeenne_6817488_4408996.html)
+
+There are two different jobs here. A provider marks a covered output so software can detect its artificial origin. A deployer has separate obligations under Article 50(4) to disclose covered deepfakes and certain text published to inform the public on matters of public interest, subject to exceptions. The Commission's guidance explains that a machine-readable mark alone can't carry a disclosure that people need to perceive. The code of practice is a voluntary way to show compliance with the underlying obligations. [Commission guidance](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act) · [Code of practice](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content)
+
+I'd test this with a file a customer can actually download. Generate an image, send it through the same export and publishing pipeline customers use, then check whether the resulting file still carries a detectable mark. Keep that check with release tests for the formats you ship. If a detector returns an inconclusive result, give reviewers a way to distinguish that from evidence of human origin.
+
+A convincing demo can stop at the generator. The person who needs the signal usually meets the file further downstream.
 
 ## Update: the watermark cannot verify the byline
 

@@ -1,0 +1,31 @@
+---
+title: "Les agents de recherche ont besoin de mauvais résultats"
+date: "2026-12-02"
+description: "Ai2 a entraîné DR Tulu 2 sur un moteur simulé et l'a évalué sur le web. Ses expériences suggèrent que des résultats hors sujet peuvent apprendre à un petit agent à rebondir après une mauvaise requête."
+tags: ["Agents IA", "Recherche IA", "Open Source", "Recherche", "Outils développeurs"]
+draft: false
+---
+
+## La version courte
+
+Donnez à un agent une page qui contient la réponse et vous saurez s'il lit bien. Donnez-lui dix résultats qui ont l'air prometteurs, avec la réponse dans un document qu'il lui reste à trouver, et vous saurez s'il sait chercher.
+
+Le 1er décembre, Ai2 a publié DR Tulu 2, un agent de recherche approfondie de quatre milliards de paramètres entraîné par renforcement dans des environnements de recherche simulés. L'autre partie intéressante de la publication, c'est DR-Anything, l'outil qui construit ces environnements. Ai2 a publié le code d'entraînement, les poids et les environnements. On peut examiner les exercices de l'agent et en changer pour les versions suivantes. [Annonce d'Ai2](https://allenai.org/blog/dr-tulu2) · [Code et ressources d'entraînement](https://github.com/allenai/dr-tulu2)
+
+## Gardez les pages qui mettent sur une fausse piste
+
+DR-Anything part d'un corpus et de quelques sujets de départ. Le système construit des questions à partir des éléments trouvés dans les documents, puis produit une réponse de référence ou une grille d'évaluation. Avant l'entraînement, il soumet aussi des requêtes plausibles à une API de recherche web et conserve les pages obtenues. Certaines contiennent des éléments de réponse. D'autres ressemblent aux fausses pistes qu'un chercheur doit apprendre à reconnaître et à quitter. À l'entraînement, l'agent interroge un index BM25 local et peut ouvrir les documents en entier. Il peut faire jusqu'à 150 appels d'outils par tentative. [Rapport technique d'Ai2](https://allenai.org/papers/dr-tulu2)
+
+Ces pages contribuent à rendre la simulation utile. Dans le comparatif d'Ai2, un corpus enrichi de pages trouvées sur le web donne de meilleurs résultats sur BrowseComp en ligne que Wikipédia ou les seuls documents qui contiennent les réponses. Prenez une question sur un chiffre dans un dépôt rectificatif et laissez l'agent tomber d'abord sur le dépôt original. La question et le barème peuvent rester les mêmes. L'agent doit apprendre à se reprendre quand le résultat a l'air pertinent mais que le document n'est pas le bon. [Comparaison des environnements de recherche d'Ai2](https://allenai.org/blog/dr-tulu2)
+
+## Ce qui tient sur le vrai web
+
+Ai2 a comparé la simulation et la recherche en ligne à l'entraînement en gardant les mêmes questions. Après 200 mises à jour du modèle, les essais en simulation atteignent une moyenne de 38,2 sur trois benchmarks réalisés en ligne, contre 35,4 pour ceux entraînés avec la recherche en ligne. Ce sont les scores obtenus par Ai2 sur trois tests dans son propre dispositif. Dans une autre comparaison, sur neuf tâches, le modèle entraîné obtient 48,8 avec la recherche et 7,9 sans elle. Le modèle de départ obtenait respectivement 31,4 et 6,9. Ces écarts suggèrent que l'agent a surtout appris à trouver et à exploiter des éléments de preuve. [Résultats d'Ai2 sur le transfert et les outils](https://allenai.org/blog/dr-tulu2)
+
+La facture de recherche arrive aussi plus tôt. Ai2 paie pour collecter les pages en amont, puis l'entraînement interroge l'index local. Dans le comparatif du rapport, le coût de l'API de recherche est divisé par environ 260, collecte initiale comprise. Les appels aux modèles et le calcul d'entraînement restent à comptabiliser à part. [Rapport technique d'Ai2](https://allenai.org/papers/dr-tulu2)
+
+## Partez des recherches qui font déjà perdre du temps
+
+Je testerais l'idée avec de vieilles versions de procédures, des articles de support en double et des documents dont les titres ne diffèrent que d'une année. Mettez-les dans le corpus avec la source qui répond vraiment à la question. Gardez à part des questions d'actualité à poser au vrai moteur de recherche. Vérifiez si les sources citées étayent la réponse, combien d'appels elle a coûté et ce que fait l'agent quand il n'a plus assez d'éléments.
+
+Un agent connecté au web devra s'y débrouiller en production. On peut lui apprendre à rebondir après un mauvais résultat sans repayer la leçon à chaque entraînement.

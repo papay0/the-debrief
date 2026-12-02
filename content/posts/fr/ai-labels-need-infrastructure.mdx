@@ -1,10 +1,20 @@
 ---
 title: "Les labels IA doivent être une infrastructure, pas des autocollants"
-date: "2026-08-15"
-description: "Le watermark textuel d'OpenAI peut montrer que l'IA a touché aux mots. L'enquête d'OpenAI sur de faux journalistes et un faux institut montre ce qu'il ne peut pas vérifier : la personne, l'institution et l'intention derrière le texte."
+date: "2026-12-02"
+description: "Le délai européen accordé aux anciens systèmes d'IA pour le marquage lisible par machine a pris fin. Reste à vérifier que le signal est encore détectable dans le fichier que l'utilisateur reçoit."
 tags: ["AI Regulation", "EU AI Act", "AI Safety", "AI Products"]
 draft: false
 ---
+
+## Le 2 décembre, vérifiez le fichier exporté
+
+Les règles de transparence de l'AI Act s'appliquent depuis le 2 août. Le 2 décembre marque la fin d'un délai plus ciblé. Selon l'article 111 modifié, les fournisseurs de systèmes mis sur le marché avant le 2 août et générant du son, des images, de la vidéo ou du texte synthétiques avaient jusqu'à aujourd'hui pour se conformer à l'article 50, paragraphe 2. Ce paragraphe porte sur le marquage lisible par machine et la détectabilité. Il prévoit des exceptions, notamment pour l'assistance à la retouche courante. [Article 111](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111) · [Article 50](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50) · [Article du Monde](https://www.lemonde.fr/pixels/article/2026/12/02/les-contenus-generes-par-ia-doivent-desormais-etre-marques-d-un-filigrane-dans-l-union-europeenne_6817488_4408996.html)
+
+Il y a deux tâches distinctes. Le fournisseur marque les contenus concernés pour qu'un logiciel puisse en détecter l'origine artificielle. L'article 50, paragraphe 4, impose au déployeur des obligations distinctes de signalement des hypertrucages et de certains textes publiés pour informer le public sur des sujets d'intérêt général, avec des exceptions. La Commission précise qu'un marquage lisible par machine ne suffit pas quand l'information doit être perceptible par le public. Le code de bonnes pratiques reste un moyen volontaire de démontrer le respect des obligations du règlement. [Orientations de la Commission](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act) · [Code de bonnes pratiques](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content)
+
+Je ferais l'essai avec un fichier que le client peut réellement télécharger. Générez une image, faites-la passer par le même circuit d'export et de publication que celui des clients, puis vérifiez si le fichier obtenu porte encore une marque détectable. Ajoutez ce contrôle aux tests de livraison des formats proposés. Si le détecteur ne peut pas conclure, il faut que la personne qui examine le résultat puisse distinguer cette incertitude d'un indice d'origine humaine.
+
+Une démo convaincante peut s'arrêter à la sortie du générateur. La personne qui a besoin du signal voit souvent le fichier bien plus loin dans le parcours.
 
 ## Mise à jour : un watermark ne vérifie pas une signature
 

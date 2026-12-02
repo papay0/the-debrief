@@ -1,0 +1,31 @@
+---
+title: "Research Agents Need Bad Search Results"
+date: "2026-12-02"
+description: "Ai2 trained DR Tulu 2 on simulated search and evaluated it on the live web. Its experiments suggest that irrelevant results can help teach a small agent how to recover from a bad query."
+tags: ["AI Agents", "AI Research", "Open Source", "Search", "Developer Tools"]
+draft: false
+---
+
+## The Short Version
+
+Give a research agent a page with the answer on it and you can find out whether it reads well. Give it ten results that look promising, with the answer in a document it has yet to find, and you can find out whether it knows how to search.
+
+On December 1, Ai2 released DR Tulu 2, a four-billion-parameter deep research agent trained with reinforcement learning in simulated search environments. The interesting release is also the environment builder, DR-Anything. Ai2 published the training code, weights and environments, so researchers can examine what the agent practiced and change what future versions practice. [Ai2's launch](https://allenai.org/blog/dr-tulu2) · [Code and training artifacts](https://github.com/allenai/dr-tulu2)
+
+## Keep the pages that send you in the wrong direction
+
+DR-Anything starts with a collection of documents and seed topics. It builds questions from evidence in the collection, then produces a reference answer or a rubric. Before training, the framework also runs plausible queries against a web search API and keeps the pages those queries turn up. Some carry the evidence. Others are the kind of plausible detour a researcher needs to notice and leave behind. During training, the agent queries a local BM25 index and can open the full documents. Each attempt can include up to 150 tool calls. [Ai2 technical report](https://allenai.org/papers/dr-tulu2)
+
+The saved pages are part of what makes the simulation work. In Ai2's comparison, training on collections enriched with retrieved web pages led to better live-web BrowseComp performance than training with Wikipedia or the supporting documents alone. You can take a request for a figure in an amended filing and let the agent spend time on the original filing first. The question and its scoring can stay the same. The agent has to learn what to do when the search result looks right and the document turns out to be wrong. [Ai2's search-environment comparison](https://allenai.org/blog/dr-tulu2)
+
+## What actually carried over
+
+Ai2 compared simulation with live search during training on the same questions. After 200 training updates, the simulated runs averaged 38.2 on three live-web benchmarks, versus 35.4 for the runs trained with live search. Those are Ai2's scores on three tests in its setup. On a separate comparison across nine tasks, the trained model averaged 48.8 with search and 7.9 without it. The starting model averaged 31.4 and 6.9, respectively. That pattern fits an agent getting better at finding and using evidence. [Ai2's transfer and tool-use results](https://allenai.org/blog/dr-tulu2)
+
+The live search bill also moves earlier. Ai2 pays to collect pages up front, then uses the local index during training. The paper reports about 260 times lower search API costs in its comparison, including the searches used to assemble the simulation. That's a search bill, with the cost of model calls and training compute to account for separately. [Ai2 technical report](https://allenai.org/papers/dr-tulu2)
+
+## Start with the searches your team already gets wrong
+
+I'd take this idea to old policy revisions, duplicated support articles, and documents whose titles only differ by a year. Put those alongside the source that actually answers the question. Keep a separate set of current questions against the real search service and check whether the citations support the answer, how many calls it took to get there, and what the agent does when the evidence runs out.
+
+An agent with web search still has to deal with the live web. You can teach it to recover from a bad result without paying for that lesson on every training run.
