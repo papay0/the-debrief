@@ -1,0 +1,27 @@
+---
+title: "La migration post-quantique avance au rythme du matériel"
+date: "2026-12-03"
+description: "La NSA demande d'accélérer la migration post-quantique des systèmes de sécurité nationale. Le plus difficile sera peut-être de mettre à jour les appareils qui décident quels logiciels sont dignes de confiance."
+tags: ["Sécurité IA", "Cryptographie", "Cybersécurité", "Infrastructure"]
+draft: false
+---
+
+## L'essentiel
+
+Sur un serveur, on peut généralement mettre à jour une bibliothèque de cryptographie. Essayez maintenant de changer l'algorithme de signature qui décide si un appareil peut démarrer. Le code qui fait cette vérification a parfois été figé en usine. La prochaine occasion de le changer, ce sera peut-être le prochain achat de matériel.
+
+Le 2 décembre, la NSA a demandé aux responsables, exploitants et fournisseurs des systèmes de sécurité nationale américains d'accélérer leur migration vers la cryptographie post-quantique. Le détail qui mérite qu'on s'y arrête : l'agence donne la priorité aux signatures des micrologiciels et aux racines de confiance matérielles qui les vérifient. Pour un équipement censé tenir des années, la cryptographie fait partie du plan de maintenance. [Annonce de la NSA](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)
+
+## Ce que dit l'alerte
+
+Dans un communiqué distinct, la NSA, la CISA et le bureau du directeur national du cyber ont indiqué que des entreprises américaines d'IA leur avaient signalé des découvertes touchant certains mécanismes cryptographiques en service. D'après leur évaluation, les avancées récentes ne constituent pas une menace à la fois immédiate et généralisée. Le communiqué ne nomme ni les algorithmes concernés ni les découvertes à l'origine de l'alerte. L'appel à agir immédiatement de la NSA vise une catégorie précise de systèmes de sécurité nationale. [Communiqué commun des agences américaines](https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf)
+
+Au Royaume-Uni, le NCSC a répondu à deux questions en deux temps. Le 1er décembre, il a estimé que le résultat théorique publié par Anthropic ne constituait pas une menace pratique pour ML-KEM et ML-DSA, deux normes post-quantiques déjà déployées. Le 2 décembre, il a expliqué que l'avis américain renforçait la nécessité de s'y mettre dès maintenant, selon le calendrier britannique existant. Son évaluation d'un résultat public ne dit rien du contenu des signalements confidentiels. [Analyse du NCSC](https://www.ncsc.gov.uk/sites/default/files/2026-12/NCSC-statement-on-recent-post-quantum-cryptography-research_1.pdf) · [Réaction du NCSC à l'avis américain](https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography)
+
+## Qu'est-ce qui vérifie la mise à jour ?
+
+Imaginons qu'un fournisseur livre un nouveau micrologiciel signé avec un algorithme post-quantique. Il faut encore que l'appareil sache reconnaître et vérifier cette signature. Si le premier composant chargé de la vérifier est impossible à modifier, le nouveau micrologiciel ne suffira pas à changer la racine de confiance. Mettre à jour la configuration TLS d'un service web ne dit rien sur la capacité de l'équipement derrière à faire cette transition. Voilà pourquoi la NSA parle d'achat et de remplacement de matériel dans le même document que de modernisation logicielle. [Ressources de migration de la NSA](https://www.nsa.gov/Cybersecurity/Post-Quantum-Cryptography-Resource-Hub/)
+
+Je commencerais par les équipements qu'on est en train de commander et qu'on compte garder le plus longtemps. Demandez au fournisseur ce qui vérifie la première signature au démarrage, si ce composant peut être mis à jour sur le matériel proposé et comment remettre l'appareil en service après l'échec d'une mise à jour. Pour le parc existant, donnez à chaque réponse un responsable et une date : une procédure de mise à niveau testée, un jalon vérifiable chez le fournisseur ou un remplacement à budgéter. Traitez à part les données qui doivent rester confidentielles pendant des années : ce n'est pas le même risque que de ne plus pouvoir faire confiance à une future mise à jour.
+
+[Le précédent debrief sur la validation cryptographique](/fr/posts/cryptography-has-a-validation-bottleneck) demandait ce qu'un résultat de recherche permettait de croire. Cette fois, la question est de savoir combien de temps il faut pour changer ce à quoi un appareil fait confiance. On peut commencer à y répondre sans attendre les détails des signalements confidentiels.

@@ -1,0 +1,21 @@
+---
+title: "Les deux chronos de la traduction en direct"
+date: "2026-12-03"
+description: "Dans les tests de Google, Gemini 4 Live Translate commence à traduire en moins de deux secondes. Pour prendre la parole au bon moment, le retard qui suit compte tout autant."
+tags: ["Google", "Gemini", "IA vocale", "Traduction", "Outils développeurs"]
+draft: false
+---
+
+## L'essentiel
+
+En réunion, quelqu'un dit : « On se voit jeudi. Pardon, vendredi. » Quand la traduction arrive à « vendredi », quelqu'un d'autre a déjà répondu. Vous avez entendu les premiers mots presque tout de suite. Vous avez quand même raté le moment d'intervenir.
+
+Le 2 décembre, Google a commencé à déployer Gemini 4 Live Translate. Selon Google, le modèle traduit la parole en parole dans plus de 70 langues et, dans ses tests, la traduction démarre en moins de deux secondes, contre plus de trois avec la version précédente. Le déploiement concerne notamment l'app mobile Google Traduction. Côté développeurs, il est possible de l'essayer dans AI Studio ou via l'API Gemini Live. Les deux secondes mesurent l'attente avant d'entendre les premiers mots traduits. [Annonce de Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/)
+
+## De combien la traduction décroche-t-elle ?
+
+Dans son évaluation, Google chronomètre les deux attentes séparément. D'abord le temps entre le début de la prise de parole et le début de la traduction. Ensuite, l'équipe fait correspondre les mots dans les deux flux audio pour estimer le retard au fil de la phrase. Le comparatif porte sur 1 500 extraits dans 12 sens de traduction, dont le français vers l'anglais et l'anglais vers le japonais. C'est utile pour comparer les modèles, sur un périmètre bien plus étroit que la liste des langues prises en charge. Ce n'est pas une mesure du retard que vous aurez dans votre prochaine réunion. [Méthode d'évaluation de DeepMind](https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf)
+
+C'est le deuxième chrono qui change ce que je testerais. Pendant une conférence, on peut suivre avec quelques secondes de décalage tant que le propos reste compréhensible. En réunion, on se lance en fonction de ce qu'on a déjà entendu. La traduction peut partir vite et laisser l'auditeur attendre le dernier bout de phrase. Parfois, cette attente vaut le coup : une correction ou une nuance peut changer le sens de ce qui précède.
+
+Je ferais un appel court, dans les deux sens de la paire de langues utilisée au quotidien, avec les mêmes micros et haut-parleurs. Glissez-y une correction, un nom, un chiffre et une interruption. Notez quand la traduction démarre, puis quand la personne qui l'écoute en sait assez pour répondre correctement. Demandez aux deux personnes si elles savaient quand prendre la parole. C'est ce dernier test qui me ferait choisir entre l'activer en réunion et la garder pour suivre une intervention.

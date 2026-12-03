@@ -1,0 +1,21 @@
+---
+title: "Live Translation Has Two Clocks"
+date: "2026-12-03"
+description: "Google says Gemini 4 Live Translate starts speaking in under two seconds in its tests. For a listener who's trying to join the conversation, the lag after that matters just as much."
+tags: ["Google", "Gemini", "Voice AI", "Translation", "Developer Tools"]
+draft: false
+---
+
+## The Short Version
+
+Someone on a call says, “Let's meet on Thursday. Actually, make that Friday.” By the time the translation gets to Friday, someone else has already answered. You heard the first words quickly. You still missed your turn to speak.
+
+On December 2, Google began rolling out Gemini 4 Live Translate. Google says its speech-to-speech model supports more than 70 languages and starts translating in under two seconds in its tests, down from over three for the previous model. The rollout includes the Google Translate phone app, and developers can try it through the Gemini Live API and AI Studio. The sub-two-second number is the time to hear the translation begin. [Google's announcement](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/)
+
+## Check how far behind it gets
+
+Google's own evaluation measures the two waits separately. The first runs from the moment the original speaker starts to the first translated speech. The second lines up words in the two audio streams to estimate how far the translation trails as the speaker continues. The comparison used 1,500 speech segments in 12 translation directions, including French to English and English to Japanese. That's a useful test of the model, with far narrower coverage than the product's language list. It doesn't give you a lag budget for your next meeting. [DeepMind's evaluation methodology](https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf)
+
+The second clock changes what I'd test. In a talk, the audience can follow a few seconds behind as long as the meaning keeps arriving. On a call, someone decides when to answer based on what they've heard so far. A model can start quickly and still leave them waiting for the last piece of a sentence. It sometimes makes sense to wait for that piece: a correction or qualification can change what the speaker meant.
+
+I'd run a short call in both directions of the language pair you actually use, over the same microphones and speakers. Include a correction, a name, a number and an interruption. Note when the translation begins, then when the translated listener has enough information to answer correctly. Ask both people whether they knew when it was their turn. That last check is where I'd decide whether to use it for a meeting or keep it for listening along.

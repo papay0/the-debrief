@@ -1,0 +1,27 @@
+---
+title: "Crypto Migration Runs on Hardware Time"
+date: "2026-12-03"
+description: "The NSA is urging national security systems to accelerate their post-quantum migration. The hardest part may be upgrading the devices that decide which software to trust."
+tags: ["AI Safety", "Cryptography", "Cybersecurity", "Infrastructure"]
+draft: false
+---
+
+## The Short Version
+
+You can usually update a cryptography library on a server. Now try changing the signature algorithm a device uses to decide whether it can boot. The code that makes that decision may have been fixed when the device was built. The next chance to change it might be the next hardware purchase.
+
+On December 2, the NSA urged owners, operators and vendors of U.S. National Security Systems to accelerate their move to post-quantum cryptography. The detail worth pulling out of the announcement is what it prioritizes: firmware signatures and the hardware roots of trust that verify them. Cryptography is part of the maintenance plan for anything you expect to keep in service for years. [NSA announcement](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)
+
+## What the warning says
+
+In a separate joint statement, the NSA, CISA and the Office of the National Cyber Director said U.S. AI companies had disclosed findings affecting some cryptography in use. The agencies said they did not assess the recent advances as an immediate and widespread threat. The statement doesn't name the affected algorithms or say which findings prompted the warning. The NSA's call to act immediately is directed at a defined set of national security systems. [U.S. joint statement](https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf)
+
+The U.K.'s NCSC addressed two questions in two statements. On December 1, it assessed Anthropic's published research and said the theoretical result did not pose a practical threat to the deployed post-quantum standards ML-KEM and ML-DSA. On December 2, it said the U.S. advisory reinforced the case for acting now within the U.K.'s existing timetable. The U.K. review of a public paper doesn't tell us what was in the private disclosures. [NCSC research assessment](https://www.ncsc.gov.uk/sites/default/files/2026-12/NCSC-statement-on-recent-post-quantum-cryptography-research_1.pdf) · [NCSC response to the U.S. advisory](https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography)
+
+## Ask what verifies the update
+
+Say a vendor ships a new firmware image signed with a post-quantum algorithm. Something on the device still has to recognize and verify that signature. If that first verifier can't be changed, a new firmware image alone won't change the trust anchor. Moving a web endpoint to a new TLS configuration won't tell you anything about whether the box behind it can make that transition. That's why the NSA puts procurement and replacement in the same document as software modernization. [NSA migration resources](https://www.nsa.gov/Cybersecurity/Post-Quantum-Cryptography-Resource-Hub/)
+
+I'd start with the equipment you're ordering now and expect to keep longest. Ask the vendor what checks the first signature at boot, whether that verifier can be updated on the hardware you're buying, and how recovery works after a failed update. For equipment already in service, give each answer an owner and a date: a tested upgrade path, a vendor milestone you can verify, or a replacement window you can budget for. Give data that needs to stay confidential for years its own place on the list; that's a different risk from losing trust in a future firmware update.
+
+[The earlier debrief on cryptographic validation](/en/posts/cryptography-has-a-validation-bottleneck) asked what a research result lets us trust. This one asks how long it takes to change what a device trusts. Even with no new details about the private findings, you can start answering that question now.
