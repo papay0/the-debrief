@@ -1,0 +1,25 @@
+---
+title: "Une branche de base de données pour votre agent de code"
+date: "2026-12-04"
+description: "Les branches PostgreSQL d'Aurora donnent aux agents un environnement réaliste pour tester leurs migrations. Isoler les écritures ne règle pas ce que l'agent peut lire ni où il peut transmettre ces données."
+tags: ["Agents IA", "Outils développeurs", "AWS", "PostgreSQL", "Infrastructure"]
+draft: false
+---
+
+## L'essentiel
+
+Un agent de code ajoute une contrainte d'unicité. La migration passe sur sa base locale : chaque adresse e-mail y est unique. En production, dix ans d'imports racontent une autre histoire. Tous les tests sont au vert et on ne sait toujours pas si la migration va passer.
+
+Le 2 décembre, AWS a annoncé les branches de base de données en préversion pour Aurora PostgreSQL 17 et les versions suivantes, dans l'Ohio, à Francfort et à Mumbai. Un développeur ou un job de CI peut donner à chaque pull request sa propre branche, sur laquelle il est possible d'écrire. Au départ, elle partage les pages de données de la base parente, puis stocke ses propres modifications. Elle a sa propre adresse de connexion et ses propres ressources de calcul serverless. Aurora la supprime à l'expiration du délai configuré. [Annonce d'AWS](https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/) · [Fonctionnement des branches](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-branching-how-it-works.html)
+
+## Gardez les données qui font trébucher la migration
+
+Deux pull requests peuvent tester leur migration en parallèle sans se partager la même base de préproduction. Mais ce qui m'intéresse surtout, c'est ce que l'agent va y trouver : des doublons, d'anciens statuts, des lignes créées avant l'arrivée des règles de validation actuelles. Un jeu de données fabriqué suffit à reproduire un cas connu. Des données réalistes font remonter les cas auxquels personne n'avait pensé.
+
+Je ferais créer la branche par la CI, puis je lui ferais exécuter la migration proposée et joindre un court bilan à la pull request : quels contrôles passent, combien de lignes il a fallu compléter, quelles hypothèses se sont révélées fausses. Gardez le script et le bilan, puis jetez la branche. Dans l'exemple d'AWS aussi, le pipeline de déploiement applique la migration séparément, après les tests. Une répétition réussie confirme que le script a fonctionné sur cette branche. Elle ne dit pas combien de temps il bloquera une table très sollicitée en production : les ressources de calcul diffèrent et le trafic réel n'est pas reproduit. [Scénario de test d'AWS](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-branching-how-it-works.html) · [Limites des branches](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-branching-limitations.html)
+
+## Une autre adresse ne suffit pas à isoler les données
+
+Les branches Aurora héritent des rôles de la base et des règles de masquage dynamique déjà en place. Le partage des pages de stockage n'anonymise pas les lignes. Et la suppression de la branche n'efface pas les données qui se retrouvent déjà dans l'historique d'une conversation ou dans les journaux de CI. Dans l'exemple des adresses e-mail, l'agent doit pouvoir constater qu'il y a des doublons. Il a rarement besoin de lire de vraies adresses. Un jeu de données expurgé qui conserve les doublons peut suffire. Si vous comptez sur le masquage, vérifiez ce que voit le rôle réellement utilisé par la CI et ne remontez que des résultats agrégés à l'agent. [Contrôles hérités par les branches Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-branching-how-it-works.html)
+
+Je partirais d'une migration qui a déjà échoué sur de vraies données. Donnez à la CI un accès limité à la branche, réservez les identifiants de production au pipeline de déploiement et vérifiez que le nouveau test retrouve l'ancien bug sans afficher la moindre donnée client. Vous aurez alors un endroit où l'agent peut se tromper, comprendre pourquoi et recommencer avant que son SQL parte en production.
