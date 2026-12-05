@@ -1,0 +1,25 @@
+---
+title: "A Local Model Can Be Bigger Than Its Memory Budget"
+date: "2026-12-05"
+description: "Qwen4-35B-A3B can leave a large part of its weights on disk in llama.cpp. That makes it worth testing locally, but the test starts where the download size stops telling you much."
+tags: ["Qwen", "Open Models", "Local AI", "Inference", "Developer Tools"]
+draft: false
+---
+
+## The Short Version
+
+You find a model file bigger than your laptop's memory and figure that's the end of the experiment. With Qwen 4, there's a better question: does the machine need all of that file in memory at once?
+
+On December 4, Alibaba's Qwen team announced the availability of Qwen4-35B-A3B, the first open-weight release in the Qwen 4 series, under Apache 2.0. It takes text, images and video, returns text, and supports a native context window of 1,048,576 tokens. The interesting part for a local setup is a large learned lookup table that some runtimes can read as needed instead of loading it all into memory up front. [Qwen release notes](https://github.com/QwenLM/qwen4) · [Model card](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [Hugging Face launch](https://huggingface.co/blog/qwen4)
+
+## The table changes what has to fit
+
+The `35B` in the name counts the parameters in the main model, which uses only a subset of its experts for each token. The model card also lists roughly 20 billion parameters for an embedding table keyed by short sequences of tokens, plus a separate two-billion-parameter component for predicting multiple tokens. Different parts of the weights are used in different ways: the model runs computations through selected experts and looks up entries in the table. [Qwen architecture](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [Hugging Face architecture walkthrough](https://huggingface.co/blog/qwen4)
+
+With the ggml-org build in `llama.cpp`, that table can be mapped from a file and read on demand. The operating system can still cache recently used pages in RAM and reclaim them when other apps need space. You still need room on disk for the weights, and the runtime still needs working memory for the rest of the model and the session. But the whole download doesn't have to be a permanent reservation in RAM. [ggml-org build notes](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF) · [llama.cpp memory discussion](https://github.com/ggml-org/llama.cpp/issues/33631)
+
+## Try a real session before you switch
+
+FreshContext reported about 23 GB of resident process memory at load and a peak of about 35 GB in one run on a 64 GB M1 Max Mac Studio, with a particular four-bit build and a 48,000-token context setting. The lab notes that its measurement can include cached pages from the mapped file. Neither figure is a minimum RAM requirement. It does show how much the answer can change between loading a model and doing something with it. [FreshContext's run and measurement notes](https://freshcontext.io/benchmarks/models/qwen4-35b-a3b/)
+
+I'd test the exact build I plan to keep on the machine I actually use. Run one long document review with the editor and browser still open. Record the wait before the first answer, then add a follow-up with another file and watch memory pressure and swap. Compare the first run with a warmed-up run, and check that the model still catches the detail you asked it to find. The million-token window tells you what the model accepts. That test tells you whether you'd want to use it again tomorrow.

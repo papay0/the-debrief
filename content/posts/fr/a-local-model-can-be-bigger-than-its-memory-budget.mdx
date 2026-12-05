@@ -1,0 +1,25 @@
+---
+title: "Un modèle peut peser plus lourd que la mémoire dont il a besoin"
+date: "2026-12-05"
+description: "Avec llama.cpp, une grosse partie des poids de Qwen4-35B-A3B peut rester sur disque. Pour savoir si le modèle est utilisable en local, la taille du téléchargement ne suffit plus."
+tags: ["Qwen", "Modèles ouverts", "IA locale", "Inférence", "Outils développeurs"]
+draft: false
+---
+
+## L'essentiel
+
+Le fichier du modèle pèse plus lourd que la mémoire de votre portable. On serait tenté de s'arrêter là. Avec Qwen 4, la bonne question est de savoir si la machine doit vraiment charger tout le fichier en même temps.
+
+Le 4 décembre, l'équipe Qwen d'Alibaba a annoncé la disponibilité de Qwen4-35B-A3B, le premier modèle de la série Qwen 4 dont les poids sont publiés sous licence Apache 2.0. Il prend en entrée du texte, des images et des vidéos, répond en texte et accepte nativement jusqu'à 1 048 576 tokens de contexte. Pour un usage en local, le détail intéressant est ailleurs : certains moteurs peuvent consulter sa grosse table de paramètres au fur et à mesure, sans la charger d'un bloc en mémoire. [Annonce de Qwen](https://github.com/QwenLM/qwen4) · [Fiche du modèle](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [Présentation de Hugging Face](https://huggingface.co/blog/qwen4)
+
+## La table change ce qu'il faut charger
+
+Le `35B` du nom compte les paramètres du modèle principal, qui ne sollicite qu'une partie de ses experts pour chaque token. La fiche indique aussi environ 20 milliards de paramètres pour une table d'embeddings indexée par de courtes séquences de tokens, plus un composant de deux milliards de paramètres pour en prédire plusieurs à la fois. Le modèle ne traite pas tous ces poids de la même manière : il calcule avec les experts sélectionnés et vient lire des entrées dans la table. [Architecture de Qwen](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [Explication de Hugging Face](https://huggingface.co/blog/qwen4)
+
+Avec la version de ggml-org dans `llama.cpp`, le moteur peut lire cette table à la demande depuis un fichier mappé en mémoire. Le système peut garder en cache les pages déjà lues, puis libérer la RAM si d'autres applications en ont besoin. Il faut toujours de la place sur le disque pour les poids et de la mémoire de travail pour le reste du modèle et la session. Mais la taille du téléchargement n'est plus autant de RAM à réserver en permanence. [Notes de ggml-org](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF) · [Discussion sur la mémoire dans llama.cpp](https://github.com/ggml-org/llama.cpp/issues/33631)
+
+## Faites une vraie session avant de changer de modèle
+
+FreshContext rapporte environ 23 Go de mémoire résidente au chargement et un pic d'environ 35 Go lors d'un essai sur un Mac Studio M1 Max de 64 Go, avec une version précise quantifiée sur quatre bits et un contexte configuré à 48 000 tokens. Le labo précise que sa mesure peut compter des pages mises en cache depuis le fichier mappé. Aucun de ces deux chiffres n'est un minimum de RAM requis. L'écart montre en revanche à quel point charger un modèle et s'en servir sont deux choses différentes. [Essai et notes de mesure de FreshContext](https://freshcontext.io/benchmarks/models/qwen4-35b-a3b/)
+
+Je testerais la version que je compte garder sur la machine dont je me sers vraiment. Faites-lui relire un long document en laissant ouverts l'éditeur et le navigateur. Notez le délai avant le début de la réponse, puis ajoutez un autre fichier à la conversation et surveillez la pression mémoire et le swap. Comparez le premier essai au suivant, une fois le cache chaud, et vérifiez que le modèle trouve toujours le détail que vous lui demandez. Le million de tokens dit ce qu'il accepte en entrée. Ce test dit si vous aurez envie de vous en resservir demain.
