@@ -1,0 +1,25 @@
+---
+title: "Une preuve vérifiée garde ses dépendances"
+date: "2026-12-06"
+description: "Avec Formal Papers, Google DeepMind transpose des travaux existants dans Lean. L'intérêt est de pouvoir remonter aux hypothèses dont dépend un résultat avant de s'en servir."
+tags: ["Google DeepMind", "Recherche IA", "Vérification formelle", "Lean", "Open Source"]
+draft: false
+---
+
+## L'essentiel
+
+Dans un PDF, on lit qu'un théorème découle d'un résultat publié ailleurs. Une preuve formelle peut montrer exactement à quel moment ce résultat devient nécessaire. C'est utile même s'il n'a pas encore été démontré dans le même système, pourvu qu'on voie où s'arrête la vérification.
+
+Ce week-end, le projet Formal Papers de Google DeepMind a mis en ligne sur GitHub des versions Lean 4 d'articles de maths et d'informatique, produites par IA. Chaque article a son propre projet et fixe la révision de PaperLib qu'il utilise. Cette bibliothèque commune s'appuie sur Mathlib et d'autres bibliothèques Lean. Il s'agit de traductions expérimentales de travaux existants. DeepMind prévient que les définitions, les énoncés et les notes générés peuvent contenir des erreurs. [Formal Papers et PaperLib](https://github.com/google-deepmind/formal-papers) · [Collection 2026](https://github.com/google-deepmind/formal-papers-2026)
+
+## Où s'arrête la vérification
+
+Un raisonnement peut s'appuyer sur un résultat bien établi dans la littérature qui manque encore dans les bibliothèques Lean. S'il fallait commencer par formaliser tout ce qui vient avant, un seul article pourrait représenter des années de travail. PaperLib pose parfois ce résultat comme une hypothèse nommée, un *megatheorem* adossé à un axiome Lean. Lean peut vérifier que la suite du raisonnement découle de cette hypothèse. Il ne vérifie pas sa démonstration et ne peut pas dire si l'énoncé reformulé correspond bien à celui de l'article cité. [Les megatheorems de PaperLib](https://github.com/google-deepmind/formal-papers#formal-papers--paperlib) · [Guide de vérification de Lean](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
+
+La bonne idée, c'est que la dépendance reste visible après compilation. Le projet consigne les axiomes utilisés dans le fichier `formalization.yaml` de chaque article. Dans Lean, `#print axioms` permet de voir ceux dont dépend un théorème précis, y compris à travers ses imports. Si quelqu'un formalise le résultat manquant et remplace l'axiome, on peut vérifier de nouveau les preuves qui s'appuient sur cette déclaration sans dépendre de l'hypothèse. On obtient ainsi une liste de vérifications à faire, résultat par résultat. [Structure des projets et outils d'audit](https://github.com/google-deepmind/formal-papers#organization-of-downstream-formal-papers--repositories)
+
+## Commencez par le résultat que vous allez citer
+
+J'ouvrirais l'article original à côté du résultat formalisé. Vérifiez la version du texte, comparez les hypothèses et la conclusion, puis regardez la liste des axiomes. Si l'article parle de tous les graphes finis et que la version Lean se limite à une famille plus étroite, le voyant vert ne vaut que pour cette famille. Si les deux énoncés correspondent mais que la preuve utilise un megatheorem, gardez une trace de cette dépendance quand vous reprenez le résultat. DeepMind précise que ses notes sur les divergences ne signalent pas nécessairement des erreurs dans les articles d'origine. [Réserves de DeepMind](https://github.com/google-deepmind/formal-papers#expect-mistakes)
+
+Ce que je voudrais transmettre à la personne suivante, c'est un lien vers l'article, la révision et le théorème précis que j'ai vérifiés, et la liste des hypothèses qu'il reste à démontrer dans Lean. Ce sera encore utile quand plus personne ne comptera les articles mis en ligne ce week-end.

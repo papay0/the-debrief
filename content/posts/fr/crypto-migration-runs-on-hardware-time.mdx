@@ -6,6 +6,12 @@ tags: ["Sécurité IA", "Cryptographie", "Cybersécurité", "Infrastructure"]
 draft: false
 ---
 
+## Mise à jour du 6 décembre : l'origine de l'alerte se précise
+
+Le 5 décembre, OpenAI et Anthropic ont annoncé que leurs chercheurs avaient découvert séparément des faiblesses dans les fondements mathématiques de certains mécanismes cryptographiques, en testant des modèles non publics. Elles existaient de longue date. Les deux entreprises disent avoir transmis leurs résultats au gouvernement américain avant son communiqué du 2 décembre. Selon elles, ces faiblesses ne représentent pas de menace immédiate pour le public, n'affectent pas les normes post-quantiques du NIST et n'ont pas de lien avec les travaux publics d'Anthropic sur la cryptographie à base de réseaux euclidiens. Les entreprises n'ont pas nommé les algorithmes concernés ni détaillé leurs méthodes. [Communiqué commun d'OpenAI et d'Anthropic](https://openai.com/index/joint-statement-recent-advances-cryptography/) · [Article de l'Associated Press](https://apnews.com/article/bd8ee8d5cfe695f147b2acd85f62b592)
+
+Les deux labs disent désormais viser le premier semestre 2027 pour la migration de leurs propres systèmes, avec une échéance plus proche pour les systèmes critiques. C'est leur calendrier. Il ne fixe pas une nouvelle date pour tout le monde et ne dit pas quels équipements sont concernés chez vous. J'en profiterais pour demander aux fournisseurs quels produits seront prêts au prochain renouvellement du parc, et lesquels resteront pris en charge d'ici là.
+
 ## L'essentiel
 
 Sur un serveur, on peut généralement mettre à jour une bibliothèque de cryptographie. Essayez maintenant de changer l'algorithme de signature qui décide si un appareil peut démarrer. Le code qui fait cette vérification a parfois été figé en usine. La prochaine occasion de le changer, ce sera peut-être le prochain achat de matériel.
@@ -16,7 +22,7 @@ Le 2 décembre, la NSA a demandé aux responsables, exploitants et fournisseurs 
 
 Dans un communiqué distinct, la NSA, la CISA et le bureau du directeur national du cyber ont indiqué que des entreprises américaines d'IA leur avaient signalé des découvertes touchant certains mécanismes cryptographiques en service. D'après leur évaluation, les avancées récentes ne constituent pas une menace à la fois immédiate et généralisée. Le communiqué ne nomme ni les algorithmes concernés ni les découvertes à l'origine de l'alerte. L'appel à agir immédiatement de la NSA vise une catégorie précise de systèmes de sécurité nationale. [Communiqué commun des agences américaines](https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf)
 
-Au Royaume-Uni, le NCSC a répondu à deux questions en deux temps. Le 1er décembre, il a estimé que le résultat théorique publié par Anthropic ne constituait pas une menace pratique pour ML-KEM et ML-DSA, deux normes post-quantiques déjà déployées. Le 2 décembre, il a expliqué que l'avis américain renforçait la nécessité de s'y mettre dès maintenant, selon le calendrier britannique existant. Son évaluation d'un résultat public ne dit rien du contenu des signalements confidentiels. [Analyse du NCSC](https://www.ncsc.gov.uk/sites/default/files/2026-12/NCSC-statement-on-recent-post-quantum-cryptography-research_1.pdf) · [Réaction du NCSC à l'avis américain](https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography)
+Au Royaume-Uni, le NCSC a répondu à deux questions en deux temps. Le 1er décembre, il a estimé que le résultat théorique publié par Anthropic ne constituait pas une menace pratique pour ML-KEM et ML-DSA, deux normes post-quantiques déjà déployées. Le 2 décembre, il a expliqué que l'avis américain renforçait la nécessité de s'y mettre dès maintenant, selon le calendrier britannique existant. Le premier avis portait sur les travaux publics, dont les deux labs ont depuis confirmé qu'ils étaient distincts des signalements confidentiels. [Analyse du NCSC](https://www.ncsc.gov.uk/sites/default/files/2026-12/NCSC-statement-on-recent-post-quantum-cryptography-research_1.pdf) · [Réaction du NCSC à l'avis américain](https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography)
 
 ## Qu'est-ce qui vérifie la mise à jour ?
 

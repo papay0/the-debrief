@@ -1,0 +1,25 @@
+---
+title: "A Checked Proof Still Has Dependencies"
+date: "2026-12-06"
+description: "Google DeepMind's Formal Papers turns existing research into Lean projects. The useful part is being able to see which assumptions a result still depends on before you reuse it."
+tags: ["Google DeepMind", "AI Research", "Formal Verification", "Lean", "Open Source"]
+draft: false
+---
+
+## The Short Version
+
+A PDF tells you a theorem follows from a result in another paper. A formal proof can tell you exactly where that result enters the argument. That's useful even if the second result hasn't been proved in the same system yet, as long as you can see where the checking stops.
+
+This weekend, Google DeepMind's Formal Papers project put AI-generated Lean 4 versions of existing math and computer science papers on GitHub. Each work lives in its own project and pins a revision of PaperLib, a shared library built on Mathlib and other Lean libraries. The project is an experimental collection of translations, not a batch of newly discovered theorems. DeepMind warns that the generated definitions, statements and explanatory notes can be wrong. [Formal Papers and PaperLib](https://github.com/google-deepmind/formal-papers) · [2026 collection](https://github.com/google-deepmind/formal-papers-2026)
+
+## Where the checker stops
+
+An argument can rely on a result that's well established in the literature but missing from the Lean libraries. If you had to formalize all of that background first, a single paper could turn into years of prerequisites. PaperLib sometimes states such a result as a named assumption, a *megatheorem* backed by a Lean axiom. Lean can check that the rest of the proof follows from that assumption. It doesn't check the proof of the assumption itself, and it can't tell whether the project's statement matches the one in the cited paper. [PaperLib's megatheorems](https://github.com/google-deepmind/formal-papers#formal-papers--paperlib) · [Lean's proof validation guide](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
+
+The useful design choice is that the dependency survives the build. The project records axiom dependencies in each paper's `formalization.yaml`, and Lean's `#print axioms` can show what an individual theorem relies on, including through imports. If someone formalizes a missing result and replaces the axiom, a downstream proof that reuses the declaration can be checked again without relying on that assumption. That's a review queue you can work through, one result at a time. [Project structure and audit tools](https://github.com/google-deepmind/formal-papers#organization-of-downstream-formal-papers--repositories)
+
+## Start with the result you're about to cite
+
+I'd open the original paper next to one formalized result. Check the version, compare the hypotheses and conclusion, then inspect the axiom list. If the paper covers all finite graphs and the formal version only handles a narrower class, a green check is still a green check for the narrower statement. Conversely, if the statements match but one depends on a megatheorem, record that dependency when you reuse it. DeepMind explicitly says its notes about discrepancies aren't findings of errors in the source papers. [DeepMind's caveats](https://github.com/google-deepmind/formal-papers#expect-mistakes)
+
+What I'd want to pass to the next person is a link to the source, the exact revision and theorem I checked, and a list of assumptions that are still open in Lean. That information will outlast any count of how many papers landed on GitHub this weekend.

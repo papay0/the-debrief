@@ -6,6 +6,12 @@ tags: ["AI Safety", "Cryptography", "Cybersecurity", "Infrastructure"]
 draft: false
 ---
 
+## December 6 update: Who found what
+
+On December 5, OpenAI and Anthropic said that researchers at the two labs separately identified longstanding mathematical weaknesses while testing unreleased models, and that they reported those findings to the U.S. government ahead of its December 2 statement. The labs say the weaknesses pose no immediate threat to the public, do not affect NIST's post-quantum standards, and are separate from Anthropic's public lattice-cryptography papers. They did not name the affected algorithms or publish the methods. [OpenAI and Anthropic's joint statement](https://openai.com/index/joint-statement-recent-advances-cryptography/) · [Associated Press reporting](https://apnews.com/article/bd8ee8d5cfe695f147b2acd85f62b592)
+
+The labs now say they aim to migrate their own systems in the first half of 2027, with critical systems done earlier. That's a change to their plans. It doesn't establish a new deadline for everyone else or tell you which of your systems are affected. I'd use the new timeline to ask vendors which products will be ready at your next replacement window, and what they'll support until then.
+
 ## The Short Version
 
 You can usually update a cryptography library on a server. Now try changing the signature algorithm a device uses to decide whether it can boot. The code that makes that decision may have been fixed when the device was built. The next chance to change it might be the next hardware purchase.
@@ -16,7 +22,7 @@ On December 2, the NSA urged owners, operators and vendors of U.S. National Secu
 
 In a separate joint statement, the NSA, CISA and the Office of the National Cyber Director said U.S. AI companies had disclosed findings affecting some cryptography in use. The agencies said they did not assess the recent advances as an immediate and widespread threat. The statement doesn't name the affected algorithms or say which findings prompted the warning. The NSA's call to act immediately is directed at a defined set of national security systems. [U.S. joint statement](https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf)
 
-The U.K.'s NCSC addressed two questions in two statements. On December 1, it assessed Anthropic's published research and said the theoretical result did not pose a practical threat to the deployed post-quantum standards ML-KEM and ML-DSA. On December 2, it said the U.S. advisory reinforced the case for acting now within the U.K.'s existing timetable. The U.K. review of a public paper doesn't tell us what was in the private disclosures. [NCSC research assessment](https://www.ncsc.gov.uk/sites/default/files/2026-12/NCSC-statement-on-recent-post-quantum-cryptography-research_1.pdf) · [NCSC response to the U.S. advisory](https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography)
+The U.K.'s NCSC addressed two questions in two statements. On December 1, it assessed Anthropic's published research and said the theoretical result did not pose a practical threat to the deployed post-quantum standards ML-KEM and ML-DSA. On December 2, it said the U.S. advisory reinforced the case for acting now within the U.K.'s existing timetable. The first statement assessed the public research, which the labs have since confirmed is separate from their private disclosures. [NCSC research assessment](https://www.ncsc.gov.uk/sites/default/files/2026-12/NCSC-statement-on-recent-post-quantum-cryptography-research_1.pdf) · [NCSC response to the U.S. advisory](https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography)
 
 ## Ask what verifies the update
 
