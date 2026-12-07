@@ -1,0 +1,19 @@
+---
+title: "Your Agent's Terraform State Is Sensitive"
+date: "2026-12-07"
+description: "Anthropic's Terraform beta makes Claude Managed Agents reviewable as infrastructure. It also puts prompts, tool schemas and configured memory in a place teams may be used to treating as plumbing."
+tags: ["Anthropic", "AI Agents", "Developer Tools", "Terraform", "Infrastructure"]
+draft: false
+---
+
+## The Short Version
+
+An agent gets a new tool. That might be a quick edit in a console. In Terraform it can be a pull request, with a plan a teammate can review before the change goes live. The question is what else that plan shows them.
+
+Anthropic released its official Terraform provider in public beta on December 3. It covers Claude Platform resources such as workspaces and service accounts, and Claude Managed Agents resources such as agents, environments, vaults and skills. Resource types and arguments can change during the beta. [Anthropic's release note](https://claude.com/changelog/manage-claude-platform-with-terraform) · [Provider documentation](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform)
+
+## Review the change without publishing the agent
+
+Anthropic's documentation says Terraform state holds system prompts, custom tool schemas, configured memory content and skill text supplied inline. Marking a value sensitive hides it from normal plan output but doesn't remove it from state. Some credential fields are write-only, so those values aren't kept in state or plans as resource attributes. Anthropic still recommends supplying them via ephemeral variables because saved plans can otherwise record the input values. [What state stores](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior#state-and-plan-output) · [How to protect state and plans](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/operations#keep-state-and-plans-safe)
+
+I'd start in a sandbox with a dummy prompt and one tool. Check who can read the state, what the review bot posts, and what CI keeps as an artifact. Keep full plans and state behind restricted access, and surface the useful review question in the pull request: did the agent gain a tool, a credential or a wider scope? Also check what removal means before importing anything important. On the Claude API, destroying an agent resource permanently archives the agent and its deployments. Reverting a commit later isn't the same as undoing that operation. [Resource and destroy behavior](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior#managed-agents-resources)

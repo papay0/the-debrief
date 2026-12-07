@@ -1,0 +1,25 @@
+---
+title: "The Reviewer Needs the Workspace"
+date: "2026-12-07"
+description: "The ARC-AGI-2 Grand Prize winner handed its reviewer two solvers' programs and test results. An experiment with written summaries shows why that mattered."
+tags: ["AI Agents", "AI Research", "Benchmarks", "Developer Tools", "Open Source"]
+draft: false
+---
+
+## The Short Version
+
+Two coding agents solve the same puzzle. Both pass the examples. Their answers to the new case disagree. A reviewer with two summaries has to guess which explanation to trust. A reviewer with both programs can run them and see exactly where they part company.
+
+On December 4, the ARC Prize Foundation awarded its first Grand Prize to Yi-Chia Chen of the Fields Model Initiative. Her entry scored 91.25% on the private ARC-AGI-2 evaluation. Each task shows examples of how one colored grid is transformed into another, then asks the system to apply the rule to a new grid. Four teams cleared 85% on the private test under Kaggle's compute limits, without internet access. The score belongs to the submitted system, which in Chen's case included a compressed Qwen3.8-Flash-Next model, coding tools and an orchestrated review step. [ARC Prize results](https://arcprize.org/blog/arc-prize-2026-results-analysis) · [Fields Model write-up](https://fieldsmodel.org/arc-prize)
+
+## Pass on the attempts, not just the answers
+
+Chen's system starts with two solvers working in separate workspaces. Each writes a transformation program and can check it against the demonstrations. A third agent gets both workspaces and can run code of its own. That's useful when the demonstrations are ambiguous: a program that rotates a shape and one that moves its pixels according to a different rule might both pass the examples. The reviewer can inspect what each program actually does, try another interpretation and revise the proposed grids. The competition allows two candidate outputs per test input. [Chen and Frieder's technical report, sections 2 and 4](https://preprints.friederrrr.org/ARC_Prize_2026_Chen_Frieder.pdf)
+
+The report has a comparison I'd pay more attention to than the headline score. An earlier setup used three explorers followed by a refiner. On public tasks it went from 72.78% to 81.11% when the handoff used workspace files instead of a written summary, at the same generated-token budget. Both figures use the two-attempt scoring rule. This wasn't the private test or the winning configuration. It does give you a concrete thing to try before buying a bigger model. [Technical report, section 3.2](https://preprints.friederrrr.org/ARC_Prize_2026_Chen_Frieder.pdf#page=7)
+
+## Give your next reviewer something it can run
+
+I'd start with a data migration or a parsing bug, the sort of task where two patches can pass the examples and still disagree on an edge case. Keep each proposed patch, the inputs it saw and the test output. Let the reviewer run both versions against a case neither solver saw. Then compare that workflow with your usual chat summary under the same time or token budget. Count correct fixes and how many attempts actually finish before the deadline.
+
+Another opinion may help. First see what happens when the reviewer can reproduce the work.

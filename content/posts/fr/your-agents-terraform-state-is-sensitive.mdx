@@ -1,0 +1,19 @@
+---
+title: "L'état Terraform de votre agent contient des données sensibles"
+date: "2026-12-07"
+description: "La bêta Terraform d'Anthropic permet de relire la configuration d'un agent Claude comme le reste de l'infrastructure. Elle conserve aussi ses prompts, les schémas de ses outils et sa mémoire configurée dans l'état Terraform."
+tags: ["Anthropic", "Agents IA", "Outils développeurs", "Terraform", "Infrastructure"]
+draft: false
+---
+
+## L'essentiel
+
+Un agent gagne un nouvel outil. C'est le genre de changement qu'on peut faire vite dans une console. Avec Terraform, il peut passer par une pull request, et un collègue peut relire le plan avant la mise en production. Reste à savoir ce que ce plan lui montre d'autre.
+
+Le 3 décembre, Anthropic a publié son provider Terraform officiel en bêta publique. Il gère des ressources de la plateforme Claude, comme les espaces de travail et les comptes de service, ainsi que des ressources de Claude Managed Agents : agents, environnements, coffres et skills. Les types de ressources et leurs paramètres peuvent encore changer pendant la bêta. [Annonce d'Anthropic](https://claude.com/changelog/manage-claude-platform-with-terraform) · [Documentation du provider](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform)
+
+## Relire la modification sans exposer l'agent
+
+D'après la documentation d'Anthropic, l'état Terraform contient les prompts système, les schémas des outils personnalisés, la mémoire définie dans la configuration et le texte des skills fourni directement. Marquer une valeur comme sensible la masque dans l'affichage courant du plan, mais ne la retire pas de l'état. Certains champs d'identification sont accessibles uniquement en écriture : leur valeur n'est conservée ni dans l'état ni dans le plan comme attribut de la ressource. Anthropic recommande tout de même de les alimenter avec des variables éphémères, car les plans enregistrés peuvent sinon conserver la valeur passée en entrée. [Ce que contient l'état](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior#state-and-plan-output) · [Protection de l'état et des plans](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/operations#keep-state-and-plans-safe)
+
+Je commencerais dans un bac à sable, avec un prompt fictif et un seul outil. Vérifiez qui peut lire l'état, ce que le bot publie dans la pull request et quels fichiers la CI conserve. Restreignez l'accès aux plans complets et à l'état. Dans la pull request, faites ressortir la question qui mérite d'être relue : l'agent gagne-t-il un outil, un accès ou un périmètre plus large ? Et avant d'importer quoi que ce soit d'important, vérifiez l'effet d'une suppression. Sur l'API Claude, détruire la ressource d'un agent archive définitivement l'agent et ses déploiements. Annuler un commit ne revient pas à annuler cette opération. [Comportement des ressources à la suppression](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior#managed-agents-resources)

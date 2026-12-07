@@ -1,0 +1,25 @@
+---
+title: "Pour relire le travail, il faut les fichiers"
+date: "2026-12-07"
+description: "Le système qui a remporté le grand prix d'ARC-AGI-2 transmet les programmes et les résultats de deux agents à un troisième. Une comparaison avec des résumés écrits montre pourquoi ça compte."
+tags: ["Agents IA", "Recherche IA", "Benchmarks", "Outils développeurs", "Open Source"]
+draft: false
+---
+
+## L'essentiel
+
+Deux agents de code résolvent le même puzzle. Tous deux passent les exemples, mais leurs réponses divergent sur le nouveau cas. Avec deux résumés, l'agent chargé de la relecture doit choisir quelle explication croire. Avec les deux programmes, il peut les lancer et voir exactement où leurs résultats divergent.
+
+Le 4 décembre, l'ARC Prize Foundation a décerné son premier grand prix à Yi-Chia Chen, de la Fields Model Initiative. Son système a obtenu 91,25 % sur le test privé d'ARC-AGI-2. Chaque exercice montre comment une grille colorée se transforme en une autre, puis demande d'appliquer la règle à une nouvelle grille. Quatre équipes ont dépassé 85 % sur le test privé, dans les limites de calcul de Kaggle et sans accès à Internet. Le score est celui du système soumis. Dans le cas de Chen, il comprend une version compressée de Qwen3.8-Flash-Next, des outils de code et une étape de relecture. [Résultats de l'ARC Prize](https://arcprize.org/blog/arc-prize-2026-results-analysis) · [Présentation de Fields Model](https://fieldsmodel.org/arc-prize)
+
+## Transmettez les essais avec les réponses
+
+Le système de Chen lance deux agents qui travaillent chacun dans leur coin. Chacun écrit un programme de transformation et peut le vérifier sur les exemples donnés. Un troisième agent récupère les deux espaces de travail et peut exécuter son propre code. C'est utile quand les exemples sont ambigus : un programme qui fait pivoter une forme et un autre qui déplace ses pixels selon une autre règle peuvent réussir tous les deux. L'agent de relecture peut examiner ce que font les programmes, essayer une autre interprétation et revoir les grilles proposées. Le concours autorise deux réponses par grille à compléter. [Rapport technique de Chen et Frieder, sections 2 et 4](https://preprints.friederrrr.org/ARC_Prize_2026_Chen_Frieder.pdf)
+
+Il y a dans le rapport un comparatif qui m'intéresse plus que le classement. Une version antérieure faisait travailler trois agents d'exploration, puis un agent de relecture. Sur des exercices publics, elle passe de 72,78 % à 81,11 % quand les fichiers de travail remplacent le résumé écrit, à budget de tokens générés identique. Les deux scores suivent le barème à deux essais. Ce n'est ni le test privé ni la configuration gagnante. Mais ça donne quelque chose de précis à essayer avant de payer pour un plus gros modèle. [Rapport technique, section 3.2](https://preprints.friederrrr.org/ARC_Prize_2026_Chen_Frieder.pdf#page=7)
+
+## Donnez quelque chose à exécuter à l'agent qui relit
+
+Je partirais d'une migration de données ou d'un bug de parsing, le genre de tâche où deux correctifs peuvent passer les exemples sans traiter un cas limite de la même façon. Gardez chaque correctif, les entrées utilisées et les résultats des tests. Faites tourner les deux versions sur un cas inédit pour les deux agents. Puis comparez cette méthode à votre résumé habituel, avec le même délai ou le même budget de tokens. Comptez les corrections qui fonctionnent et les tentatives qui arrivent au bout dans le temps imparti.
+
+Un autre avis peut aider. Voyez d'abord ce qui change quand la personne, ou l'agent, qui relit peut refaire le test.
