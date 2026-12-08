@@ -1,0 +1,25 @@
+---
+title: "Votre agent d'optimisation a besoin d'une file d'attente"
+date: "2026-12-08"
+description: "L'agent de Meta trouve des pistes d'optimisation plus vite que les équipes ne les valident. Il faut décider quels essais peuvent tourner en même temps et qui peut les arrêter."
+tags: ["Meta", "Agents IA", "Inférence", "Infrastructure", "Outils développeurs"]
+draft: false
+---
+
+## L'essentiel
+
+Un agent veut envoyer plus de requêtes vers un groupe de serveurs. Un autre veut que ce même groupe réduise sa capacité plus tôt. Prises séparément, les deux propositions se tiennent. Lancez-les ensemble et, si la latence grimpe, vous ne saurez pas forcément laquelle est en cause.
+
+Le 7 décembre, Meta a décrit son Ads Serving Efficiency Agent, un outil interne qui coordonne des agents spécialisés pour repérer et proposer des changements sur le parc d'inférence publicitaire. Meta estime qu'il a contribué à environ deux tiers de l'objectif d'efficacité du service en quatre mois. C'est une part de l'objectif interne, pas une baisse de deux tiers de la capacité du parc. Les équipes examinent les propositions et surveillent les déploiements. D'après Meta, les agents trouvent désormais des pistes plus vite que les équipes ne peuvent les valider. [Retour technique de Meta](https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/)
+
+## Deux canaris peuvent se gêner
+
+Un déploiement canari soumet une petite partie du trafic réel à un changement avant de l'étendre. Sur un service d'inférence, il peut faire apparaître ce qu'un test de charge bien propre ne reproduit pas : un routage inégal, de vraies pointes de trafic et les effets de nombreuses requêtes qui arrivent d'un coup. Mais deux essais peuvent toucher le même déploiement. Même si chacun paraît acceptable seul, il devient difficile de démêler leurs effets quand ils mobilisent la même capacité au même moment.
+
+Meta dit construire un système de validation qui planifierait les essais, limiterait la part totale du parc exposée et n'élargirait le déploiement qu'une fois les critères prédéfinis satisfaits. En cas d'échec, il arrêterait l'expérience et rétablirait la configuration précédente. L'agent propose un changement ciblé et un résultat attendu ; un autre système décide de l'exposition et du retour arrière, et les équipes gardent le dernier mot. C'est le fonctionnement décrit pour la suite, pas une boucle déjà entièrement automatisée. [Plan de validation progressive de Meta](https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/)
+
+## Décidez d'abord quels essais ne doivent pas se croiser
+
+Je partirais d'un seul service. Pour chaque proposition, notez les ressources partagées qu'elle touche, le gain attendu, l'indicateur à surveiller et la personne qui peut arrêter l'essai. Un test de regroupement des requêtes et un test de mise à l'échelle automatique sur les mêmes réplicas peuvent attendre leur tour. Une instance plus petite peut coûter moins cher pour une requête moyenne ; fixez avant l'essai le seuil de latence à respecter pour les requêtes les plus lentes, y compris pendant un pic représentatif.
+
+Gardez aussi la trace des essais qui n'ont rien fait gagner. L'agent suivant devrait pouvoir voir qu'un changement a déjà échoué dans des conditions comparables. Sinon, le flot de propositions donne surtout à l'équipe d'astreinte plus d'occasions de relancer le test de la semaine dernière.

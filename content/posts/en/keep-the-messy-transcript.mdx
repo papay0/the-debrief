@@ -1,0 +1,19 @@
+---
+title: "Keep the Messy Transcript"
+date: "2026-12-08"
+description: "Cohere's two new speech models offer both clean and verbatim transcripts. Use the clean version for reading, and keep a timestamped way to check what was said."
+tags: ["Cohere", "Voice AI", "Transcription", "Open Models", "Developer Tools"]
+draft: false
+---
+
+## The Short Version
+
+Someone says, “We can ship on Tuesday. Wait, Thursday, if the test passes.” A readable meeting note can skip the false start. A teammate checking the commitment might want to hear the correction and the condition for themselves.
+
+On December 7, Cohere released Transcribe 2 and a 450-million-parameter Nano variant. Both have downloadable Apache 2.0 weights and support 14 languages. Cohere's API gives you a choice between a verbatim mode and a clean one that removes disfluencies like fillers and repetitions. Both models can return word-level timestamps. The distinction I'd use is between text that's easy to read and a record you can check against the audio. [Cohere's release notes](https://docs.cohere.com/changelog/transcribe-2) · [Model card](https://huggingface.co/CohereLabs/cohere-transcribe-2.0)
+
+## Make the quote playable
+
+For dictation headed straight into a draft, I'd start with clean mode. For recordings people will quote or use to assign work, I'd keep a timestamped verbatim version alongside the notes when the consent and retention policy allow it. Link the consequential line to a short stretch of audio so a reader can verify it. Verbatim mode can still mishear a date or a name, and timestamps tell you when words were spoken, not who said them. Cohere's models don't separate speakers. [Cohere's model capabilities and limits](https://docs.cohere.com/v2/docs/transcribe)
+
+Before switching a meeting workflow, try both modes on a few recordings with corrections, overlapping voices, numbers and names. Compare the decisions a reader would take away, then see how quickly they can find the audio that settles any disagreement. A cleaner transcript earns its keep when it saves reading time without making the source harder to check.

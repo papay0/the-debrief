@@ -1,0 +1,25 @@
+---
+title: "Your Optimization Agent Needs a Canary Queue"
+date: "2026-12-08"
+description: "Meta says its ads inference agent finds changes faster than engineers can validate them. The next bottleneck is deciding which experiments can run together and who gets to stop them."
+tags: ["Meta", "AI Agents", "Inference", "Infrastructure", "Developer Tools"]
+draft: false
+---
+
+## The Short Version
+
+One agent wants to send more requests to a set of servers. Another wants to make the same servers scale down sooner. Both proposals look sensible in isolation. Run them together and a latency spike won't tell you which change caused it.
+
+On December 7, Meta described its Ads Serving Efficiency Agent, an internal system that coordinates specialist agents to find and propose changes across its ads inference fleet. Meta says it contributed to roughly two-thirds of the service's capacity-efficiency target in its first four months. That's a share of an internal target, not a two-thirds reduction in fleet capacity. Engineers review proposals and monitor rollouts. Meta says agents now find opportunities faster than its teams can validate them. [Meta's engineering write-up](https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/)
+
+## A canary can collide with another canary
+
+A canary sends a small slice of live traffic through a proposed change before it reaches everyone else. For an inference service, that can expose what a clean load test misses: uneven routing, real request bursts and the effect of many requests landing together. It also means two well-intentioned tests can affect the same deployment. Even if both look acceptable on their own, their effects can be hard to separate when they use the same capacity at the same time.
+
+Meta says it's building a validation system that would schedule those tests, limit how much of the fleet they can touch in aggregate, and expand exposure only when predefined checks pass. It would stop and roll back on failure. The proposer supplies a narrow patch and an expected outcome; a separate system controls exposure and rollback, with engineers retaining final approval. That's the design Meta describes for the next phase, not a claim that the whole loop is already automated. [Meta's staged validation plan](https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/)
+
+## Start by deciding what can't run together
+
+I'd start with one service. For each proposal, record the shared resources it'll touch, the expected gain, the guardrail metric and who can stop it. A batching experiment and an autoscaling experiment on the same replica pool can wait their turn. A smaller instance size might save money on an average request; make it pass a tail-latency threshold that was agreed before the test, including during a representative traffic peak.
+
+Keep the experiments that found no savings, too. The next agent should be able to see that a change already failed under comparable conditions. Otherwise a faster stream of proposals just gives the on-call engineer more ways to run last week's test again.

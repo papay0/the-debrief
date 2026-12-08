@@ -1,0 +1,19 @@
+---
+title: "Gardez aussi la transcription brute"
+date: "2026-12-08"
+description: "Les nouveaux modèles de Cohere proposent une transcription épurée ou mot à mot. Gardez la première pour la lecture et un repère dans l'audio pour vérifier ce qui a été dit."
+tags: ["Cohere", "IA vocale", "Transcription", "Modèles ouverts", "Outils développeurs"]
+draft: false
+---
+
+## L'essentiel
+
+Quelqu'un dit : « On peut livrer mardi. Attends, jeudi, si le test passe. » Un compte rendu peut faire l'économie du faux départ. La personne qui veut vérifier l'engagement préférera peut-être réécouter la correction et la condition.
+
+Le 7 décembre, Cohere a publié Transcribe 2 et une version Nano de 450 millions de paramètres. Les deux prennent en charge 14 langues et leurs poids sont téléchargeables sous licence Apache 2.0. L'API laisse le choix entre un mode mot à mot et un mode épuré, qui retire notamment les hésitations et les répétitions. Les deux modèles peuvent indiquer le début et la fin de chaque mot. Ce qui m'intéresse, c'est la différence entre un texte agréable à lire et une trace qu'on peut vérifier à l'écoute. [Notes de version de Cohere](https://docs.cohere.com/changelog/transcribe-2) · [Fiche du modèle](https://huggingface.co/CohereLabs/cohere-transcribe-2.0)
+
+## Permettez de réécouter une citation
+
+Pour dicter un brouillon, je commencerais par le mode épuré. Pour un enregistrement qui servira à citer quelqu'un ou à attribuer des tâches, je garderais une version mot à mot horodatée à côté du compte rendu, si les règles de consentement et de conservation le permettent. Reliez la phrase qui compte à un court passage audio pour qu'on puisse la vérifier. Le mode mot à mot peut quand même mal entendre une date ou un nom. L'horodatage indique quand les mots ont été prononcés, pas par qui : les modèles de Cohere ne distinguent pas les intervenants. [Fonctions et limites des modèles Cohere](https://docs.cohere.com/v2/docs/transcribe)
+
+Avant de changer votre façon de prendre des notes en réunion, essayez les deux modes sur quelques enregistrements avec des corrections, des voix qui se chevauchent, des chiffres et des noms. Comparez les décisions qu'un lecteur en retiendrait, puis voyez combien de temps il lui faut pour retrouver le passage qui tranche en cas de doute. Une transcription épurée vaut le coup si elle fait gagner du temps à la lecture sans compliquer le retour à la source.
