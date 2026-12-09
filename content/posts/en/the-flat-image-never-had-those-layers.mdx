@@ -1,0 +1,27 @@
+---
+title: "The Flat Image Never Had Those Layers"
+date: "2026-12-09"
+description: "Nano Banana 3 can turn a flat image into editable layers. The useful test is what you can change in your own editor, and what the model had to invent to let you change it."
+tags: ["Google", "Gemini", "Image Generation", "Design", "Developer Tools"]
+draft: false
+---
+
+## The Short Version
+
+You have last year's poster as a PNG. The date changed. The designer who made it is on vacation, and nobody can find the source file. An image model can already make a convincing new poster. What you wanted was to change the date.
+
+On December 8, Google introduced Nano Banana 3. It can separate objects, text and backgrounds in a flat image and generate what was hidden behind them. Its API also offers separate transparent PNG layers or a layered SVG with editable text. In [Google's launch demo](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/), click the landscape to see the figure, rocks and ridgeline pull apart. That's an editable reconstruction. It isn't the source file.
+
+## Move the object before you trust the layer
+
+A flat image only records what was visible. Move a bottle to the left and the label may come with it, but the counter behind the bottle was never in the image. The model has to make up that patch of counter. For a new campaign graphic, that might be exactly what you need. If the image is meant to show how a real space was arranged, the new patch tells you nothing about what was there.
+
+I'd compare the recomposed image with the original before changing anything. Then move the foreground and look at what it exposes. Is the seam in the counter still continuous? Does the bottle leave its shadow behind? Put the cutout on a light background and a dark one to catch a fringe you wouldn't see in the original. Those checks tell you more about whether the layers are reusable than looking at the composite alone. [Google Cloud's guide to transparent layers](https://docs.cloud.google.com/gemini/platform/models/capabilities/transparent-images)
+
+## Make the next edit without the model
+
+For the poster, open the SVG in the editor your team actually uses. Change the date, replace the headline with the longer French version, and export it. Check whether the text stayed editable and whether the type and layout survived. Google's SVG puts editable text alongside embedded raster images. It's a way to keep the headline live, not a promise that the poster has become an all-vector file. [Google Cloud's SVG documentation](https://docs.cloud.google.com/gemini/platform/models/capabilities/svg-layering)
+
+There's one detail I'd put in an integration test: Google says the API can return only a flattened PNG if it doesn't produce the SVG. The preview can look fine even though the editable file is missing. Check for the SVG itself before calling the job done.
+
+I wouldn't replace an original design file with a reconstruction. I'd use this for the jobs that start because there isn't one. The win is giving the next person a file they can revise on their own.

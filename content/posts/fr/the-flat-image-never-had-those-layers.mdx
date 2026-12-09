@@ -1,0 +1,27 @@
+---
+title: "L'image aplatie n'avait pas ces calques"
+date: "2026-12-09"
+description: "Nano Banana 3 peut transformer une image aplatie en calques modifiables. Reste à voir ce qu'on peut retoucher dans son propre logiciel et ce que le modèle a dû inventer."
+tags: ["Google", "Gemini", "Génération d'images", "Design", "Outils développeurs"]
+draft: false
+---
+
+## L'essentiel
+
+Il vous reste le PNG de l'affiche de l'an dernier. Il faut changer la date. La personne qui l'a créée est en vacances et personne ne retrouve le fichier source. Un modèle d'image sait déjà vous refaire une affiche tout à fait convenable. Vous vouliez juste changer la date.
+
+Le 8 décembre, Google a présenté Nano Banana 3. Le modèle peut séparer les objets, le texte et le fond d'une image aplatie, puis générer ce que ces éléments masquaient. L'API propose des calques PNG transparents séparés ou un SVG avec du texte modifiable. Dans [la démo de Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/), cliquez sur le paysage pour séparer le personnage, les rochers et la ligne de crête. On obtient une reconstruction qu'on peut retoucher. Pas le fichier source.
+
+## Déplacez l'objet avant de vous fier au calque
+
+Dans une image aplatie, il n'y a que ce qui était visible. Décalez une bouteille vers la gauche : l'étiquette peut suivre, mais le bout de comptoir derrière la bouteille n'a jamais figuré dans l'image. Le modèle doit l'inventer. Pour créer un nouveau visuel de campagne, c'est peut-être exactement ce qu'il vous faut. Si l'image est censée montrer comment un lieu réel était aménagé, ce raccord ne vous apprend rien sur ce qui se trouvait là.
+
+Je comparerais les calques recomposés à l'original avant de toucher à quoi que ce soit. Ensuite, je déplacerais l'objet au premier plan pour voir ce qu'il découvre. La jointure du comptoir se prolonge-t-elle correctement ? L'ombre reste-t-elle à l'endroit où était la bouteille ? Posez aussi la découpe sur un fond clair, puis sur un fond sombre : un liseré invisible dans l'image d'origine peut ressortir. Ces vérifications en disent plus sur la possibilité de réutiliser les calques qu'un simple coup d'œil à l'image recomposée. [Guide de Google Cloud sur les calques transparents](https://docs.cloud.google.com/gemini/platform/models/capabilities/transparent-images)
+
+## Faites la retouche suivante sans le modèle
+
+Pour l'affiche, ouvrez le SVG dans le logiciel dont votre équipe se sert au quotidien. Changez la date, remplacez le titre par la version française, plus longue, puis exportez. Vérifiez que le texte reste modifiable dans le logiciel et que la police et la mise en page tiennent à l'export. Le SVG de Google associe du texte modifiable à des images matricielles intégrées. On peut reprendre le titre, mais ça ne veut pas dire que toute l'affiche est vectorielle. [Documentation SVG de Google Cloud](https://docs.cloud.google.com/gemini/platform/models/capabilities/svg-layering)
+
+Je mettrais aussi un détail dans les tests d'intégration : Google indique que l'API peut renvoyer uniquement un PNG aplati si elle ne produit pas le SVG. L'aperçu peut être impeccable alors que le fichier modifiable manque. Vérifiez la présence du SVG avant de considérer le travail terminé.
+
+Je ne remplacerais pas un fichier source par une reconstruction. Je m'en servirais justement quand on n'a plus ce fichier. Le vrai gain, c'est que la personne suivante puisse faire sa retouche toute seule.
