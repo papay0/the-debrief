@@ -1,0 +1,33 @@
+---
+title: "Your Agent Is Not the Median Query"
+date: "2026-12-10"
+description: "OpenAI's electricity and water report gives us a better baseline for ChatGPT and Codex. To budget for an agent, measure the whole job, including the tries that don't work."
+tags: ["OpenAI", "AI Agents", "Inference", "Energy", "Infrastructure"]
+draft: false
+---
+
+## The Short Version
+
+Asking ChatGPT to shorten a sentence and asking Codex to fix a failing test can both start with one message. In the second case, you might come back to three attempted fixes and a test suite still running. Counting messages makes those two jobs look a lot more alike than they are.
+
+On December 9, OpenAI published estimates of the electricity and water used to serve ChatGPT and Codex queries in July 2026. It sampled 0.1% of queries and combined hourly GPU energy readings with records from three cloud providers covering more than a quarter of its inference capacity. The study counts a query as one user interaction plus the inference requests used to answer it, rather than one model call. The estimates include a share of cooling, idle equipment and other overhead. The headline numbers cover serving those products, not API traffic or the full footprint of training and manufacturing. [OpenAI's technical report, sections 3 and 4](https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf)
+
+## There's more than one number on the bill
+
+| Per query | Median | 90th percentile | Mean |
+| --- | ---: | ---: | ---: |
+| Electricity | 0.33 Wh | 2.7 Wh | 2.9 Wh |
+| Water consumed onsite | 0.002 mL | 1.0 mL | 0.97 mL |
+| Water consumed to generate electricity (U.S. sites only) | 0.91 mL | 11 mL | 11 mL |
+
+Source: [Table 1 of OpenAI's July 2026 estimates](https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf#page=11).
+
+The mean electricity use was nearly nine times the median. The median tells you where the middle query landed. Multiply it by the number of queries and you'll underestimate total electricity for this mix. The mean is the better starting point for that calculation, but it still isn't your agent's mean. [Sustainable AI Group's analysis](https://sustainableaigroup.com/openai-dec2026) points out that the published figures don't give enough detail by model and task to make that jump.
+
+The two water rows answer different questions. One is about operating the data center. The other is about generating the electricity it draws, which can consume water in a different watershed. The latter is a U.S.-only estimate based on the grid mix where and when requests ran. For a town considering a new data center, neither per-query figure tells you what the facility will draw from its water supply in August or how much power it will need at peak hours.
+
+## Count the tries that didn't ship
+
+For a coding agent, I'd start with a batch of real maintenance tasks: a small dependency bump, a flaky test, a change that needs a second attempt. Compare two configurations using the same acceptance criteria. If you can meter electricity, add up the energy used by **all** attempts, including retries and abandoned runs, then divide by the number of fixes somebody actually accepts. On a hosted service without that data, track tokens by model, run time and tool calls separately. Don't turn those into watt-hours with the number from this report.
+
+That's where I'd look for the savings. A tighter stop condition can prevent the fourth attempt at a bad fix. A cheaper model can do the first pass, but if it doubles the rework, it may not save anything. Measure what it takes to get the fix through review, not what it takes to get the agent to say it's done.

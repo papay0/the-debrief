@@ -1,0 +1,33 @@
+---
+title: "Votre agent n'est pas la requête médiane"
+date: "2026-12-10"
+description: "Le rapport d'OpenAI sur l'eau et l'électricité donne des repères pour ChatGPT et Codex. Pour évaluer un agent, comptez le travail entier, y compris les tentatives ratées."
+tags: ["OpenAI", "Agents IA", "Inférence", "Énergie", "Infrastructure"]
+draft: false
+---
+
+## L'essentiel
+
+Demander à ChatGPT de raccourcir une phrase ou à Codex de réparer un test qui échoue, ça commence dans les deux cas par un message. Dans le second, vous pouvez revenir et trouver trois tentatives de correction et des tests qui tournent encore. À compter les messages, on finirait par croire que c'est le même travail.
+
+Le 9 décembre, OpenAI a publié ses estimations de la consommation d'électricité et d'eau liée aux requêtes ChatGPT et Codex en juillet 2026. L'équipe a échantillonné 0,1 % des requêtes et combiné des mesures horaires de consommation des GPU avec les relevés de trois fournisseurs cloud représentant plus du quart de sa capacité d'inférence. Une requête correspond ici à une interaction avec l'utilisateur et à tous les appels d'inférence nécessaires pour y répondre. Les estimations incluent une part du refroidissement, des équipements au repos et d'autres coûts de fonctionnement. Les chiffres ci-dessous couvrent le service de ces deux produits, pas le trafic de l'API ni l'empreinte complète de l'entraînement et de la fabrication. [Rapport technique d'OpenAI, sections 3 et 4](https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf)
+
+## La facture ne tient pas en un chiffre
+
+| Par requête | Médiane | 90e percentile | Moyenne |
+| --- | ---: | ---: | ---: |
+| Électricité | 0,33 Wh | 2,7 Wh | 2,9 Wh |
+| Eau consommée sur site | 0,002 mL | 1,0 mL | 0,97 mL |
+| Eau consommée pour produire l'électricité (sites américains uniquement) | 0,91 mL | 11 mL | 11 mL |
+
+Source : [tableau 1 des estimations d'OpenAI pour juillet 2026](https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf#page=11).
+
+La consommation moyenne d'électricité est presque neuf fois supérieure à la médiane. La médiane coupe les requêtes en deux : la moitié consomme moins, l'autre moitié plus. Si vous la multipliez par le nombre de requêtes, vous sous-estimez le total pour les usages étudiés. La moyenne est un meilleur point de départ pour ce calcul, mais ce n'est toujours pas celle de votre agent. [Le Sustainable AI Group](https://sustainableaigroup.com/openai-dec2026) souligne que les chiffres publiés ne sont pas assez détaillés par modèle et par type de tâche pour faire ce rapprochement.
+
+Les deux lignes sur l'eau ne répondent pas à la même question. La première concerne le fonctionnement du centre de données. La seconde concerne la production de l'électricité qu'il utilise, qui peut consommer de l'eau dans un autre bassin versant. Cette estimation ne porte que sur les sites américains et dépend des sources d'électricité qui alimentaient le réseau à l'endroit et à l'heure du traitement. Pour une commune qui envisage d'accueillir un centre de données, aucun de ces chiffres par requête ne dit combien d'eau le site prélèvera sur le réseau en août ni quelle puissance il demandera aux heures de pointe.
+
+## Comptez aussi les corrections qui n'ont pas abouti
+
+Pour un agent de développement, je partirais de vraies tâches de maintenance : une petite mise à jour de dépendance, un test instable, une modification à reprendre après un premier échec. Comparez deux configurations avec les mêmes critères de validation. Si vous pouvez mesurer l'électricité, additionnez la consommation de **toutes** les tentatives, même celles que vous abandonnez, puis divisez par le nombre de corrections effectivement acceptées. Sur un service hébergé qui ne donne pas ce chiffre, relevez séparément les tokens par modèle, la durée d'exécution et les appels aux outils. Ne les convertissez pas en wattheures à partir du chiffre de ce rapport.
+
+C'est là que je chercherais des économies. Une règle d'arrêt plus stricte peut éviter une quatrième tentative sur une mauvaise piste. Un modèle moins cher peut faire le premier passage, mais s'il faut deux fois plus de reprises, le gain risque de disparaître. Mesurez ce qu'il faut pour faire accepter la correction, pas ce qu'il faut pour que l'agent annonce qu'il a terminé.
