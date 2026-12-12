@@ -1,0 +1,25 @@
+---
+title: "The Model Chooses What to Watch"
+date: "2026-12-12"
+description: "GPT-6.3 Astra can revisit parts of a video at different frame rates and listen to the audio. Keep a record of what it inspected before trusting a claim about what didn't happen."
+tags: ["OpenAI", "AI Models", "Video", "Developer Tools", "AI Evaluation"]
+draft: false
+---
+
+## The Short Version
+
+In a recording of a checkout demo, you hear the confirmation chime just before the presenter says, “That didn't go through.” Did the page say the payment failed, or was the presenter talking about something else? The transcript gives you the sentence. A screenshot gives you a state. You need to put what you saw and what you heard in order.
+
+OpenAI released GPT-6.3 Astra on December 11. Its Responses API can process audio directly and lets the model inspect parts of a video through a tool called `video_read`. The model can request a time range, a frame rate and audio, then revisit a stretch in more detail. OpenAI's [interactive tennis example](https://developers.openai.com/api/docs/guides/tools-video-understanding) is worth opening: change the sampling rate and see how a bounce can fall between frames even though you can hear it. [OpenAI's launch announcement](https://openai.com/index/introducing-gpt-6-3-astra/)
+
+## A read is not the whole recording
+
+In [the Clipstral piece](/en/posts/the-transcript-cant-see-the-video), the job was finding a promising excerpt in a collection. Here, you've given the model a recording and asked it to establish what happened inside it. Going back for a closer look is useful. The catch is that the model first has to decide there is something worth going back for.
+
+For a review tool, I'd record the intervals actually returned to the model, the frame timestamps and whether each read included sound. OpenAI documents a client-handled option where the original video stays on your system and your application returns the requested frames and audio. The excerpt still goes to the model. A review screen could link a claim to the relevant seconds and let someone replay the original. I'd distinguish “not found in the parts inspected” from “didn't happen.” A confident answer with a timestamp doesn't settle that distinction. [OpenAI's documentation for client-handled reads](https://developers.openai.com/api/docs/guides/tools-video-understanding)
+
+## Test what happens between frames
+
+Start with a few recordings you know well. Put a brief on-screen message between coarse samples. Include a clip with an off-screen sound and one where the speaker corrects herself after a pause. Then include a case where the requested event really is absent. Score whether the answer is right, whether the linked interval supports it and whether the system admits when it didn't look closely enough. Compare with a simple baseline that samples at a fixed rate.
+
+I'd also count what each correct, verifiable answer costs. OpenAI charges for the frames and audio processed, including a second read of the same segment. A closer look can be worth paying for. The useful upgrade is being able to tell when the model took one. [How video reads are billed](https://developers.openai.com/api/docs/guides/tools-video-understanding)

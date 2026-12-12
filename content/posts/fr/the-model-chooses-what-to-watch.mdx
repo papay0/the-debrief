@@ -1,0 +1,25 @@
+---
+title: "Le modèle choisit ce qu'il regarde"
+date: "2026-12-12"
+description: "GPT-6.3 Astra peut revoir des passages vidéo à différentes cadences et écouter le son. Gardez une trace de ce qu'il a examiné avant de croire qu'un événement n'a pas eu lieu."
+tags: ["OpenAI", "Modèles IA", "Vidéo", "Outils développeurs", "Évaluation IA"]
+draft: false
+---
+
+## L'essentiel
+
+Dans l'enregistrement d'une démo de paiement, on entend le son de confirmation juste avant que la personne qui présente dise : « Ce n'est pas passé. » La page affiche-t-elle un échec de paiement, ou parle-t-elle d'autre chose ? La transcription donne la phrase. Une capture montre l'état de la page à un instant donné. Il faut remettre ce qu'on voit et ce qu'on entend dans le bon ordre.
+
+OpenAI a lancé GPT-6.3 Astra le 11 décembre. L'API Responses traite directement l'audio et permet au modèle d'examiner des portions d'une vidéo avec l'outil `video_read`. Il peut demander un intervalle, une cadence d'échantillonnage et le son, puis revenir sur un passage pour l'examiner de plus près. La [démo interactive de tennis](https://developers.openai.com/api/docs/guides/tools-video-understanding) vaut le détour : changez la cadence et regardez comment un rebond peut tomber entre deux images alors qu'on l'entend. [Annonce d'OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/)
+
+## Un passage ne vaut pas tout l'enregistrement
+
+Dans [l'article sur Clipstral](/fr/posts/the-transcript-cant-see-the-video), il s'agissait de retrouver un extrait pertinent dans une collection. Ici, vous donnez un enregistrement au modèle et lui demandez d'établir ce qui s'y est passé. Pouvoir revenir sur un passage est utile. Encore faut-il que le modèle ait une raison d'y revenir.
+
+Pour un outil de vérification, je garderais les intervalles effectivement renvoyés au modèle, l'horodatage des images et la présence ou non du son à chaque lecture. OpenAI documente un mode où la vidéo originale reste chez vous et où votre application fournit les images et le son demandés. L'extrait, lui, est bien transmis au modèle. L'interface pourrait relier une affirmation au passage pertinent et permettre de relire la vidéo originale. Je distinguerais « rien trouvé dans les passages examinés » de « ça ne s'est pas produit ». Un horodatage dans une réponse assurée ne suffit pas à trancher. [Documentation d'OpenAI sur la lecture côté client](https://developers.openai.com/api/docs/guides/tools-video-understanding)
+
+## Testez ce qui se passe entre deux images
+
+Partez de quelques enregistrements que vous connaissez bien. Placez un message fugace à l'écran entre deux images d'un échantillonnage peu dense. Ajoutez un extrait avec un bruit hors champ et un autre où la personne se reprend après un silence. Prévoyez aussi un cas où l'événement recherché n'a vraiment pas lieu. Vérifiez si la réponse est juste, si le passage indiqué l'étaye et si le système reconnaît qu'il n'a pas assez regardé. Comparez avec une méthode simple qui prélève des images à cadence fixe.
+
+Je compterais aussi le coût de chaque réponse juste et vérifiable. OpenAI facture les images et le son traités, y compris quand le modèle repasse sur le même extrait. Le deuxième coup d'œil peut valoir son prix. Le progrès utile, c'est de savoir quand il a eu lieu. [Facturation du traitement vidéo](https://developers.openai.com/api/docs/guides/tools-video-understanding)
