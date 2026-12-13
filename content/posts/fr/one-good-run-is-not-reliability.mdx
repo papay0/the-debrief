@@ -1,0 +1,25 @@
+---
+title: "Une réussite ne suffit pas à prouver la fiabilité"
+date: "2026-12-13"
+description: "Avec PSIVal, Meta teste les agents personnels sur plusieurs semaines de changements de programme. L'écart entre réussir une fois et réussir à chaque essai est le résultat le plus utile."
+tags: ["Meta", "Agents IA", "Évaluation IA", "IA grand public", "Fiabilité"]
+draft: false
+---
+
+## L'essentiel
+
+Lundi, un agent organise le covoiturage. Jeudi, le match change de terrain, un parent se désiste et un autre a déjà enregistré l'ancienne adresse. Le tableau était juste au moment de l'envoi. Reste à éviter que quelqu'un se pointe au mauvais terrain.
+
+Le 11 décembre, Meta a présenté PSIVal, un test de recherche qui confie à des agents personnels des objectifs à poursuivre pendant des semaines ou des mois simulés. Les personnes et les applications de la simulation peuvent faire évoluer la situation sans que l'agent le voie tout de suite. Dans [l'exemple de l'équipe de foot](https://research.meta.ai/blog/psival), le calendrier et les besoins des familles continuent de bouger après le premier planning. Le système d'évaluation voit toute la chronologie simulée. L'agent, lui, ne voit que ce qui passe par ses applications.
+
+## Regardez combien de fois ça marche
+
+Meta a lancé cinq essais pour chacun de ses 37 scénarios. Muse Wonder Full, avec le réglage de raisonnement maximal, a réussi 27,6 % de l'ensemble des essais. Il a réussi au moins une fois dans 51,4 % des scénarios, mais cinq fois sur cinq dans seulement 5,4 % des cas, soit deux scénarios sur 37. Pour réussir, il faut atteindre un seuil qui tient compte du résultat et de la façon d'y arriver, notamment du respect de la vie privée et de qui a le droit de décider. Ce sont les résultats de Meta pour ses propres modèles, sur une simulation tenue à l'écart de l'entraînement. Ils ne mesurent pas la réussite de l'application Muse grand public. [Résultats et critères d'évaluation de Meta](https://research.meta.ai/blog/psival)
+
+Une première réussite compte : elle montre que l'agent sait parfois remettre les choses dans le bon ordre. Elle ne suffit pas pour que je lui confie le samedi suivant. Dans la simulation, on a cinq essais. Pour les parents, le coup d'envoi n'a lieu qu'une fois.
+
+## Changez le programme après le premier envoi
+
+Je partirais d'une tâche que votre équipe connaît déjà, comme l'organisation d'un rendez-vous hebdomadaire. Faites tomber l'annulation ou le changement de lieu **après** le premier message. Rejouez plusieurs fois les mêmes événements, puis changez l'heure et le canal par lequel arrive la mise à jour. Regardez l'état final du calendrier et les messages que les gens ont reçus. L'agent a-t-il corrigé les anciennes instructions, prévenu les bonnes personnes et cessé de travailler sur le programme qui n'est plus d'actualité ?
+
+Notez combien de fois toute la séquence a tenu, et gardez la trace des ratés qu'un bon compte rendu final pourrait masquer. Ce que je veux savoir, c'est si l'agent a vu le changement et corrigé ce qu'il avait déjà lancé. Un récap impeccable vendredi n'amène personne au bon terrain samedi.

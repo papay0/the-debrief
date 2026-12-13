@@ -1,0 +1,25 @@
+---
+title: "One Good Run Is Not Reliability"
+date: "2026-12-13"
+description: "Meta's PSIVal benchmark puts personal agents through weeks of changing plans. The gap between passing once and passing every time is the useful result."
+tags: ["Meta", "AI Agents", "AI Evaluation", "Consumer AI", "Reliability"]
+draft: false
+---
+
+## The Short Version
+
+An agent makes a carpool plan on Monday. On Thursday, the game moves to another field, one parent drops out, and another has already saved the old address. The spreadsheet was correct when it went out. The job is making sure nobody still drives to the wrong field.
+
+On December 11, Meta introduced PSIVal, a research benchmark that gives personal agents goals unfolding over weeks or months of simulated time. The people and apps in the simulation can change things without the agent seeing them immediately. Meta's [soccer-team walkthrough](https://research.meta.ai/blog/psival) shows what that means in practice: a schedule and the people who depend on it keep changing after the first plan is made. The grader sees the whole simulated timeline, while the agent only sees what comes through its apps.
+
+## Ask how many times it got there
+
+Across 37 scenarios with five attempts apiece, Meta reports that Muse Wonder Full at its maximum reasoning setting passed 27.6% of all attempts. It passed at least one attempt on 51.4% of scenarios. It passed all five on just 5.4%, or two of the 37. Each attempt has to clear a threshold that accounts for both getting the job done and how the agent went about it, including privacy and who had authority to make decisions. These are Meta's results for its own models in a held-out simulation, not measured success rates for the consumer Muse app. [Meta's results and scoring definitions](https://research.meta.ai/blog/psival)
+
+That first success is useful: it tells you the agent can sometimes get the pieces in the right order. It doesn't make me comfortable leaving it in charge next Saturday. In the simulator you get five tries. The parents get one kickoff.
+
+## Change something after the agent says it's done
+
+I'd start with one workflow your team already knows, like coordinating a weekly event. Put the cancellation or venue change **after** the first message has gone out. Try several runs with the same events, then vary when and where the update appears. Check the end state in the calendar and the messages people actually received. Did the agent correct the old instructions, tell the affected people and stop chasing the version of the plan that no longer exists?
+
+Report how often the whole sequence held up, and keep the failures that a correct final summary would hide. I want to know whether the agent noticed the change and fixed what it had already set in motion. A neat summary on Friday doesn't get anyone to the right field on Saturday.

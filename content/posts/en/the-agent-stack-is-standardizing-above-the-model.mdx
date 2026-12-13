@@ -6,6 +6,12 @@ tags: ["AI Agents", "Open Source", "Developer Tools", "Anthropic", "OpenAI"]
 draft: false
 ---
 
+## December 13 update: move the task definition, not the live run
+
+In a December 10 walkthrough, Google showed AX v0.4 running the same coding task on a local Kubernetes cluster and on Google Kubernetes Engine. AX is an open-source developer preview that runs on Agent Substrate. The promotion command copies the Task, Workspace and Gateway definitions and starts a fresh run on the destination. It does not copy Kubernetes Secrets. This is a way to rerun a declared workload elsewhere, not to move an agent halfway through its work. [Google's AX walkthrough](https://developers.googleblog.com/en/run-ai-agents-on-kubernetes-with-ax/) · [AX v0.4.0 release notes](https://github.com/google/ax/releases/tag/v0.4.0)
+
+I'd use a small, harmless task to check the contract on both clusters. Can it see the same starting files? Does it reach only the approved services with the identity intended for that environment? Where do its output and logs land? Matching manifests are a useful starting point. What makes them portable is getting the same answers to those questions without copying your local credentials to production.
+
 ## The Short Version
 
 Four companies that compete across the AI market just gave away four different pieces of the agent stack.

@@ -6,6 +6,12 @@ tags: ["Agents IA", "Open Source", "Outils développeurs", "Anthropic", "OpenAI"
 draft: false
 ---
 
+## Mise à jour du 13 décembre : on déplace la définition, pas l'exécution en cours
+
+Dans un exemple publié le 10 décembre, Google montre la même tâche de développement exécutée avec AX v0.4 sur un cluster Kubernetes local, puis sur Google Kubernetes Engine. AX est un outil open source en préversion pour développeurs qui s'appuie sur Agent Substrate. La commande de promotion copie les définitions de la tâche, de l'espace de travail et de la passerelle réseau, puis lance une nouvelle exécution sur le cluster de destination. Elle ne copie pas les Secrets Kubernetes. On peut relancer la tâche ailleurs à partir de sa définition, pas déplacer un agent au milieu de son travail. [Exemple d'AX publié par Google](https://developers.googleblog.com/en/run-ai-agents-on-kubernetes-with-ax/) · [Notes de version d'AX v0.4.0](https://github.com/google/ax/releases/tag/v0.4.0)
+
+Je vérifierais ce contrat avec une petite tâche sans conséquence sur les deux clusters. Voit-elle les mêmes fichiers au départ ? Accède-t-elle seulement aux services autorisés, avec l'identité prévue pour cet environnement ? Où arrivent le résultat et les journaux ? Avoir les mêmes manifestes est un bon début. La portabilité, c'est quand on obtient les mêmes réponses à ces questions sans emporter les identifiants du poste local en production.
+
 ## La version courte
 
 Quatre entreprises concurrentes sur le marché de l'IA viennent de céder quatre pièces différentes de la stack agent.
