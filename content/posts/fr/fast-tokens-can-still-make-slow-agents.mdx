@@ -6,6 +6,12 @@ tags: ["Infrastructure IA", "Agents IA", "Inférence", "Open Source", "Tencent",
 draft: false
 ---
 
+## Mise à jour du 14 décembre : moins d'allers-retours, pas moins de tokens
+
+DeepSeek indique que son API hébergée `deepseek-flash` pointe désormais vers la version V4.1-Flash-1214, sans changement de méthode d'appel ni de tarif. Dans son comparatif avec la version d'octobre, l'entreprise dit que la longueur totale des sorties reste comparable, mais que les appels d'outils en parallèle réduisent le nombre d'attentes et accélèrent l'exécution des tâches. Ce n'est pas le même levier que le décodage accéléré de Tencent décrit plus bas. DeepSeek a publié les nouveaux poids. Les temps annoncés ne disent pas ce que vous obtiendrez avec vos outils et votre environnement d'exécution. [Journal des changements de DeepSeek](https://api-docs.deepseek.com/updates/) · [Fiche du modèle et conditions d'évaluation](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214)
+
+Je rejouerais quelques tâches avec le même environnement et les mêmes outils. Je compterais les appels, mais aussi le nombre de fois où l'agent a dû attendre leurs réponses. Trois lectures indépendantes peuvent se faire en même temps. Une lecture qui dépend du résultat d'un appel précédent doit attendre. Vérifiez que les résultats répondent aux mêmes critères de validation, puis comparez le temps de bout en bout. Ce n'est pas parce que le nom du modèle n'a pas changé que les anciens chiffres de latence tiennent encore.
+
 ## La version courte
 
 Sur un test d'agents, Tencent a multiplié par 3,82 la vitesse de décodage de DeepSeek-V4.1-Flash.

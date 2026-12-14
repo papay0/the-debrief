@@ -6,6 +6,12 @@ tags: ["AI Infrastructure", "AI Agents", "Inference", "Open Source", "Tencent", 
 draft: false
 ---
 
+## December 14 update: fewer round trips, not fewer tokens
+
+DeepSeek says its hosted `deepseek-flash` API now points to the V4.1-Flash-1214 checkpoint without a change to the calling method or price. In its comparison with the October checkpoint, DeepSeek says total output length stayed comparable, but parallel tool calls cut the number of waits and shortened tasks. That's a different lever from Tencent's faster decoding below. The company published the new weights; its timing results are not a latency guarantee for your tools or harness. [DeepSeek's changelog](https://api-docs.deepseek.com/updates/) · [Model card and evaluation setup](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214)
+
+I'd rerun a few tasks with the same harness and tools and track both the count of tool calls and how many rounds waited for them. Three independent reads can overlap. A read that needs the output of an earlier call still has to wait. Check that the results meet the same acceptance criteria and compare how long a runnable task takes from start to finish. An unchanged model name isn't a reason to carry over the old latency numbers.
+
 ## The Short Version
 
 Tencent found a way to make DeepSeek-V4.1-Flash decode 3.82 times as fast on one agent benchmark.
