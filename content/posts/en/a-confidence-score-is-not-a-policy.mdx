@@ -1,0 +1,27 @@
+---
+title: "A Confidence Score Is Not a Policy"
+date: "2026-12-16"
+description: "Google and NVIDIA shipped models that score a fixed set of choices instead of writing an answer. The useful question is how much work they can route without getting the expensive cases wrong."
+tags: ["AI Agents", "Google DeepMind", "NVIDIA", "Developer Tools", "Evaluation"]
+draft: false
+---
+
+## The Short Version
+
+An agent doesn't need to write a paragraph to decide which queue a support ticket belongs in. It needs to pick a queue, or leave the ticket for someone who can.
+
+On December 15, [Google released Gemini Decision 2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) and [NVIDIA released Nemotron 3.5 Decision](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/). Give either model evidence, a question and a set of options; it returns a score for each option instead of writing an answer. Google's model can take inputs such as audio and PDFs directly through its API. NVIDIA's is a text model with [downloadable 8B weights](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16) that you can run and tune yourself.
+
+The useful part isn't that a model can label a ticket. It's that your software gets something it can use to decide when the model shouldn't label it at all.
+
+## The Number Is Only Half the Decision
+
+Say a message comes in: "I was charged twice and the order still hasn't arrived." Billing and delivery are both plausible. If the only options are billing and delivery, even a high score doesn't tell you whether the model noticed both problems. Give it a way to flag both or ask for review. And if your team always wants a duplicate charge looked at first, write that rule down. Don't ask the model to infer it from two queue names.
+
+The score itself needs checking, too. If tickets the model routes with roughly 90% confidence land in the right queue only seven times out of ten, that 90% isn't a reliable estimate for your inbox. [Artificial Analysis checks calibration as well as accuracy](https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index). That's useful for a shortlist. It can't tell you how either model handles the abbreviations, forwarded threads and mixed requests that show up in your queue.
+
+## Count the Tickets You Don't Touch
+
+I'd start with historical tickets for which a person has confirmed the right destination. Compare the decision model with whatever you use today, even if it's just a few rules. Then vary the confidence threshold and count two things together: how many tickets you can route without review, and how many of those go to the wrong team. Break that down by queue. Sending a general question to the wrong inbox costs a transfer. Losing a duplicate-charge report in a delivery queue can cost days.
+
+Before switching anything on, run the new model alongside the existing process without letting it move tickets. Use that trial to estimate how many transfers it would add and how much review time it would save. A good result is fewer tickets a person has to sort, with no extra work quietly landing on the wrong desk.

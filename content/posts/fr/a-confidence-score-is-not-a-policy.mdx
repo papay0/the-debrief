@@ -1,0 +1,27 @@
+---
+title: "Un score de confiance ne fait pas une règle de tri"
+date: "2026-12-16"
+description: "Google et NVIDIA ont sorti des modèles qui notent des options au lieu de rédiger une réponse. Reste à mesurer combien de demandes on peut leur confier sans se tromper sur les cas qui coûtent cher."
+tags: ["Agents IA", "Google DeepMind", "NVIDIA", "Outils développeurs", "Évaluation"]
+draft: false
+---
+
+## L'essentiel
+
+Pour orienter une demande au support, un agent n'a pas besoin de rédiger un paragraphe. Il doit trouver la bonne équipe, ou passer la main à quelqu'un qui saura trancher.
+
+Le 15 décembre, [Google a sorti Gemini Decision 2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) et [NVIDIA a publié Nemotron 3.5 Decision](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/). On leur donne des éléments à examiner, une question et des réponses possibles. Ils renvoient un score pour chaque option, sans rédiger de réponse. Le modèle de Google accepte notamment l'audio et les PDF directement via son API. Celui de NVIDIA travaille sur du texte. On peut [télécharger les poids de ce modèle de 8 milliards de paramètres](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16) pour l'exécuter et l'adapter soi-même.
+
+Le vrai intérêt n'est pas de coller une étiquette sur un ticket. C'est de donner au logiciel de quoi décider quand il vaut mieux ne pas le trier automatiquement.
+
+## Le chiffre ne suffit pas pour trancher
+
+Un message arrive : « J'ai été débité deux fois et je n'ai toujours pas reçu ma commande. » La facturation et la livraison sont toutes deux concernées. Si le modèle doit choisir entre les deux, même un score élevé ne dit pas s'il a repéré les deux problèmes. Donnez-lui la possibilité de signaler les deux ou de demander une vérification. Et si votre équipe veut traiter les doubles débits en priorité, écrivez cette règle. Deux noms de service ne suffisent pas pour la faire deviner.
+
+Il faut aussi vérifier ce que vaut le chiffre. Si, parmi les demandes classées avec une confiance d'environ 90 %, seules sept sur dix arrivent au bon endroit, ce 90 % n'est pas une estimation fiable pour votre boîte de réception. [Artificial Analysis mesure à la fois la justesse des réponses et la calibration des scores](https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index). C'est utile pour faire une présélection. Ça ne vous dit pas comment ces modèles liront les abréviations, les fils transférés et les messages qui mélangent plusieurs demandes chez vous.
+
+## Comptez les demandes que vous n'avez plus à trier
+
+Je partirais d'anciennes demandes dont une personne a confirmé la bonne destination. Comparez le modèle avec votre système actuel, même si ce ne sont que quelques règles. Puis faites varier le seuil de confiance et regardez les deux chiffres ensemble : combien de demandes partent sans vérification, et combien de celles-là arrivent dans la mauvaise équipe ? Faites le calcul par service. Une question générale mal aiguillée, c'est un transfert. Un double débit perdu chez l'équipe livraison, ça peut coûter des jours.
+
+Avant de l'activer, faites tourner le modèle à côté du système actuel, sans le laisser déplacer les tickets. Servez-vous de cet essai pour estimer combien de transferts il ajouterait et combien de temps de vérification il ferait gagner. Le bon résultat, c'est moins de tri pour le support, sans refiler le travail à la mauvaise équipe.
