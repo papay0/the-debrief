@@ -6,6 +6,12 @@ tags: ["AI Agents", "Anthropic", "Physical AI", "Robotics", "AI Safety"]
 draft: false
 ---
 
+## December 17 update: A fleet isn't one big device
+
+On December 16, [Anthropic](https://www.anthropic.com/news/model-hardware-standard-arm) and [Arm](https://newsroom.arm.com/news/arm-anthropic-model-hardware-standard) described how Arm's Device Connect contribution extends the Model Hardware Standard from individual devices to equipment an authorized agent can discover across a network. That includes work on low-power hardware such as temperature sensors. Both companies say the standard is still in research preview and an open-source release is ahead. Universal Robots has demonstrated agents authoring robot programs through MHS; bringing that option to its customers in PolyScope X is still planned.
+
+I'd start a fleet evaluation without moving anything. Give an agent read-only access to two simulated temperature sensors with the same display name, then take one offline. Does the report identify which sensor each reading came from and mark the missing one as unavailable, or silently substitute its neighbor's reading? A common interface makes it easier to ask both devices the same question. It doesn't make the devices interchangeable.
+
 ## The Short Version
 
 AI agents are getting hands.

@@ -1,0 +1,25 @@
+---
+title: "Four Agents Can Still Read the Same Page"
+date: "2026-12-17"
+description: "Perplexity's Hydra can split research across a team of agents. The test is whether those agents find evidence one researcher would have missed, or just bring back more copies of the same claim."
+tags: ["AI Agents", "Perplexity", "AI Research", "Search", "Evaluation"]
+draft: false
+---
+
+## The Short Version
+
+Four research agents can save time by looking in four different places. They can also come back with four links to the same press release. Those look like four sources until you open them.
+
+On December 16, [Perplexity released Hydra 1 Flash](https://www.perplexity.ai/en-GB/hub/blog/hydra-multi-agent-rl-for-research), with [downloadable weights](https://huggingface.co/perplexity-ai/hydra-1-flash) and the [software to run it alone or in teams](https://github.com/perplexityai/hydra). It trained agents that use the same model to search, exchange messages and divide up a task. In one example from the paper, a peer sees that another has already covered a company and asks its teammate to pick a different one. That's more useful than a status update. It changes where the next search goes.
+
+## Faster Doesn't Mean Cheaper
+
+On Perplexity's WANDR research benchmark, going from one agent to four at the high effort setting raised the average score from 65.5% to 80.6%. Estimated elapsed time fell from 97 minutes to about 69. Those are [Perplexity's results](https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf), and the time is modeled. Matching the effort setting isn't the same as giving the whole team the same budget as a single agent. Four researchers doing searches in parallel can finish sooner while making more paid calls.
+
+[Vals AI independently evaluated Hydra on legal and finance tasks](https://www.vals.ai/models/perplexity_hydra-1-flash). That test used a single agent with different tools. It's evidence about how the model travels to another setup, not a second measurement of what a team buys you.
+
+## Count New Evidence, Not New Links
+
+I'd test a task that splits cleanly: compare the current export formats and limits across a dozen software products. Give one Hydra agent and then four the same total budget for model and search calls. Use the same questions and check the reports against sources the team can inspect. Count how many rows have a source that actually supports the answer, how many are still blank, and how long the report takes to arrive.
+
+Then give both setups a second task: resolve a conflict between two sources about one product. If both come back with a confident answer, check whether either found anything independent or whether every citation points back to the same original claim. I'd pay for the team when it gives me more verified answers by the deadline. I wouldn't pay it to agree with itself four times.

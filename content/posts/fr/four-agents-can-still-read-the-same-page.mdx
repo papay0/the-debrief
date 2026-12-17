@@ -1,0 +1,25 @@
+---
+title: "Quatre agents peuvent très bien lire la même page"
+date: "2026-12-17"
+description: "Hydra répartit une recherche entre plusieurs agents. Reste à voir s'ils trouvent des éléments qu'un seul agent aurait ratés, ou s'ils reviennent avec plusieurs copies de la même affirmation."
+tags: ["Agents IA", "Perplexity", "Recherche en IA", "Recherche web", "Évaluation"]
+draft: false
+---
+
+## L'essentiel
+
+Quatre agents de recherche peuvent gagner du temps en cherchant chacun de leur côté. Ils peuvent aussi revenir avec quatre liens vers le même communiqué. Ça ressemble à quatre sources jusqu'à ce qu'on les ouvre.
+
+Le 16 décembre, [Perplexity a publié Hydra 1 Flash](https://www.perplexity.ai/en-GB/hub/blog/hydra-multi-agent-rl-for-research), avec [les poids du modèle](https://huggingface.co/perplexity-ai/hydra-1-flash) et [de quoi l'exécuter seul ou en équipe](https://github.com/perplexityai/hydra). Perplexity a entraîné des agents qui utilisent le même modèle à chercher, à s'écrire et à se répartir le travail. Dans un exemple du papier, un agent voit qu'une entreprise a déjà été traitée et demande à son collègue d'en prendre une autre. C'est plus utile qu'un point d'étape : ça change la prochaine recherche.
+
+## Finir plus vite ne veut pas dire payer moins
+
+Sur WANDR, le test de recherche de Perplexity, le score moyen passe de 65,5 % à 80,6 % quand on passe d'un à quatre agents au réglage d'effort élevé. Le temps estimé descend de 97 à environ 69 minutes. Ce sont [les résultats de Perplexity](https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf), avec un temps modélisé. Le même réglage d'effort ne donne pas le même budget à l'équipe et à l'agent seul. Quatre agents qui cherchent en parallèle peuvent finir plus tôt tout en faisant davantage d'appels payants.
+
+[Vals AI a évalué Hydra indépendamment sur des tâches juridiques et financières](https://www.vals.ai/models/perplexity_hydra-1-flash). Ce test utilisait un seul agent et d'autres outils. Il renseigne sur ce que vaut le modèle dans une autre configuration, pas sur l'intérêt de le faire travailler en équipe.
+
+## Comptez les nouvelles preuves, pas les nouveaux liens
+
+Je commencerais par une tâche facile à répartir : comparer les formats et les limites d'export d'une douzaine de logiciels. Donnez à un agent Hydra, puis à quatre, le même budget total pour les appels au modèle et au moteur de recherche. Posez les mêmes questions et vérifiez les réponses dans des sources que l'équipe peut consulter. Comptez les lignes dont la source confirme vraiment la réponse, celles qui restent vides et le temps qu'il faut pour recevoir le rapport.
+
+Deuxième essai : demandez aux deux configurations de résoudre une contradiction entre deux sources sur un seul produit. Si les deux donnent une réponse assurée, vérifiez si elles ont trouvé un élément indépendant ou si chaque citation remonte à la même affirmation. Je paierais pour quatre agents s'ils me livrent davantage de réponses vérifiées dans les délais. Pas pour qu'ils se donnent raison quatre fois.
