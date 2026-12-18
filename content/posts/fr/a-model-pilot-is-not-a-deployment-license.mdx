@@ -1,0 +1,25 @@
+---
+title: "Le droit de tester n'est pas le droit de déployer"
+date: "2026-12-18"
+description: "Les poids de Mistral 5 Nano et Flash sont téléchargeables. Leur licence peut autoriser un test en interne tout en exigeant un accord distinct pour passer en production."
+tags: ["Mistral", "NVIDIA", "Poids ouverts", "Outils développeurs", "Licences"]
+draft: false
+---
+
+## L'essentiel
+
+Une équipe télécharge un modèle et le teste sur quelques documents d'exemple. Ça marche, alors elle lui confie les vrais dossiers. Même GPU, mêmes poids, mêmes utilisateurs. C'est l'usage qui a changé.
+
+Le 17 décembre, [Mistral a publié Mistral 5 Nano et Flash en préversion publique](https://mistral.ai/fr/news/mistral-5/). Les deux modèles ont été préentraînés avec NVIDIA, puis Mistral a assuré le post-entraînement. On peut les utiliser [via l'API de Mistral](https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview) ou télécharger les poids. Les licences de [Nano](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md) et de [Flash](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/blob/main/LICENSE.md) ont un point commun que je lirais avant de réserver un GPU : le droit de tester ne donne pas forcément le droit de déployer.
+
+## Le chiffre d'affaires pris en compte ne vient pas forcément de l'IA
+
+L'article 2 exige un accord commercial distinct si le titulaire de la licence ou une entreprise qui lui est affiliée exploite une activité de modèle à la demande, au sens défini par le texte. Même exigence si leur chiffre d'affaires cumulé dépasse un milliard de dollars américains sur douze mois consécutifs. C'est bien le chiffre d'affaires du groupe qui compte, pas ce que rapporte Mistral 5. Une grande enseigne n'a pas besoin de vendre de l'IA pour que ce seuil concerne son outil interne de traitement des documents.
+
+L'article 3 prévoit une exception pour les essais, évaluations et benchmarks temporaires en interne, tant que ni le modèle ni ses dérivés ne sont mis à la disposition de tiers. L'utilisation via les produits officiels de Mistral échappe aussi à l'article 2, mais reste soumise aux conditions de ces services. Enfin, la définition de l'activité de modèle à la demande exclut les fonctions intégrées uniquement à des usages précis dans un produit destiné à l'utilisateur final, ainsi que le simple relais vers un modèle hébergé ailleurs. Un bouton dans un outil de gestion documentaire ne revient pas forcément à vendre l'accès au modèle. Le seuil de chiffre d'affaires, lui, reste un critère distinct.
+
+## Prévoyez la sortie du pilote
+
+[J'ai déjà écrit sur ce que permettent réellement des poids téléchargeables](/fr/posts/open-models-are-now-foreign-policy). Pour ces deux modèles, j'ajouterais une ligne au plan de test : qui exploitera le modèle, et à quelles conditions, si l'essai est concluant ? Décrivez l'usage en production : qui y aura accès, et passerez-vous par les poids téléchargés ou par le service de Mistral ? Faites vérifier les conditions de la version exacte que vous comptez utiliser, puis comparez le coût des machines et de la licence en auto-hébergement au prix du service hébergé. Si les dossiers doivent rester sur votre infrastructure, ne comptez pas sur l'API comme solution de repli sans vérifier qu'elle répond à la même exigence.
+
+Le pilote sert à savoir si le modèle vaut le coup. Mieux vaut savoir ce qu'il faudra pour le déployer avant d'avoir un résultat qu'on a envie de mettre en production.
