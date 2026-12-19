@@ -6,6 +6,12 @@ tags: ["AI Regulation", "OpenAI", "Anthropic", "Models"]
 draft: false
 ---
 
+## December 19 update: When Opus hands the request back
+
+[Anthropic said on December 18](https://www.anthropic.com/news/expanding-safeguards-ai-research) that its next Opus model will block requests related to LLM pretraining, even for small models. It says the change doesn't target all coding or all machine learning, but expects some unrelated requests to be caught. These are announced limits for the next Opus, not results from testing a model that customers can already use. [Reuters covered the announcement](https://live.euronext.com/en/financial-news/anthropic-expands-claude-safeguards-block-pretraining-research).
+
+The change I'd watch is that the block is supposed to be visible. Anthropic says its apps will automatically hand blocked requests to an earlier Claude model, while API developers can opt in to fallback. If you build on Claude, try the interface with a simulated fallback response before the rollout. Can the person tell that Opus didn't handle the request? Does the evaluation record which model actually answered? A useful reply can still be a misleading result if the interface or the logs credit it to the wrong model.
+
 ## The Short Version
 
 The most important AI story this week is not just another model release.

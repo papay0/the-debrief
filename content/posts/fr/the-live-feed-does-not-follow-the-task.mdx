@@ -1,0 +1,25 @@
+---
+title: "Le flux vidéo ne suit pas la tâche"
+date: "2026-12-19"
+description: "GPT-Live-1.2 peut parler tout en regardant ce qu'on lui montre. Le modèle à qui il confie une tâche ne reçoit pas le flux vidéo. C'est ce que je testerais avant de lancer un assistant vidéo."
+tags: ["OpenAI", "IA vocale", "Agents IA", "Outils développeurs", "IA multimodale"]
+draft: false
+---
+
+## L'essentiel
+
+Vous montrez une étiquette à un assistant du support pour savoir quelle pièce de rechange acheter. Il lit l'étiquette à voix haute, puis propose de préparer une demande au support pendant que vous reposez le produit. L'assistant a vu l'étiquette. Est-ce aussi le cas du modèle qui rédige la demande ?
+
+Le 18 décembre, [OpenAI a sorti GPT-Live-1.2](https://openai.com/index/introducing-gpt-live-1-2/), un modèle vocal qui continue à écouter et à traiter la vidéo pendant qu'il parle. Les utilisateurs éligibles peuvent partager leur caméra ou leur écran dans ChatGPT sur iOS et Android, et les développeurs peuvent envoyer de la vidéo en direct via l'API. C'est là que ça devient intéressant : un modèle peut poursuivre la conversation pendant qu'un autre traite la demande.
+
+## La caméra filme en direct, mais l'autre modèle ne voit pas tout
+
+[La documentation d'OpenAI sur la délégation](https://developers.openai.com/api/docs/guides/live-delegation#add-images-and-visual-context) précise qu'aucun des deux modes de délégation ne transmet le flux vidéo au système chargé de la tâche. Si OpenAI gère la délégation via Responses, le modèle Live peut transmettre jusqu'à huit images extraites de la vidéo à chaque demande, à condition que le modèle destinataire accepte les images. Elles ne sont pas automatiquement renvoyées lors de la délégation suivante. Si l'application gère elle-même la délégation, c'est à elle de fournir les images nécessaires. C'est le fonctionnement de l'API, pas une description de ce que ChatGPT transmet en coulisses.
+
+Dans la conversation, un coup d'œil peut suffire. Pour une demande que quelqu'un traitera demain, je préférerais joindre une image de la bonne étiquette, avec l'accord de l'utilisateur. Et si l'agent ne la voit pas bien, autant qu'il me demande de la tenir immobile plutôt que d'inventer une référence plausible. OpenAI prévient que le modèle peut manquer un mouvement rapide ou mal lire de petits caractères.
+
+## Montrez-lui deux étiquettes
+
+Je prendrais deux produits fictifs aux noms proches. Montrez la première étiquette et demandez un brouillon. Puis reposez-la et montrez la seconde pendant que l'autre modèle travaille. Dans un environnement de test, vérifiez quelle image le modèle a reçue et quel produit figure dans le brouillon. Recommencez avec une étiquette floue, puis avec la caméra coupée. Si le modèle n'a pas d'image exploitable, mieux vaut une demande de confirmation qu'un ticket bien rédigé sur le mauvais produit.
+
+Une voix qui répond au bon moment donne l'impression que l'assistant est là. Un brouillon qui s'appuie sur la bonne image, c'est ce qui reste utile une fois l'appel terminé.

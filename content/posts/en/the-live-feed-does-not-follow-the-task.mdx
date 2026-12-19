@@ -1,0 +1,25 @@
+---
+title: "The Live Feed Doesn't Follow the Task"
+date: "2026-12-19"
+description: "GPT-Live-1.2 can talk while it sees what you show it. The model it hands a task to doesn't get the live feed. That's the part I'd test before shipping a video assistant."
+tags: ["OpenAI", "Voice AI", "AI Agents", "Developer Tools", "Multimodal AI"]
+draft: false
+---
+
+## The Short Version
+
+You hold up a product label and ask a support assistant which replacement part fits. It reads the label aloud, then offers to draft a support ticket while you put the product down. The assistant saw the label. Did the model drafting the ticket see it too?
+
+On December 18, [OpenAI released GPT-Live-1.2](https://openai.com/index/introducing-gpt-live-1-2/), a voice model that can keep taking in audio and video while it speaks. Eligible ChatGPT users can share their camera or screen on iOS and Android, and developers can send live video through the API. The API is where this gets interesting: a model can carry on the conversation while handing a question off to a separate model that does the work.
+
+## The Camera Is Live. The Handoff Isn't.
+
+[OpenAI's delegation guide](https://developers.openai.com/api/docs/guides/live-delegation#add-images-and-visual-context) says neither of its two delegation modes passes the live video track to the backend. With OpenAI-managed Responses delegation, the Live model can send up to eight sampled camera frames per handoff to a model that supports image input. Those frames aren't automatically replayed on the next handoff. With client delegation, the application has to supply any images its backend needs. That's how the API works; it isn't a description of what ChatGPT sends behind the scenes.
+
+For a conversation, a glimpse may be enough. For a ticket that will sit in someone else's queue tomorrow, I'd want the exact label attached, with the user's approval. And if the agent hasn't got a clear view, I'd rather hear it ask me to hold the label still than have it fill in a plausible part number. OpenAI itself warns that the live model can miss quick movements or misread small text.
+
+## Show It Two Labels
+
+I'd try this with two mock products with similar names. Show the first label, ask for a draft, then put it down and show the second while the backend is working. In a test environment, check which image reached the backend and which product ended up in the draft. Repeat with the label out of focus, then with the camera off. If the backend lacks a usable image, the useful outcome is a request for confirmation, not a confident ticket about the wrong product.
+
+A voice that responds at the right time makes the assistant feel present. A draft that points to the right image is what makes it useful after the call ends.

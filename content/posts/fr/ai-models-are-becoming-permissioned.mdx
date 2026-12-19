@@ -6,6 +6,12 @@ tags: ["AI Regulation", "OpenAI", "Anthropic", "Models"]
 draft: false
 ---
 
+## Mise à jour du 19 décembre : quand Opus passe la main
+
+[Anthropic a annoncé le 18 décembre](https://www.anthropic.com/news/expanding-safeguards-ai-research) que le prochain Opus bloquerait les demandes liées au préentraînement des modèles de langage, même de petite taille. L'entreprise ne vise pas l'ensemble du développement logiciel ni de l'apprentissage automatique, mais s'attend à ce que le filtre bloque aussi des demandes sans rapport. Il s'agit de limites annoncées pour le prochain Opus, pas de résultats sur un modèle déjà accessible aux clients. [Reuters a couvert l'annonce](https://live.euronext.com/en/financial-news/anthropic-expands-claude-safeguards-block-pretraining-research).
+
+Ce que je regarderais, c'est la visibilité du blocage. Les applications d'Anthropic doivent rediriger automatiquement les demandes bloquées vers un Claude plus ancien. Côté API, les développeurs pourront choisir d'activer ce repli. Si votre produit utilise Claude, simulez un retour du modèle de repli avant le déploiement. L'utilisateur voit-il que ce n'est pas Opus qui lui a répondu ? L'évaluation enregistre-t-elle le modèle qui a réellement produit la réponse ? Même une bonne réponse peut fausser le résultat si l'interface ou les journaux l'attribuent au mauvais modèle.
+
 ## En bref
 
 L'histoire IA la plus importante de la semaine, ce n'est pas juste un nouveau modèle.
