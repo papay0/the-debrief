@@ -6,6 +6,12 @@ tags: ["AI Regulation", "OpenAI", "Anthropic", "Models"]
 draft: false
 ---
 
+## Mise à jour du 22 décembre : Opus 5.6 est disponible
+
+[Anthropic a publié Opus 5.6 et Sonnet 5.6 le 21 décembre](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6). Le filtre sur le préentraînement annoncé ci-dessous fait désormais partie d'Opus 5.6. Anthropic précise que, dans ses applications, une conversation concernée bascule vers Opus 5.5 avec un avertissement. Côté API, les développeurs peuvent activer ce repli. Sonnet 5.6 n'a pas ce filtre précis ; Anthropic dit néanmoins avoir limité les capacités des deux modèles dans ce domaine lors de leur entraînement. L'entreprise estime que le filtre d'Opus touchera moins de 0,1 % des sessions. C'est une estimation globale, pas un taux mesuré sur votre application.
+
+Il y a un autre changement côté intégration : les deux modèles rejettent les appels API qui désactivent explicitement le raisonnement. Dans le bilan de migration, je distinguerais un appel rejeté d'une réponse fournie par le modèle de repli. Dans les deux cas, on peut avoir l'impression que la migration a échoué. Mais dans un seul cas on a obtenu une réponse, et elle ne vient pas du modèle qu'on cherchait à évaluer.
+
 ## Mise à jour du 19 décembre : quand Opus passe la main
 
 [Anthropic a annoncé le 18 décembre](https://www.anthropic.com/news/expanding-safeguards-ai-research) que le prochain Opus bloquerait les demandes liées au préentraînement des modèles de langage, même de petite taille. L'entreprise ne vise pas l'ensemble du développement logiciel ni de l'apprentissage automatique, mais s'attend à ce que le filtre bloque aussi des demandes sans rapport. Il s'agit de limites annoncées pour le prochain Opus, pas de résultats sur un modèle déjà accessible aux clients. [Reuters a couvert l'annonce](https://live.euronext.com/en/financial-news/anthropic-expands-claude-safeguards-block-pretraining-research).

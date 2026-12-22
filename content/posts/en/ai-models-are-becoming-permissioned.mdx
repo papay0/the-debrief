@@ -6,6 +6,12 @@ tags: ["AI Regulation", "OpenAI", "Anthropic", "Models"]
 draft: false
 ---
 
+## December 22 update: Opus 5.6 has shipped
+
+[Anthropic released Opus 5.6 and Sonnet 5.6 on December 21](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6). The pretraining classifier discussed below is now part of Opus 5.6. Anthropic says an affected conversation in its apps moves to Opus 5.5 with a notice, and that API developers can enable fallback. Sonnet 5.6 does not have that particular classifier; Anthropic says it still trained both models to limit their capabilities in that area. The company estimates the Opus classifier will affect fewer than 0.1% of sessions. That's an overall estimate from Anthropic, not a measured rate for your application.
+
+There's a separate integration change in the same release: both new models reject API requests that explicitly turn thinking off. I'd keep a rejected request and a successful response from a fallback model separate in the migration report. Both can look like the model swap didn't work, but only one actually returned an answer, and it didn't come from the model being evaluated.
+
 ## December 19 update: When Opus hands the request back
 
 [Anthropic said on December 18](https://www.anthropic.com/news/expanding-safeguards-ai-research) that its next Opus model will block requests related to LLM pretraining, even for small models. It says the change doesn't target all coding or all machine learning, but expects some unrelated requests to be caught. These are announced limits for the next Opus, not results from testing a model that customers can already use. [Reuters covered the announcement](https://live.euronext.com/en/financial-news/anthropic-expands-claude-safeguards-block-pretraining-research).

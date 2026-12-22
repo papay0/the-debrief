@@ -1,0 +1,25 @@
+---
+title: "Le brouillon ne montre pas ce qui se passera demain"
+date: "2026-12-22"
+description: "Shopify Shell place par défaut les modifications des agents dans un brouillon. Pour une page, c'est utile. Pour une tâche programmée, il faut aussi voir ce qu'elle fait quand la boutique a changé entre-temps."
+tags: ["Shopify", "Agents IA", "E-commerce", "Automatisation", "Produits IA"]
+draft: false
+---
+
+## L'essentiel
+
+Vous demandez à un agent de créer un tableau des commandes qui restent à expédier. Les chiffres sont bons, vous validez. Le lendemain matin, une commande annulée apparaît comme étant en retard. Rien sur l'écran que vous avez vérifié la veille ne vous permettait de le voir venir.
+
+Le 21 décembre, [Shopify a lancé Shell](https://www.shopify.com/news/introducing-shell), une application expérimentale où des agents peuvent modifier la boutique, créer des outils internes et programmer des tâches. Shell est inclus dans les abonnements Shopify, sur Mac et sur le web. Selon Shopify, les modifications passent par défaut par un brouillon à vérifier avant publication, tandis que les données restent synchronisées avec l'interface d'administration habituelle. L'intérêt, c'est de pouvoir partir de la boutique qu'on a déjà. Le hic, c'est qu'elle aura changé demain.
+
+## Un brouillon montre un état à un instant donné
+
+Dans [un essai réalisé par Weaverse, qui développe des outils pour Shopify](https://weaverse.io/blogs/shopify-shell-headless-hydrogen), Shell a créé un outil de devis pour un magasin de carrelage fictif. Le calcul de départ était juste. Mais quand l'équipe a modifié le prix d'un carreau, un devis déjà accepté a été recalculé au nouveau tarif. Weaverse a demandé à Shell de figer les prix à l'acceptation, et l'outil a été modifié. C'est un essai sur une application générée, pas la preuve que Shell fait ça à tous les devis. Ce qui m'intéresse, c'est qu'il a fallu changer quelque chose en dehors de l'outil pour voir le problème.
+
+Pour une tâche programmée, c'est là que je creuserais. Un brouillon permet de voir ce que l'agent a construit et de prendre le temps de le vérifier. À lui seul, il ne dit pas si la tâche lira correctement les commandes de demain, ce qui se passera si elle tourne deux fois, ni si la mettre en pause change quoi que ce soit à ce qu'elle a déjà fait. Ça concerne la tâche, pas la qualité de l'aperçu.
+
+## Vérifiez aussi la deuxième exécution
+
+Je commencerais par un rapport en lecture seule dans une boutique de test. Créez quelques fausses commandes, vérifiez le premier rapport, puis annulez une commande et marquez-en une autre comme expédiée. Relancez la tâche deux fois et comparez les résultats à ceux de l'admin Shopify. Si la tâche doit à terme envoyer un message ou modifier une commande, laissez ces actions désactivées tant que vous ne savez pas à quoi elle touche, ce qu'elle fait si elle redémarre et comment l'arrêter. Ce sont des points à vérifier, pas des garanties données par l'annonce de Shopify.
+
+Un bon brouillon me permet de dire oui à une modification. Pour une tâche qui tourne tous les matins, je veux aussi savoir ce que ce oui voudra dire quand la boutique aura changé.

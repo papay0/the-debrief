@@ -1,0 +1,25 @@
+---
+title: "A Draft Can't Show You Tomorrow"
+date: "2026-12-22"
+description: "Shopify Shell puts agent-built changes in a draft by default. That's useful for reviewing a page. An automation needs a second test: what it does when the store changes underneath it."
+tags: ["Shopify", "AI Agents", "E-commerce", "Automation", "AI Products"]
+draft: false
+---
+
+## The Short Version
+
+You ask an agent to build a dashboard for unshipped orders. The numbers look right, so you approve it. The next morning a canceled order shows up as late. Nothing on the screen you reviewed yesterday could tell you that was going to happen.
+
+On December 21, [Shopify introduced Shell](https://www.shopify.com/news/introducing-shell), an experimental app for building storefront changes, internal tools and scheduled routines with agents. It's included with Shopify plans on Mac and the web. Shopify says changes go into a draft for review by default, while store data stays in sync with the regular Shopify admin. The appeal is that you can build around the store you already have. The catch is that the store won't look exactly the same tomorrow.
+
+## The Draft Is a Snapshot
+
+In [a hands-on test by the Shopify tooling company Weaverse](https://weaverse.io/blogs/shopify-shell-headless-hydrogen), Shell built a quote tool for a sample tile shop. The initial arithmetic was right. But when the team changed a tile price, an already accepted sample quote still followed the new catalog price. They asked Shell to save prices at acceptance, and it updated the tool. That's one test of a generated app, not evidence that Shell does this to every quote. What I like about the example is that the bug only becomes obvious once you change something outside the app.
+
+That's the gap I'd care about most with scheduled work. A draft can show what the agent built and give you a moment to inspect it. It doesn't, by itself, tell you whether the job will read tomorrow's orders correctly, what happens when it runs twice, or whether pausing it affects anything it already did. Those are questions about the job, not the quality of the preview.
+
+## Review the Second Run
+
+I'd start with a read-only report in a test shop. Put in a few fake orders, check the first report, then cancel one order and mark another as shipped. Run the same job twice and compare the results with Shopify admin. If the eventual job is supposed to send a message or write to an order, keep those actions off until you know what the job will touch, what it does on a retry, and how to stop it. Those are checks I'd ask for, not controls Shopify's announcement promises.
+
+A good draft lets me say yes to a change. For a job that runs every morning, I also want to know what that yes will mean after the store has changed.
