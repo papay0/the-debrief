@@ -1,0 +1,31 @@
+---
+title: "Même modèle, autre politique de conservation"
+date: "2026-12-23"
+description: "Avec Verified ZDR, OpenRouter permet de mieux choisir où envoyer ses données sensibles. Mais le badge s'obtient de deux façons, et le fournisseur de secours compte autant que le premier choix."
+tags: ["OpenRouter", "Confidentialité", "IA en entreprise", "Outils de développement"]
+draft: false
+---
+
+## L'essentiel
+
+Votre outil de support envoie une demande de remboursement à un modèle. Le premier fournisseur ne répond pas à temps. La deuxième tentative donne une réponse tout à fait correcte, sous le même nom de modèle. Le message du client est-il parti ailleurs ? Est-ce que vous le sauriez ?
+
+C'est la bonne question à se poser après [l'annonce de Verified Zero Data Retention par OpenRouter](https://openrouter.ai/blog/announcements/verified-zdr/), le 21 décembre. La passerelle ajoute un filtre qui limite le routage aux points d'accès dont les engagements de non-conservation sont mieux étayés. D'après [le billet sur le déploiement](https://openrouter.ai/blog/announcements/securing-the-inference-supply-chain/), les nouvelles catégories de fournisseurs entrent en vigueur le 24 décembre.
+
+Ça va dans le bon sens. Je ne me contenterais pas de cocher la case.
+
+## Un badge, deux types de vérification
+
+Le niveau standard repose sur un engagement du fournisseur, complété par des tests réguliers d'OpenRouter. Pour obtenir le badge par la voie de l'audit, un prestataire indépendant vérifie une liste précise de points d'accès et une version donnée du code au regard des règles de conservation d'OpenRouter. Il regarde aussi la configuration en production : le code peut être irréprochable et la journalisation activée au mauvais endroit. Le fournisseur paie l'auditeur et doit renouveler l'audit tous les trois mois. OpenRouter cite les [API de modèles de Modal](https://modal.com/zdr) comme premier exemple.
+
+Il y a une autre voie. OpenRouter indique que Google Vertex, Amazon Bedrock et OpenAI sont qualifiés via l'évaluation de sécurité des fournisseurs de Stripe. L'annonce ne dit pas si cette évaluation couvre les mêmes contrôles de conservation que l'audit trimestriel. Ce n'est pas une raison de l'écarter. C'est une raison de ne pas demander les mêmes justificatifs. Pour un point d'accès audité, OpenRouter prévoit d'afficher la date du dernier audit et un lien vers son résumé public. C'est par là que je commencerais.
+
+La conservation à des fins de lutte contre les abus relève d'un réglage distinct. Comme le précise [la documentation d'OpenRouter](https://openrouter.ai/docs/guides/features/zdr), autoriser la « Safety Retention » peut ouvrir des routes où certains contenus peuvent être conservés pour enquêter sur des abus. Ne pas entraîner un modèle sur vos données, ce n'est pas la même chose que ne pas les stocker. Le filtre d'inférence ne règle pas non plus ce que conserve un outil de recherche web, ni ce que votre application écrit dans ses propres logs.
+
+## Testez le plan B
+
+Prenez un flux qui traite des données sensibles. En préproduction, envoyez un faux ticket de support. Regardez quel point d'accès répond, pourquoi il a obtenu son badge et quelles exceptions vos réglages autorisent. Simulez ensuite l'indisponibilité de la route préférée. Vérifiez où part la requête, y compris si votre application prévoit elle-même un autre fournisseur en dehors de la passerelle.
+
+Ce test ne vous dira pas si le fournisseur a effacé la requête. C'est à ça que servent les éléments de l'audit. Le test sert à vérifier que l'application reste sur une route que vous avez approuvée. Pour un flux sensible, je préfère une erreur explicite à une bonne réponse venue d'un point d'accès que personne n'a examiné.
+
+Le nom du modèle dit ce que vous avez demandé. Le point d'accès dit à qui vous avez envoyé le message.

@@ -1,0 +1,31 @@
+---
+title: "Same Model, Different Retention"
+date: "2026-12-23"
+description: "OpenRouter's Verified ZDR gives teams a better way to choose where sensitive prompts go. The badge has two routes to qualification, and the fallback matters as much as the first choice."
+tags: ["OpenRouter", "Data Privacy", "Enterprise AI", "Developer Tools"]
+draft: false
+---
+
+## The Short Version
+
+Your support app sends a refund dispute to a model. The first provider times out. The retry comes back with a perfectly good answer, under the same model name. Did the customer's message go somewhere else? Would you know?
+
+That's the useful question behind [OpenRouter's Verified Zero Data Retention announcement](https://openrouter.ai/blog/announcements/verified-zdr/) on December 21. The gateway is adding a filter that restricts requests to endpoints with stronger evidence behind their retention commitments. The [rollout guide](https://openrouter.ai/blog/announcements/securing-the-inference-supply-chain/) says the new provider tiers take effect December 24.
+
+I like the direction. I wouldn't turn on the filter and call the job done.
+
+## One Badge, Two Kinds of Evidence
+
+Standard ZDR rests on a provider commitment backed by OpenRouter's ongoing tests. For one route to Verified, an independent auditor checks a defined set of endpoints and a specific code release against OpenRouter's retention rules. That includes checking live cloud settings: the code can do the right thing while a production logging setting does the wrong thing. Providers pay the auditor and have to renew the audit every three months. [Modal's Model APIs](https://modal.com/zdr) are the first example OpenRouter names.
+
+There's another route. OpenRouter says Google Vertex, Amazon Bedrock, and OpenAI qualify through Stripe's vendor security assessment. The announcement doesn't establish that this assessment checks the same retention controls as the quarterly audit. That's not a reason to dismiss it. It's a reason to ask for different evidence. For an audited endpoint, OpenRouter says the listing will show the last audit date and link to a public summary. Start there, not with the badge.
+
+And there's a separate choice about abuse monitoring. [OpenRouter's retention docs](https://openrouter.ai/docs/guides/features/zdr) say that allowing Safety Retention can make endpoints eligible that may keep some content to investigate abuse. No training is not the same as no storage. The inference filter also doesn't generally cover other services you call, like a web search tool, or what your own app writes to its logs.
+
+## Test the Retry
+
+Take one workflow that handles something private. Use a fake support ticket in staging and check which endpoint actually answers, what qualifies it, and which retention exceptions your settings allow. Then simulate the preferred route being unavailable. Look at where the request goes next, including any fallback your own application adds outside the gateway.
+
+That test won't tell you whether a provider deleted a prompt. That's what the audit evidence is for. The test tells you whether your application stays on a route you approved. For a sensitive workflow, I'd rather see a clear error than a successful answer from an endpoint nobody reviewed.
+
+The model name is what you asked for. The endpoint is who got the message.
