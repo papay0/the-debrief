@@ -1,0 +1,33 @@
+---
+title: "Qui vérifie les fichiers que l'agent a ratés ?"
+date: "2026-12-24"
+description: "Moonshot propose de confier l'exploration du code à Kimi K3.2 Flash et la relecture à Pro. Bonne idée, sauf si le deuxième agent se contente de la liste de fichiers du premier."
+tags: ["Kimi", "Agents IA", "Agents de code", "Outils de développement"]
+draft: false
+---
+
+## L'essentiel
+
+Vous demandez à un agent de corriger un bug : les clients reçoivent deux fois le même mail de remboursement. Il trouve le code qui gère le paiement, le corrige et ajoute un test. Un deuxième agent relit le patch. Tout va bien.
+
+Le deuxième mail venait d'une tâche en arrière-plan qui relance les remboursements quand le délai d'attente est dépassé. Aucun des deux agents n'est allé voir de ce côté-là.
+
+C'est le cas que je choisirais pour tester [la proposition de Moonshot avec Kimi K3.2 Flash](https://www.kimi.com/en/blog/kimi-k3-2-flash). Le 22 décembre, Moonshot a présenté son premier modèle Flash, avec une fenêtre de contexte d'un million de tokens et la prise en charge native des images et des vidéos. Ce qui m'intéresse surtout, c'est la répartition du boulot : plusieurs agents Flash explorent le dépôt, modifient le code et lancent les tests en parallèle. K3.1 Pro prépare le plan et relit les changements.
+
+## L'agent qui relit doit aussi chercher
+
+Dans [la CLI de Kimi Code](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/config-files.html), on peut imposer un modèle à tous les sous-agents ou laisser l'agent principal choisir parmi plusieurs modèles. Par défaut, les sous-agents reprennent le modèle de l'agent qui les a lancés. On peut donc essayer cette répartition sans développer son propre système d'orchestration.
+
+J'aime bien l'idée. Mais si Pro commence sa relecture par les fichiers que Flash a sélectionnés, le modèle le plus coûteux de l'équipe répond à une question beaucoup plus simple que celle que vous avez posée. Est-ce que le correctif est bon dans le code du paiement ? Oui. Est-ce que le client va recevoir un seul mail ?
+
+Donnez d'abord à l'agent qui relit le signalement du bug. Demandez-lui de retrouver tous les endroits d'où ce mail peut partir, y compris en cas de nouvelle tentative. Montrez-lui ensuite le patch. C'est sur les écarts entre les deux listes que je passerais du temps.
+
+## Ce que je serais prêt à payer
+
+Moonshot annonce pour son API un tarif de 0,30 dollar par million de tokens en entrée hors cache et de 1,20 dollar en sortie. Flash est déjà disponible dans Kimi Code. L'accès à l'API et la publication des poids sont annoncés pour les prochaines semaines.
+
+Il y a une bonne raison de mesurer le coût de la tâche entière. Sur [l'indice d'Artificial Analysis](https://artificialanalysis.ai/articles/kimi-k3-2-flash), Flash au niveau de raisonnement maximal obtient le même score que K3.1 Pro, 43 points. Mais il génère en moyenne environ 277 000 tokens par tâche, contre 81 000 pour Pro. C'est un benchmark. Il ne vous dit ni ce qui se passera dans votre dépôt, ni combien coûtera la relecture.
+
+Je repartirais d'un bug déjà corrigé, sur le commit qui précède le correctif. Faites deux essais sur la même tâche. Dans le premier, l'agent chargé de la relecture voit d'abord le patch. Dans le second, il commence par le signalement du bug. Gardez le test de non-régression d'origine de côté pour vérifier les deux résultats. Comptez le temps et les tokens sur l'ensemble de la tâche, reprises comprises.
+
+Si je paie pour un deuxième avis, j'aimerais qu'il ait une chance de contredire le premier.

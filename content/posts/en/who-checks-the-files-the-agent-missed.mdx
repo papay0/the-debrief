@@ -1,0 +1,33 @@
+---
+title: "Who Checks the Files the Agent Missed?"
+date: "2026-12-24"
+description: "Moonshot wants Kimi K3.2 Flash to explore the codebase while Pro reviews the work. That's a good division of labor until the reviewer gets its list of files from the agent that missed one."
+tags: ["Kimi", "AI Agents", "Coding Agents", "Developer Tools"]
+draft: false
+---
+
+## The Short Version
+
+Ask a coding agent to stop sending refund emails twice. It finds the checkout handler, fixes it and adds a test. A second agent reviews the patch. Everything looks good.
+
+The duplicate email came from a background job that retries refunds after a timeout. Neither agent looked at it.
+
+That's the example I'd use to test [Moonshot's pitch for Kimi K3.2 Flash](https://www.kimi.com/en/blog/kimi-k3-2-flash). On December 22, Moonshot introduced its first Flash model with a million-token context window and native image and video input. The interesting part for me was the job description: let Flash agents explore the repo, make changes and run tests in parallel while K3.1 Pro plans the work and reviews it.
+
+## The Reviewer Needs Its Own Search
+
+[Kimi Code's CLI](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/config-files.html) lets you pin subagents to one model or give the main agent a pool to choose from. By default they inherit the caller's model. So you can try this division of labor without building your own orchestration layer.
+
+I like the idea. But if Pro starts its review with the files Flash picked, the most expensive model on the team is answering a much easier question than the one you asked. Is this a good fix for the checkout handler? Sure. Will the customer get one email?
+
+Give the reviewer the original bug report before you give it the diff. Ask it to find every place that can send that email, including retries. Then show it the patch. The disagreement between those two lists is where I'd spend my time.
+
+## What I'd Pay For
+
+Moonshot announced API prices of $0.30 per million uncached input tokens and $1.20 per million output tokens. Flash is already in Kimi Code. Moonshot says API access and open weights are coming in the next few weeks.
+
+There's a good reason to measure the whole job. In [Artificial Analysis's Intelligence Index](https://artificialanalysis.ai/articles/kimi-k3-2-flash), Flash at maximum reasoning effort matched K3.1 Pro's score of 43 but generated about 277,000 output tokens per task on average, versus 81,000 for Pro. That's a benchmark, not a forecast for your repo or a measure of how much a code review will cost.
+
+I'd take a bug you've already fixed, check out the commit before the fix and run the same task twice. Give one reviewer the patch first and the other the bug report first. Keep the original regression test out of both runs and use it to check the results. Count the time and tokens for the whole run, including any rework.
+
+If I'm paying for a second opinion, I'd like it to have a chance to disagree with the first one.
