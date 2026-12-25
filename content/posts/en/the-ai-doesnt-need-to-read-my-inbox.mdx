@@ -1,0 +1,33 @@
+---
+title: "The AI Doesn't Need to Read My Inbox"
+date: "2026-12-25"
+description: "Things lets an AI assistant add a to-do without reading your existing lists. That's enough for a surprising amount of work, right up to the moment you say 'if it's not there already.'"
+tags: ["Things", "MCP", "AI Agents", "Productivity"]
+draft: false
+---
+
+## The Short Version
+
+"Remind me to return the sweater on Monday."
+
+"Remind me to return the sweater on Monday if I haven't already put it on my list."
+
+I would have a hard time explaining to a normal person why the second sentence should give an AI assistant access to my entire to-do list. That's why I like what [Cultured Code did with Things](https://culturedcode.com/things/blog/2026/12/hi-there-mcp/) this week.
+
+On December 22, the company launched two MCP servers in public beta. Both connect an AI app to Things. The interesting part is what one of them can't do.
+
+## A Very Useful Limitation
+
+The [Things Cloud connection](https://culturedcode.com/things/support/articles/8842121/) lets ChatGPT, Claude or Grok add to-dos and projects. The assistant can keep working on an item it just created in the conversation. It can't look through your existing lists to see what's already there.
+
+That's enough for what I want most of the time. I'm discussing a trip, we settle on a date, and I want to remember to book the train. The assistant already has everything it needs. It doesn't need to know why I have an appointment on Thursday.
+
+On the Mac, the local server can read your lists, edit existing items and reorganize projects. That's useful if you actually want help cleaning up your Inbox. But local describes where the server runs. Cultured Code warns that the data your AI app retrieves can end up in your chat history on the provider's servers.
+
+## I'd Start With the Smaller Permission
+
+Try the cloud connection with two separate chats. In the first, add a test task. In the second, ask whether it's already in Things. The useful answer is "I can't check." A confident "no" is a good reason to stop before you let the assistant add anything else.
+
+I'd happily take the occasional duplicate over giving an assistant access to years of personal notes just to avoid one. If I were building a task app, the next feature I'd want is a way for the app itself to spot a duplicate and ask me what to do with it.
+
+I'd rather have Things tell me "You already have a reminder for that sweater" than have my AI assistant read the rest of my Inbox.
