@@ -1,0 +1,33 @@
+---
+title: "Eleven Months Behind on What?"
+date: "2026-12-26"
+description: "Epoch AI puts the average gap between small open models and the frontier at 11.2 months. For a coding agent on your laptop, the more useful question is where it gets its facts."
+tags: ["Local AI", "Open Models", "Coding Agents", "Benchmarks"]
+draft: false
+---
+
+## The Short Version
+
+Ask a local coding agent how a library handles retries. Then ask it to open the version installed in your project and show you where it handles retries.
+
+I'd trust the second answer a lot more. And I'd be willing to try a much smaller model for it.
+
+This week [Epoch AI estimated](https://epoch.ai/data-insights/laptop-open-models-eci-gap) that the best open-weight models under 40 billion parameters took an average of 11.2 months to reach the same level as the frontier on its overall capabilities index. That's the average distance between two fitted trends since January 2024. By December 2026, Epoch puts the gap at 16.2 months.
+
+The part I'd pay attention to is how much that number changes when you ask the model to do something specific.
+
+## Five Months or Twenty-Eight?
+
+On FrontierCode 2.0, Meta's Muse Glimmer 1.5 reached the level of GPT-5.6 Terra. Epoch counts five months from the last day Terra held the record, not from its release. That's a lower bound because several frontier models have no public score. On Terminal-Bench 4.1, the gap was 6.4 months.
+
+On SimpleQA Verified, which tests factual recall without looking things up, the best small open model in Epoch's comparison was Qwen4 35B-A3B. It scored 12.9%, just above Claude 3 Opus in February 2024. By Epoch's count, that's a gap of 28.5 months.
+
+These are different tests and different models. You can't subtract the two numbers and conclude that giving an agent a search tool buys you two years of progress. But you can choose a first job where the answer is already on the machine.
+
+## Start With the Version You Actually Use
+
+Epoch also ran one coding task on a 48 GB M5 Pro MacBook Pro. Qwen4, Inkling 2 Mini and Muse Glimmer 1.5 all finished the coding portion within an hour. That's a useful check that the setups run. It doesn't tell you how often they'll get your changes right.
+
+I'd pick a dependency that changed behavior between two versions. Give the agent a failing test and the installed source, with the network off. Ask it to explain the failure, point to the relevant lines and fix the caller. Then run the test again. If it quotes the latest documentation from memory instead of reading the code in front of it, you'll know pretty quickly.
+
+I don't need last year's best model on my laptop. I need one that checks which version of the library I have.

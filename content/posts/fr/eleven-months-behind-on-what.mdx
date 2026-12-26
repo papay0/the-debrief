@@ -1,0 +1,33 @@
+---
+title: "Onze mois de retard sur quoi, exactement ?"
+date: "2026-12-26"
+description: "Epoch AI estime à 11,2 mois le retard moyen des petits modèles ouverts sur les meilleurs modèles du moment. Pour un agent de code sur votre portable, je regarderais surtout où il va chercher ses infos."
+tags: ["IA locale", "Modèles ouverts", "Agents de code", "Benchmarks"]
+draft: false
+---
+
+## L'essentiel
+
+Demandez à un agent de code qui tourne en local comment une bibliothèque gère les nouvelles tentatives après un échec. Puis demandez-lui d'ouvrir la version installée dans votre projet et de vous montrer où ça se passe.
+
+Je ferais beaucoup plus confiance à la deuxième réponse. Et pour l'obtenir, je serais prêt à essayer un modèle bien plus petit.
+
+Cette semaine, [Epoch AI a estimé](https://epoch.ai/data-insights/laptop-open-models-eci-gap) qu'il fallait en moyenne 11,2 mois aux meilleurs modèles à poids ouverts de moins de 40 milliards de paramètres pour atteindre le niveau des meilleurs modèles du moment sur son indice global de capacités. C'est l'écart moyen entre deux courbes de tendance depuis janvier 2024. En décembre 2026, Epoch l'estime à 16,2 mois.
+
+Ce qui m'intéresse, c'est à quel point ce chiffre change quand on demande au modèle de faire quelque chose de précis.
+
+## Cinq mois ou vingt-huit ?
+
+Sur FrontierCode 2.0, Muse Glimmer 1.5 de Meta atteint le niveau de GPT-5.6 Terra. Epoch compte cinq mois à partir du dernier jour où Terra détenait le record, pas à partir de sa sortie. C'est un minimum : plusieurs modèles de pointe n'ont pas de score public. Sur Terminal-Bench 4.1, l'écart est de 6,4 mois.
+
+Sur SimpleQA Verified, qui teste la capacité à retrouver des faits de mémoire, le meilleur petit modèle ouvert de la comparaison est Qwen4 35B-A3B. Il obtient 12,9 %, juste au-dessus de Claude 3 Opus en février 2024. Selon le calcul d'Epoch, ça fait 28,5 mois de retard.
+
+Les tests et les modèles sont différents. On ne peut pas soustraire les deux chiffres et en conclure qu'un outil de recherche fait gagner deux ans de progrès à un agent. En revanche, on peut commencer par lui confier une tâche dont la réponse se trouve déjà sur la machine.
+
+## Commencez par la version que vous utilisez
+
+Epoch a aussi testé une tâche de programmation sur un MacBook Pro M5 Pro doté de 48 Go de mémoire. Qwen4, Inkling 2 Mini et Muse Glimmer 1.5 ont tous terminé la partie code en moins d'une heure. C'est utile pour vérifier que les trois configurations tournent. Ça ne dit pas à quelle fréquence les modifications seront justes.
+
+Je choisirais une dépendance dont le comportement a changé entre deux versions. Coupez le réseau et donnez à l'agent un test qui échoue et le code source de la version installée. Demandez-lui d'expliquer l'échec, de montrer les lignes concernées et de corriger le code qui appelle la bibliothèque. Relancez le test. S'il vous récite de mémoire la dernière doc au lieu de lire le code qu'il a sous les yeux, vous le verrez assez vite.
+
+Je n'ai pas besoin d'avoir le meilleur modèle de l'an dernier sur mon portable. J'ai besoin qu'il vérifie quelle version de la bibliothèque j'utilise.
