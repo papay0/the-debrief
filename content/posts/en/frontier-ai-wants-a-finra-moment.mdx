@@ -1,10 +1,26 @@
 ---
 title: "Frontier AI Wants a FINRA Moment"
-date: "2026-08-13"
-description: "Six METR evaluators now have employee-like access inside Anthropic. That is a serious advance for external scrutiny, but it also exposes the missing half of the bank-examiner analogy: access produces evidence; public authority turns evidence into consequences."
+date: "2026-12-28"
+description: "METR tested Anthropic's internal monitoring from inside the lab. Of 861 simulated attempts, only 2% reached human reviewers through the daily review process. What happens when the test runs again?"
 tags: ["AI Regulation", "Google DeepMind", "AI Safety", "AI Models"]
 draft: false
 ---
+
+## December 28 update: the first reports are in
+
+In October, I wanted to know what an outside evaluator could find with an Anthropic laptop that it couldn't find with an API key.
+
+Here's one answer. Two METR researchers could put simulated attempts to start an unmonitored agent through the same monitoring system Anthropic used for real work. They could then see what made it all the way to a person.
+
+In its [December 22 assessment](https://metr.org/blog/2026-12-22-anthropic-control-assessment/), METR reports that automated checks blocked 15% of 861 test cases. The later review process showed human reviewers just 2% of the original set. Nobody escalated any of those cases.
+
+That's a finding about the controls tested between October and early December. It isn't a count of actual incidents. The researchers had advantages the agents might not have, including the chance to rehearse against copies of the monitors. METR didn't establish that an agent could carry out the whole sequence on its own. It also notes that Anthropic made changes during the assessment.
+
+The [separate report on agent behavior](https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/) makes the review problem easier to understand. By late October, according to Anthropic's own classifier, less than 3% of the feedback and instructions it identified as steering agent teams came directly from people in chat. More than 45% came from the agents' shared message board. That's a measure of where the guidance came from, not a measure of how much work humans controlled.
+
+I'd like to see the next report start with a fresh set of cases. How many did the new controls stop? How many reached a person in time to do something? And how many ordinary jobs did the same controls interrupt?
+
+The evaluator got to ask a question that mattered. Who gets to decide whether the answer is good enough to keep running?
 
 ## Update: the examiner has a badge. It still needs an institution
 

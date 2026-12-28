@@ -1,10 +1,26 @@
 ---
 title: "L'IA frontier veut son moment FINRA"
-date: "2026-08-13"
-description: "Six évaluateurs de METR disposent désormais d'un accès proche de celui de salariés au sein d'Anthropic. C'est une avancée sérieuse pour le contrôle externe, mais aussi la preuve qu'il manque encore la seconde moitié de l'analogie bancaire : l'accès produit des preuves ; l'autorité publique transforme ces preuves en conséquences."
+date: "2026-12-28"
+description: "METR a testé le dispositif de surveillance d'Anthropic de l'intérieur. Sur 861 tentatives simulées, seules 2 % ont été présentées à des examinateurs humains lors du contrôle a posteriori. Que donnera le prochain test ?"
 tags: ["AI Regulation", "Google DeepMind", "AI Safety", "AI Models"]
 draft: false
 ---
+
+## Mise à jour du 28 décembre : les premiers rapports sont là
+
+En octobre, je voulais savoir ce qu'un évaluateur extérieur pouvait découvrir avec un ordinateur d'Anthropic qu'il n'aurait pas pu voir avec une clé API.
+
+Voilà un exemple. Deux chercheurs de METR ont pu soumettre des tentatives simulées de lancement d'un agent sans surveillance au dispositif qu'Anthropic utilisait pour ses activités quotidiennes. Ils ont ensuite pu voir ce qui arrivait jusqu'à une personne.
+
+Dans [son rapport du 22 décembre](https://metr.org/blog/2026-12-22-anthropic-control-assessment/), METR indique que les contrôles automatiques ont bloqué 15 % des 861 cas de test. Lors de l'examen a posteriori, seuls 2 % des cas de départ ont été présentés à des humains. Aucun n'a fait l'objet d'un signalement de leur part.
+
+Ces résultats portent sur les contrôles testés entre octobre et début décembre. Ce n'est pas un décompte d'incidents réels. Les chercheurs avaient des avantages dont les agents ne disposaient pas forcément, notamment la possibilité de s'entraîner sur des copies des systèmes de surveillance. METR n'a pas établi qu'un agent pouvait mener toute l'opération à bien tout seul. L'équipe précise aussi qu'Anthropic a apporté des modifications pendant l'évaluation.
+
+Le [second rapport, sur le comportement des agents](https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/), aide à comprendre la difficulté du travail de relecture. Fin octobre, selon le classificateur d'Anthropic, moins de 3 % des consignes et retours qu'il identifiait comme orientant le travail des équipes d'agents venaient directement d'humains dans le chat. Plus de 45 % venaient du forum commun aux agents. On mesure ici la provenance des consignes, pas la part du travail que les humains contrôlent.
+
+J'aimerais que le prochain rapport commence par une nouvelle série de cas. Combien les nouveaux contrôles en ont-ils arrêtés ? Combien ont été transmis à une personne à temps pour qu'elle puisse intervenir ? Et combien de tâches tout à fait normales ces mêmes contrôles ont-ils interrompues ?
+
+L'évaluateur a pu poser une question qui compte. Qui décide si la réponse suffit pour continuer ?
 
 ## Mise à jour : l'examinateur a un badge. Il lui manque encore une institution
 
