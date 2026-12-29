@@ -1,0 +1,33 @@
+---
+title: "The Agent Is Working. The Approver Is on Holiday."
+date: "2026-12-29"
+description: "HighLevel can now start a browser agent when a customer submits a form. Only one person can answer its approval requests. What happens when that person is away?"
+tags: ["HighLevel", "AI Agents", "Automation", "AI Products"]
+draft: false
+---
+
+## The Short Version
+
+Imagine you run a small travel agency. A customer fills out a form on Sunday asking you to book a hotel. Your agent finds a room on the hotel's website and asks for permission to pay.
+
+The person who set up the automation is on holiday. The person covering for them is at work, knows the customer and has the authority to book the room.
+
+Which one can answer the agent?
+
+## The Person Who Set It Up
+
+On December 28, [HighLevel added browser automation to event-triggered runs](https://ideas.gohighlevel.com/announcements/managed-agents-computer-now-supports-trigger-based-automation). A form submission, a tag change or a webhook can now get a managed agent to browse a website, fill out forms and work with files using its Computer feature.
+
+By default, the agent pauses for sensitive actions according to the permissions you set. Even with Full Access, payments and deletions still need approval. You can't permanently approve payments in advance.
+
+So far, so good. The detail I'd read twice is at the bottom of the announcement. Only the user who configured the trigger's approval settings can respond. An unanswered request expires after 24 hours.
+
+I like that the agent can't just go ahead and spend the money. I don't see why the person who configured the workflow on Tuesday should necessarily be the person who decides whether to book a room on Sunday.
+
+## Try the Handover
+
+Before putting this into production, I'd run a test with two people and a dummy request that needs approval. Have one person set up the trigger and the other take the shift. Leave the request unanswered. Can the second person see the pending work? Can they tell the customer what's happening? What shows up after the request expires?
+
+Run a second test. This time, have the person on duty finish the mock booking manually. What happens if the original approver comes back while the request is still open? I'd want the person on duty to be able to mark the booking as handled before anyone approves a second payment.
+
+The agent can work on Sunday. Can your team?

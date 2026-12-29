@@ -1,0 +1,33 @@
+---
+title: "L'agent travaille. La personne qui doit valider est en vacances."
+date: "2026-12-29"
+description: "HighLevel peut désormais lancer un agent dans un navigateur dès qu'un client remplit un formulaire. Une seule personne peut répondre à ses demandes de validation. Et si elle est absente ?"
+tags: ["HighLevel", "Agents IA", "Automatisation", "Produits IA"]
+draft: false
+---
+
+## L'essentiel
+
+Imaginez que vous dirigez une petite agence de voyages. Dimanche, un client remplit un formulaire pour vous demander de réserver un hôtel. Votre agent trouve une chambre sur le site de l'hôtel et demande l'autorisation de payer.
+
+La personne qui a configuré l'automatisation est en vacances. Celle qui la remplace est de service, connaît le client et a le droit de réserver la chambre.
+
+Laquelle des deux peut répondre à l'agent ?
+
+## Celle qui a fait le réglage
+
+Le 28 décembre, [HighLevel a étendu sa fonction Computer aux tâches déclenchées par un événement](https://ideas.gohighlevel.com/announcements/managed-agents-computer-now-supports-trigger-based-automation). L'envoi d'un formulaire, la modification d'une étiquette ou un webhook peuvent désormais lancer un agent qui navigue sur un site, remplit des formulaires et manipule des fichiers.
+
+Par défaut, l'agent s'arrête avant les actions sensibles, en fonction des autorisations que vous avez définies. Même en mode « Full Access », les paiements et les suppressions demandent toujours une validation. Impossible d'autoriser une fois pour toutes les paiements à venir.
+
+Jusque-là, tout va bien. Le détail que je relirais deux fois se trouve en bas de l'annonce. Seule la personne qui a configuré les règles de validation du déclencheur peut répondre. Sans réponse, la demande expire au bout de 24 heures.
+
+Ça me plaît que l'agent ne puisse pas dépenser l'argent de son propre chef. Je ne vois pas pourquoi la personne qui a paramétré le scénario mardi devrait forcément être celle qui décide de réserver une chambre dimanche.
+
+## Testez le passage de relais
+
+Avant de mettre ça en production, je ferais un essai à deux avec une fausse demande qui nécessite une validation. L'un configure le déclencheur, l'autre prend la permanence. Laissez la demande sans réponse. La personne de service voit-elle ce qui est en attente ? Peut-elle expliquer au client où en est sa réservation ? Que voit-elle une fois la demande expirée ?
+
+Faites ensuite un deuxième essai. Cette fois, la personne de service termine la réservation fictive à la main. Que se passe-t-il si la personne chargée de valider revient alors que la demande est encore ouverte ? J'aimerais que la personne de service puisse indiquer que la réservation est déjà faite avant que quelqu'un ne valide un deuxième paiement.
+
+L'agent peut travailler le dimanche. Et votre équipe ?
