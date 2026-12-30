@@ -1,0 +1,31 @@
+---
+title: "L'agent ne faisait que lire"
+date: "2026-12-30"
+description: "En janvier, Google va aussi encadrer la lecture automatisée des données sur ses plateformes publicitaires. Si un agent prépare votre rapport du lundi dans Display & Video 360, vérifiez d'où viennent les chiffres."
+tags: ["Google", "Agents IA", "Publicité", "Outils de développement"]
+draft: false
+---
+
+## L'essentiel
+
+« Tous les lundis, ouvre le tableau de bord et dis-moi quelles campagnes ont dépensé plus que la semaine précédente. Ne modifie rien. »
+
+Je comprends qu'une agence commence par là. Personne n'a envie de découvrir le mardi qu'un agent a doublé le budget d'un client.
+
+Ce qui m'intéresse dans [le message envoyé par Google aux clients de Display & Video 360, relayé par PPC Land](https://ppc.land/google-to-ai-agents-hands-off-dv360-use-the-service-entrance/), c'est que la dernière phrase ne suffit pas à régler le problème.
+
+## Même en lecture seule, il faut un accès
+
+Google prévoit de modifier les règles de ses plateformes en janvier 2027, sans préciser le jour. Sauf autorisation expresse de Google, les agents, navigateurs automatisés et autres outils ne pourront plus accéder automatiquement aux interfaces et aux données publicitaires concernées. La lecture et la collecte de données sont aussi visées. Un script qui clique sur les mêmes boutons pose le même problème.
+
+La liste a son importance. Le message vise Display & Video 360, Campaign Manager 360, Search Ads 360, Google Ad Manager, Ad Manager 360 et Authorized Buyers. [The Decoder précise](https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/) que Google Ads n'en fait pas partie. Ça ne veut pas dire que tout est permis pour automatiser Google Ads.
+
+Google renvoie ses clients vers les API officielles et les autres intégrations autorisées. Très bien. Laquelle utiliseriez-vous pour le rapport du lundi ?
+
+## L'API qui paraît évidente n'est pas la bonne
+
+J'aurais répondu l'API de Display & Video 360. [La FAQ de Google](https://developers.google.com/display-video/api/support/faq) précise qu'elle ne permet pas de récupérer les données de performance. Pour les rapports hors ligne, Google renvoie vers [l'API Bid Manager](https://developers.google.com/bid-manager/guides/faq).
+
+Je repartirais du rapport de lundi dernier. Récupérez les données de la même période via l'intégration autorisée et comparez les totaux par campagne en vérifiant le fuseau horaire et la devise. Puis donnez le rapport à l'agent pour qu'il l'explique. S'il manque un chiffre, je préfère qu'il me le dise plutôt qu'il ouvre un navigateur pour aller le chercher.
+
+L'agent peut toujours rédiger le mail du lundi. Je changerais la façon dont il récupère les chiffres.

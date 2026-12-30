@@ -1,0 +1,31 @@
+---
+title: "The Agent Was Only Reading"
+date: "2026-12-30"
+description: "Google's January policy change for its advertising platforms reaches automated reads, too. If an agent pulls your Monday report from Display & Video 360, check where it gets the numbers."
+tags: ["Google", "AI Agents", "Advertising", "Developer Tools"]
+draft: false
+---
+
+## The Short Version
+
+"Every Monday, open the dashboard and tell me which campaigns spent more than last week. Don't change anything."
+
+I can see why an agency would start there. Nobody wants to find out on Tuesday that an agent doubled a client's budget.
+
+The interesting part of [Google's notice to Display & Video 360 customers, reported by PPC Land](https://ppc.land/google-to-ai-agents-hands-off-dv360-use-the-service-entrance/), is that the last sentence doesn't get you off the hook.
+
+## Read-Only Is Still Access
+
+Google says it will update its platform policies in January 2027. The notice doesn't give a day. Unless Google expressly permits it, agents, automated browsers and other tools won't be allowed to access the covered interfaces and advertising data programmatically. That includes reading and collecting data. A script that clicks through the same screens has the same problem.
+
+The scope matters. The notice covers Display & Video 360, Campaign Manager 360, Search Ads 360, Google Ad Manager, Ad Manager 360 and Authorized Buyers. [The Decoder reports](https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/) that Google Ads isn't on that list. That doesn't mean every way of automating Google Ads is allowed.
+
+Google points customers to official APIs and other authorized integrations. Fine. Which API would you use for that Monday report?
+
+## The Obvious API Is the Wrong One
+
+I'd have guessed the Display & Video 360 API. [Google's own FAQ](https://developers.google.com/display-video/api/support/faq) says you can't retrieve performance data with it. For offline reports, Google points you to the [Bid Manager API](https://developers.google.com/bid-manager/guides/faq).
+
+I'd start with last Monday's report. Pull the same period through the authorized reporting integration and compare the totals by campaign, including the time zone and currency. Then give the agent the report to explain. If a number is missing, I'd want it to say so rather than open a browser to fill the gap.
+
+The agent can still write the Monday email. I'd change how it gets the numbers.
