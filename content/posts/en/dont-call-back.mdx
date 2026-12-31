@@ -1,0 +1,35 @@
+---
+title: "Don't Call Back"
+date: "2026-12-31"
+description: "South Korea's new guidance lets public call center staff end repetitive calls from AI agents. The agent needs to know the difference between a dropped call and someone saying no."
+tags: ["AI Agents", "Voice AI", "South Korea", "Public Services"]
+draft: false
+---
+
+## The Short Version
+
+"I can tell you which documents to bring. I need to speak to the applicant to check the file."
+
+That's a perfectly good answer. If I sent an AI agent to make the call, I'd want it to come back with the list of documents and tell me I need to get on the phone.
+
+What I don't want is for it to call again and hope the next person gives it a different answer.
+
+## The Person on the Other End Can Hang Up
+
+On December 30, [South Korea issued emergency guidance for public agencies](https://m.korea.kr/briefing/pressReleaseView.do?newsId=156796008&pWise=mMain&pWiseMain=L5) dealing with calls from AI agents. The government cites repeated calls, long conversations and requests for personal information when staff can't verify that the person actually made the request.
+
+As [The Korea Herald explains](https://m.koreaherald.com/article/10984488?sec=001), on the third call or later about the same issue for the same person, staff can end the conversation after explaining the outcome of previous calls and giving a warning. A legitimate decision to hang up shouldn't count against the worker's performance review.
+
+I like that last part. Imagine telling someone they're allowed to end a call and then grading them on how often they do it.
+
+The guidance also makes room for people who use an assistant to communicate because of a disability. That's an important distinction. Helping someone speak is different from sending a bot to negotiate with the next person who picks up.
+
+## A Retry Is Another Phone Call
+
+[Yonhap reports](https://en.yna.co.kr/view/AEN20261230004800315) that developers are advised to have agents identify themselves and hang up when asked. I'd test what happens after they hang up.
+
+Give the agent two mock calls. In the first, cut the line halfway through an answer. In the second, have the person explain that the applicant needs to call directly and ask the agent to stop. Now restart the task from the queue.
+
+In the first case, a retry might make sense. In the second, I'd want the agent to keep the answer, cancel any pending retries and tell me exactly what I need to do next.
+
+The call ended. The agent got the answer. It just wasn't the one I was hoping for.
