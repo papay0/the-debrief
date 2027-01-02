@@ -52,3 +52,7 @@ Run **`npm run build`** for production, including on Vercel. It generates respon
 Never commit the generated directories. Only hashed assets get long-lived browser caching. Keep the HTML and search index URLs revalidating so new deployments appear without clearing a browser cache.
 
 Start the production build with `npm start -- -H localhost`, then run `npm run check:public` from a second terminal. The test only runs against localhost. It walks the entire archive and checks pagination, search, topic counts, canonical paths, locale aliases, missing pages, sitemap and admin screens. Use a case-sensitive filesystem for production builds and tests because some published topic names differ only by case.
+
+### Optional page views
+
+Vercel Web Analytics and the custom Supabase dashboard are independent. Production builds issue one read-only HEAD request to the existing `page_views` table. Missing credentials, an unresolvable project or a denied/missing table disable custom tracking for that deployment. A temporary failure keeps the runtime retries with backoff. Previews skip custom writes. After restoring Supabase or updating its server-only credentials, redeploy and check the build line `Optional custom page views` and the admin analytics screen.

@@ -1,11 +1,19 @@
 import { execFileSync } from "node:child_process";
 import { copyFile, cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
+import { pageViewMode } from "./analytics.mjs";
+
+const mode = await pageViewMode(process.env);
+console.log("Optional custom page views", mode);
 
 function build(reader) {
   execFileSync(process.execPath, ["node_modules/next/dist/bin/next", "build"], {
     stdio: "inherit",
-    env: { ...process.env, READER_BUILD: reader ? "1" : "0" },
+    env: {
+      ...process.env,
+      READER_BUILD: reader ? "1" : "0",
+      NEXT_PUBLIC_SKIP_CUSTOM_VIEWS: mode.startsWith("off-") ? "1" : "0",
+    },
   });
 }
 

@@ -54,7 +54,7 @@ export function SearchCommand({ locale }: { locale: Locale }) {
   const strings = translations[locale];
   const title = t(locale, "search.title");
 
-  // Keep the index across opens and page navigations within this locale's layout.
+  // Keep the index for repeat opens on this page. Other pages can revalidate by ETag.
   const loadIndex = useCallback(async () => {
     setIndex("loading");
     try {

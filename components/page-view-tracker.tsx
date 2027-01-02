@@ -46,6 +46,7 @@ export function PageViewTracker({
 }) {
   useEffect(() => {
     if (
+      process.env.NEXT_PUBLIC_SKIP_CUSTOM_VIEWS === "1" ||
       navigator.doNotTrack === "1" ||
       ("globalPrivacyControl" in navigator && navigator.globalPrivacyControl)
     ) return;
