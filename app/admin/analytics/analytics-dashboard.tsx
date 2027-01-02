@@ -34,6 +34,8 @@ type AnalyticsData = {
   counts: CountRow[];
   daily: DailyRow[];
   articleDaily: ArticleDailyRow[];
+  totalsLimited: boolean;
+  dailyLimited: boolean;
 };
 
 type Period = "7d" | "30d" | "all";
@@ -58,18 +60,39 @@ export function AnalyticsDashboard() {
   const [data, setData] = useState<AnalyticsData | null>(null);
   const [period, setPeriod] = useState<Period>("30d");
   const [loading, setLoading] = useState(true);
+  const [attempt, setAttempt] = useState(0);
   const [selectedArticle, setSelectedArticle] = useState<string | null>(null);
 
   useEffect(() => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 6000);
+    let active = true;
     setLoading(true);
-    fetch(`/api/admin/analytics?period=${period}`)
-      .then((r) => r.json())
-      .then((d) => {
-        setData(d);
-        setLoading(false);
+    fetch(`/api/admin/analytics?period=${period}`, {
+      signal: controller.signal,
+      cache: "no-store",
+    })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Analytics unavailable");
+        const result: AnalyticsData = await response.json();
+        if (![result.counts, result.daily, result.articleDaily].every(Array.isArray)) {
+          throw new Error("Invalid analytics response");
+        }
+        if (active) setData(result);
       })
-      .catch(() => setLoading(false));
-  }, [period]);
+      .catch(() => {
+        if (active) setData(null);
+      })
+      .finally(() => {
+        clearTimeout(timeout);
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+      clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [period, attempt]);
 
   // Aggregate counts per article across locales
   const articleStats = useMemo(() => {
@@ -154,7 +177,7 @@ export function AnalyticsDashboard() {
     return [...new Set(selectedArticleDaily.map((a) => a.locale))];
   }, [selectedArticleDaily]);
 
-  if (loading && !data) {
+  if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
         <div className="h-6 w-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
@@ -164,9 +187,19 @@ export function AnalyticsDashboard() {
 
   if (!data) {
     return (
-      <p className="text-muted-foreground text-center py-20">
-        Failed to load analytics data.
-      </p>
+      <div role="alert" className="text-center py-20 space-y-3">
+        <p className="font-medium">Page view data is unavailable.</p>
+        <p className="text-sm text-muted-foreground">
+          Check your connection and Supabase project status. Vercel Web Analytics
+          and PostHog collect data separately.
+        </p>
+        <button
+          className="rounded-md border px-3 py-1.5 text-sm hover:bg-muted"
+          onClick={() => setAttempt((value) => value + 1)}
+        >
+          Try again
+        </button>
+      </div>
     );
   }
 
@@ -189,11 +222,28 @@ export function AnalyticsDashboard() {
         ))}
       </div>
 
+      {(data.dailyLimited || data.totalsLimited) && (
+        <div role="status" className="text-sm text-muted-foreground">
+          {data.dailyLimited && (
+            <p>
+              Daily charts and today’s count may be incomplete. Only the latest
+              1,000 views are included.
+            </p>
+          )}
+          {data.totalsLimited && (
+            <p>
+              All-time counts and rankings may be incomplete. Only the top 1,000
+              page and language combinations are included.
+            </p>
+          )}
+        </div>
+      )}
+
       {/* Summary cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <SummaryCard
           icon={<Eye className="w-4 h-4" />}
-          label="Total views"
+          label="All-time views"
           value={totalViews.toLocaleString()}
         />
         <SummaryCard

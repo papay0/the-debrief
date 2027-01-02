@@ -1,6 +1,22 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Route public paths at the CDN. No middleware invocation per request.
+  async redirects() {
+    return [
+      { source: "/en", destination: "/", permanent: false },
+      { source: "/en/:path+", destination: "/:path+", permanent: false },
+    ];
+  },
+  async rewrites() {
+    return [
+      { source: "/", destination: "/en" },
+      { source: "/posts/:slug", destination: "/en/posts/:slug" },
+      { source: "/tags", destination: "/en/tags" },
+      { source: "/tags/:tag", destination: "/en/tags/:tag" },
+      { source: "/page/:number", destination: "/en/page/:number" },
+    ];
+  },
   serverExternalPackages: [
     "@remotion/renderer",
     "@remotion/bundler",

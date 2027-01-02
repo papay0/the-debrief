@@ -2,6 +2,39 @@
 
 import { useEffect } from "react";
 
+const TTL_MS = 30 * 60 * 1000;
+const BACKOFF_MS = 10 * 60 * 1000;
+const BACKOFF_KEY = "pv:retry-at";
+const pending = new Set<string>();
+let retryAt = 0;
+
+async function track(key: string, body: string) {
+  pending.add(key);
+  try {
+    // Keepalive fetch lets us detect a rejected write during navigation.
+    const response = await fetch("/api/track", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body,
+      keepalive: true,
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      signal: AbortSignal.timeout?.(5000),
+    });
+    if (response.status !== 204) throw new Error("Tracking unavailable");
+    localStorage.setItem(key, String(Date.now()));
+  } catch {
+    retryAt = Date.now() + BACKOFF_MS;
+    try {
+      localStorage.setItem(BACKOFF_KEY, String(retryAt));
+    } catch {
+      // Storage is restricted. Keep the in-memory cooldown for this tab.
+    }
+  } finally {
+    pending.delete(key);
+  }
+}
+
 export function PageViewTracker({
   slug,
   locale,
@@ -12,21 +45,21 @@ export function PageViewTracker({
   pageType: string;
 }) {
   useEffect(() => {
-    const TTL_MS = 30 * 60 * 1000; // 30 minutes
+    if (
+      navigator.doNotTrack === "1" ||
+      ("globalPrivacyControl" in navigator && navigator.globalPrivacyControl)
+    ) return;
     const key = `pv:${locale}:${pageType}:${slug}`;
-
-    const lastTracked = localStorage.getItem(key);
-    if (lastTracked && Date.now() - Number(lastTracked) < TTL_MS) return;
-
-    const body = JSON.stringify({ slug, locale, pageType });
-    const sent = navigator.sendBeacon?.("/api/track", body);
-    if (!sent) {
-      fetch("/api/track", { method: "POST", body, keepalive: true }).catch(
-        () => {}
-      );
+    const now = Date.now();
+    if (pending.has(key) || now < retryAt) return;
+    try {
+      if (now < Number(localStorage.getItem(BACKOFF_KEY))) return;
+      if (now - Number(localStorage.getItem(key)) < TTL_MS) return;
+    } catch {
+      // Respect browsers that block storage.
+      return;
     }
-
-    localStorage.setItem(key, String(Date.now()));
+    void track(key, JSON.stringify({ slug, locale, pageType }));
   }, [slug, locale, pageType]);
 
   return null;

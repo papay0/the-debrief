@@ -59,12 +59,20 @@ function readPostsFromDir(directory: string, includeDrafts: boolean): PostMetada
   return posts;
 }
 
+// Published content is immutable for a deployment. Reuse its metadata across
+// static paths in each build worker, but keep local editing and drafts live.
+const published = new Map<Locale, PostMetadata[]>();
+
 export function getAllPosts(includeDrafts = false, locale: Locale = "en"): PostMetadata[] {
+  const cacheable = !includeDrafts && process.env.NODE_ENV === "production";
+  const cached = cacheable && published.get(locale);
+  if (cached) return cached.slice();
+
   const localePosts = readPostsFromDir(getPostsDirectory(locale), includeDrafts);
 
   // For non-English locales, merge with English posts as fallback
   if (locale !== "en") {
-    const enPosts = readPostsFromDir(getPostsDirectory("en"), includeDrafts);
+    const enPosts = getAllPosts(includeDrafts, "en");
     const localeSlugs = new Set(localePosts.map((p) => p.slug));
 
     // Add English posts that don't have a translation
@@ -75,9 +83,11 @@ export function getAllPosts(includeDrafts = false, locale: Locale = "en"): PostM
     }
   }
 
-  return localePosts.sort((a, b) =>
+  localePosts.sort((a, b) =>
     new Date(b.date).getTime() - new Date(a.date).getTime()
   );
+  if (cacheable) published.set(locale, localePosts);
+  return localePosts.slice();
 }
 
 export function getPostBySlug(slug: string, includeDrafts = false, locale: Locale = "en"): Post | null {

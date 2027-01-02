@@ -14,15 +14,9 @@ import type { Metadata } from "next";
 
 export const dynamicParams = false;
 
-export function generateStaticParams() {
-  const params: { locale: string; slug: string }[] = [];
-  for (const locale of locales) {
-    const posts = getAllPosts(false, locale);
-    for (const post of posts) {
-      params.push({ locale, slug: post.slug });
-    }
-  }
-  return params;
+export function generateStaticParams({ params }: { params: { locale: string } }) {
+  if (!isValidLocale(params.locale)) return [];
+  return getAllPosts(false, params.locale).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -64,6 +58,7 @@ export async function generateMetadata({
       images: [ogImageUrl],
     },
     alternates: {
+      canonical: alternates[locale],
       languages: alternates,
     },
   };

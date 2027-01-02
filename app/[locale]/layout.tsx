@@ -2,7 +2,6 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SearchCommand } from "@/components/search-command";
-import { getAllPosts } from "@/lib/posts";
 import { locales, isValidLocale, t } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
 import type { Metadata } from "next";
@@ -71,14 +70,7 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  const locale = localeParam as Locale;
-  const posts = getAllPosts(false, locale);
-  const searchPosts = posts.map((p) => ({
-    slug: p.slug,
-    title: p.title,
-    description: p.description,
-    tags: p.tags,
-  }));
+  const locale = localeParam;
 
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
@@ -87,7 +79,7 @@ export default async function LocaleLayout({
         <main className="flex-1">{children}</main>
         <SiteFooter locale={locale} />
       </div>
-      <SearchCommand posts={searchPosts} locale={locale} />
+      <SearchCommand key={locale} locale={locale} />
     </ThemeProvider>
   );
 }

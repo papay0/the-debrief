@@ -12,7 +12,7 @@ export function ArticleCard({ post, locale, featured = false }: { post: PostMeta
   if (featured) {
     return (
       <article>
-        <Link href={localePath(locale, `/posts/${post.slug}`)} className="group block">
+        <Link prefetch={false} href={localePath(locale, `/posts/${post.slug}`)} className="group block">
           <h2 className="font-semibold font-serif text-foreground group-hover:text-foreground/60 transition-colors duration-200 text-3xl sm:text-4xl md:text-[2.75rem] leading-[1.15]">
             {post.title}
           </h2>
@@ -33,7 +33,7 @@ export function ArticleCard({ post, locale, featured = false }: { post: PostMeta
 
   return (
     <article className="border-b border-border last:border-b-0">
-      <Link href={localePath(locale, `/posts/${post.slug}`)} className="group block py-6">
+      <Link prefetch={false} href={localePath(locale, `/posts/${post.slug}`)} className="group block py-6">
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <time dateTime={post.date} className="tabular-nums">
             {format(new Date(post.date), dateFormat, dateLocale)}

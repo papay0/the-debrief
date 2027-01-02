@@ -15,7 +15,7 @@ const components = {
     if (href.startsWith("http")) {
       return <a {...props} target="_blank" rel="noopener noreferrer" />;
     }
-    return <Link {...(props as React.ComponentProps<typeof Link>)} href={href} />;
+    return <Link {...(props as React.ComponentProps<typeof Link>)} href={href} prefetch={false} />;
   },
   table: (props: React.HTMLAttributes<HTMLTableElement>) => (
     <div className="table-wrapper">

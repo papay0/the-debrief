@@ -1,39 +1,59 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase";
+import { getAnalyticsClient } from "@/lib/supabase";
+
+const ROW_LIMIT = 1000;
+const headers = { "Cache-Control": "private, no-store" };
 
 export async function GET(request: NextRequest) {
   const period = request.nextUrl.searchParams.get("period") ?? "30d";
 
-  // Calculate date filter
-  let fromDate: string | null = null;
-  if (period === "7d") {
-    fromDate = new Date(Date.now() - 7 * 86400000).toISOString();
-  } else if (period === "30d") {
-    fromDate = new Date(Date.now() - 30 * 86400000).toISOString();
+  if (!["7d", "30d", "all"].includes(period)) {
+    return NextResponse.json({ error: "Invalid period" }, { status: 400, headers });
   }
 
-  // Totals from aggregated counts table
-  const { data: counts } = await supabase
+  try {
+    const data = await loadAnalytics(period, request.signal);
+    return NextResponse.json(data, { headers });
+  } catch {
+    return NextResponse.json(
+      { error: "Analytics unavailable" },
+      { status: 503, headers }
+    );
+  }
+}
+
+async function loadAnalytics(period: string, requestSignal: AbortSignal) {
+  const supabase = getAnalyticsClient();
+  const signal = AbortSignal.any([requestSignal, AbortSignal.timeout(3000)]);
+  const totals = supabase
     .from("page_view_counts")
     .select("slug, locale, page_type, view_count")
-    .order("view_count", { ascending: false });
-
-  // Daily breakdown from raw events
-  let dailyQuery = supabase
+    .order("view_count", { ascending: false })
+    .limit(ROW_LIMIT);
+  // Prioritize recent views when the selected period exceeds the row limit.
+  let events = supabase
     .from("page_views")
-    .select("slug, locale, page_type, created_at");
-
-  if (fromDate) {
-    dailyQuery = dailyQuery.gte("created_at", fromDate);
+    .select("slug, locale, created_at")
+    .order("created_at", { ascending: false })
+    .limit(ROW_LIMIT);
+  if (period !== "all") {
+    const days = period === "7d" ? 7 : 30;
+    const from = new Date(Date.now() - days * 86400000).toISOString();
+    events = events.gte("created_at", from);
   }
 
-  const { data: rawDaily } = await dailyQuery.order("created_at", {
-    ascending: true,
-  });
+  const [{ data: counts }, { data: rawDaily }] = await Promise.all([
+    totals.abortSignal(signal).retry(false).throwOnError(),
+    events.abortSignal(signal).retry(false).throwOnError(),
+  ]);
+  if (!Array.isArray(counts) || !Array.isArray(rawDaily)) {
+    throw new Error("Missing analytics data");
+  }
+  rawDaily.reverse();
 
   // Aggregate daily counts in JS
   const dailyMap = new Map<string, number>();
-  for (const row of rawDaily ?? []) {
+  for (const row of rawDaily) {
     const day = row.created_at.slice(0, 10);
     dailyMap.set(day, (dailyMap.get(day) ?? 0) + 1);
   }
@@ -44,7 +64,7 @@ export async function GET(request: NextRequest) {
 
   // Per-article daily breakdown for the detail view
   const articleDailyMap = new Map<string, Map<string, number>>();
-  for (const row of rawDaily ?? []) {
+  for (const row of rawDaily) {
     const key = `${row.slug}::${row.locale}`;
     const day = row.created_at.slice(0, 10);
     if (!articleDailyMap.has(key)) articleDailyMap.set(key, new Map());
@@ -65,5 +85,11 @@ export async function GET(request: NextRequest) {
     }
   );
 
-  return NextResponse.json({ counts: counts ?? [], daily, articleDaily });
+  return {
+    counts,
+    daily,
+    articleDaily,
+    totalsLimited: counts.length === ROW_LIMIT,
+    dailyLimited: rawDaily.length === ROW_LIMIT,
+  };
 }
