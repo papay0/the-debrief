@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
 import { localePath, type Locale } from "@/lib/i18n"
 import { tagDirectoryTitle, tagPath } from "@/lib/tags"
@@ -13,10 +12,9 @@ export function TagFilter({ tags, activeTag, locale }: TagFilterProps) {
   return (
     <nav aria-label={locale === "fr" ? "Thèmes" : "Topics"} className="flex flex-wrap items-center gap-2">
       {tags.map((tag) => (
-        <Link
+        <a
           key={tag}
           href={tagPath(locale, tag)}
-          prefetch={false}
           aria-current={activeTag === tag ? "page" : undefined}
         >
           <Badge
@@ -25,15 +23,14 @@ export function TagFilter({ tags, activeTag, locale }: TagFilterProps) {
           >
             {tag}
           </Badge>
-        </Link>
+        </a>
       ))}
-      <Link
+      <a
         href={localePath(locale, "/tags")}
-        prefetch={false}
         className="px-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
       >
         {tagDirectoryTitle(locale)} <span aria-hidden="true">→</span>
-      </Link>
+      </a>
     </nav>
   )
 }

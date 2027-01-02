@@ -49,6 +49,7 @@ export async function generateMetadata({
       images: ["/api/og"],
     },
     alternates: {
+      canonical: locale === "fr" ? "/fr" : "/",
       languages: {
         en: SITE_URL,
         fr: `${SITE_URL}/fr`,

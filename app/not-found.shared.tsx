@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -35,12 +34,12 @@ export default function NotFound() {
                 you&apos;re covering AI news at the speed of AI.
               </p>
               <p className="text-[15px] sm:text-[16.5px]" style={{ lineHeight: 1.8 }}>
-                <Link
+                <a
                   href="/"
                   className="text-primary underline underline-offset-4 hover:text-primary/80 transition-colors"
                 >
                   Back to all stories
-                </Link>
+                </a>
               </p>
             </div>
           </article>

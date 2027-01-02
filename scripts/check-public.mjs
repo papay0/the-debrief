@@ -10,6 +10,22 @@ async function get(path, status = 200) {
   assert.equal(url.origin, origin.origin);
   const response = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(15000) });
   assert.equal(response.status, status, path);
+  if (status === 200 && path.startsWith("/search-index/")) {
+    assert.match(response.headers.get("content-type"), /application\/json/);
+    assert.equal(response.headers.get("x-robots-tag"), "noindex");
+  }
+  if (status === 200 && (path === "/" || /^\/(fr|tags|page|posts)(\/|$)/.test(path))) {
+    assert.equal(response.headers.get("x-robots-tag"), null, "Accidental noindex " + path);
+    assert.match(response.headers.get("content-type"), /text\/html/);
+    const html = await response.text();
+    const lang = /^\/fr(\/|$)/.test(path) ? "fr" : "en";
+    assert(html.includes('<html lang="' + lang + '"'), path);
+    assert(html.includes("/edition/_next/static/"), "Missing reader assets " + path);
+    assert(!html.includes("/_next/image?"), "Unexpected image optimizer request " + path);
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    assert.equal(new URL(canonical.replaceAll("&#x27;", "'")).pathname, path, "Canonical path " + path);
+    return html;
+  }
   return response.text();
 }
 
@@ -23,6 +39,10 @@ async function sources(locale) {
   }
   return result;
 }
+
+const prerender = JSON.parse(await readFile(".next/prerender-manifest.json", "utf8"));
+assert(!Object.keys(prerender.routes).some(path => /^\/(en|fr|search-index)(\/|$)/.test(path)),
+  "Reader pages must be static files outside the backend prerender cache");
 
 const en = await sources("en");
 const locales = { en, fr: new Map([...en, ...await sources("fr")]) };

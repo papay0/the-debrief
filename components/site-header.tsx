@@ -1,4 +1,3 @@
-import Link from "next/link"
 import Image from "next/image"
 import { Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -11,7 +10,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   return (
     <header className="sticky top-0 z-40 bg-background/95 backdrop-blur-sm border-b">
       <div className="mx-auto max-w-2xl flex h-14 items-center justify-between px-4 sm:px-6">
-        <Link prefetch={false} href={localePath(locale, "/")} className="flex items-center gap-2 shrink-0">
+        <a href={localePath(locale, "/")} className="flex items-center gap-2 shrink-0">
           <Image
             src="/logo-td.svg"
             alt="The Debrief"
@@ -20,7 +19,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             className="rounded"
           />
           <TypewriterTitle />
-        </Link>
+        </a>
         <div className="flex items-center gap-0.5 shrink-0">
           <Button
             variant="ghost"

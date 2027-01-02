@@ -4,7 +4,7 @@
 
 **AI news, explained simply.**
 
-[thedebrief.ai](https://thedebrief.ai)
+[the-debrief.ai](https://the-debrief.ai)
 
 </div>
 
@@ -36,6 +36,19 @@ We take the biggest stories in AI and break them down — clearly, honestly, wit
 
 Open source. No ads. No fluff.
 
-**[Read the latest &rarr;](https://thedebrief.ai)**
+**[Read the latest &rarr;](https://the-debrief.ai)**
 
 </div>
+
+## Development and publishing
+
+Use Node.js 22+ and `npm ci`. Start the whole site with `npm run dev`. Keep editing posts in `content/posts/{en,fr}`. Publishing a change requires a deployment.
+
+Run **`npm run build`** for production, including on Vercel. It generates responsive article images and runs Next.js twice.
+
+1. Routes ending in `.reader.tsx` or `.reader.ts` export both languages. The build stages HTML, hashed browser assets and search JSON in `public/edition/`. Public navigation uses ordinary anchors because only HTML is deployed for each page. Avoid adding `next/link` or router navigation to these pages.
+2. The normal Next.js build serves the static files through the public URL rewrites in `next.config.ts`. It keeps the admin screens, API routes, sitemap, robots and icon. The root layout and error page use `.shared.tsx` to participate in both builds.
+
+Never commit the generated directories. Only hashed assets get long-lived browser caching. Keep the HTML and search index URLs revalidating so new deployments appear without clearing a browser cache.
+
+Start the production build with `npm start -- -H localhost`, then run `npm run check:public` from a second terminal. The test only runs against localhost. It walks the entire archive and checks pagination, search, topic counts, canonical paths, locale aliases, missing pages, sitemap and admin screens. Use a case-sensitive filesystem for production builds and tests because some published topic names differ only by case.

@@ -1,14 +1,15 @@
 "use client";
 
-import Image from "next/image";
 import { useState, useEffect, useCallback, useRef } from "react";
+import { ArticleImage, type ArticleImageAsset } from "./article-image";
 
 interface ImageGridProps {
   images: string[];
+  assets?: (ArticleImageAsset | undefined)[];
   cols?: 2 | 3;
 }
 
-export function ImageGrid({ images, cols = 2 }: ImageGridProps) {
+export function ImageGrid({ images, assets, cols = 2 }: ImageGridProps) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const thumbnailsRef = useRef<HTMLDivElement>(null);
@@ -16,6 +17,9 @@ export function ImageGrid({ images, cols = 2 }: ImageGridProps) {
   const gridClass = cols === 3
     ? "grid grid-cols-2 md:grid-cols-3 gap-4 my-8"
     : "grid grid-cols-2 gap-4 my-8";
+  const gridSizes = cols === 3
+    ? "(min-width: 768px) 197px, (min-width: 672px) 304px, 46vw"
+    : "(min-width: 672px) 304px, 46vw";
 
   const openLightbox = (index: number) => {
     setIsLoading(true);
@@ -88,11 +92,11 @@ export function ImageGrid({ images, cols = 2 }: ImageGridProps) {
     <>
       <div className={gridClass}>
         {images.map((src, i) => (
-          <Image
+          <ArticleImage
             key={i}
             src={src}
-            width={800}
-            height={600}
+            asset={assets?.[i]}
+            sizes={gridSizes}
             className="rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
             alt=""
             onClick={() => openLightbox(i)}
@@ -142,15 +146,16 @@ export function ImageGrid({ images, cols = 2 }: ImageGridProps) {
               )}
 
               {/* Actual image */}
-              <Image
+              <ArticleImage
                 key={selectedIndex}
                 src={images[selectedIndex]}
-                width={1200}
-                height={900}
+                width={assets?.[selectedIndex]?.width}
+                height={assets?.[selectedIndex]?.height}
                 className={`max-w-full max-h-[70vh] object-contain transition-opacity duration-300 ${isLoading ? 'opacity-0' : 'opacity-100'}`}
                 alt=""
-                priority
+                loading="eager"
                 onLoad={() => setIsLoading(false)}
+                onError={() => setIsLoading(false)}
               />
             </div>
 
@@ -190,10 +195,10 @@ export function ImageGrid({ images, cols = 2 }: ImageGridProps) {
                       : 'opacity-50 hover:opacity-80'
                   }`}
                 >
-                  <Image
+                  <ArticleImage
                     src={src}
-                    width={80}
-                    height={60}
+                    asset={assets?.[i]}
+                    sizes="80px"
                     className="w-16 h-12 md:w-20 md:h-15 object-cover"
                     alt=""
                   />

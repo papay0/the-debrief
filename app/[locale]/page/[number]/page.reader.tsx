@@ -13,7 +13,7 @@ export function generateStaticParams({ params }: { params: { locale: string } })
   return Array.from({ length: Math.max(0, pages - 1) }, (_, index) => ({ number: String(index + 2) }))
 }
 
-type Props = PageProps<"/[locale]/page/[number]">
+type Props = { params: Promise<{ locale: string; number: string }> }
 
 export async function generateMetadata({ params }: Props) {
   const { locale, number } = await params

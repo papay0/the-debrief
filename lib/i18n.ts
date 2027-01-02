@@ -122,7 +122,7 @@ export function t(locale: Locale, key: string, params?: Record<string, string>):
 
 export function localePath(locale: Locale, path: string): string {
   if (locale === defaultLocale) return path;
-  return `/${locale}${path}`;
+  return path === "/" ? `/${locale}` : `/${locale}${path}`;
 }
 
 export function isValidLocale(value: string): value is Locale {

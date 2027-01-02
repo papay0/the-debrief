@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { Search, X, ArrowRight } from "lucide-react";
 import { localePath, t, type Locale } from "@/lib/i18n";
 import type { PostMetadata } from "@/lib/posts";
@@ -52,7 +51,6 @@ export function SearchCommand({ locale }: { locale: Locale }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const listId = useId();
-  const router = useRouter();
   const strings = translations[locale];
   const title = t(locale, "search.title");
 
@@ -134,7 +132,7 @@ export function SearchCommand({ locale }: { locale: Locale }) {
 
   const handleSelect = (slug: string) => {
     handleClose();
-    router.push(localePath(locale, `/posts/${slug}`));
+    window.location.assign(localePath(locale, `/posts/${slug}`));
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {

@@ -2,7 +2,6 @@
 
 import { useState, useEffect, ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { Lock } from "lucide-react";
 
 const SESSION_KEY = "admin-authenticated";
@@ -59,7 +58,7 @@ function AuthGate({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-background text-foreground flex items-center justify-center">
       <div className="w-full max-w-sm px-4">
         <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-2 mb-6">
+          <a href="/" className="inline-flex items-center gap-2 mb-6">
             <Image
               src="/logo-td.svg"
               alt="The Debrief"
@@ -70,7 +69,7 @@ function AuthGate({ children }: { children: ReactNode }) {
             <span className="font-serif font-semibold text-sm tracking-tight">
               The Debrief
             </span>
-          </Link>
+          </a>
           <div className="flex items-center justify-center gap-2 mb-2">
             <Lock className="w-4 h-4 text-muted-foreground" />
             <span className="text-xs font-medium tracking-[0.15em] uppercase text-muted-foreground">

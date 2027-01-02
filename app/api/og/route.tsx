@@ -148,6 +148,10 @@ export async function GET(request: Request) {
       {
         width: 1200,
         height: 630,
+        headers: {
+          "Cache-Control": "public, max-age=3600",
+          "Vercel-CDN-Cache-Control": "public, max-age=604800",
+        },
       }
     );
   } catch (e) {

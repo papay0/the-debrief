@@ -8,7 +8,7 @@ export default function AdminPage() {
       {/* Site header */}
       <header className="sticky top-0 z-40 bg-background/95 backdrop-blur-sm border-b">
         <div className="mx-auto max-w-2xl flex h-14 items-center justify-between px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-2 shrink-0">
+          <a href="/" className="flex items-center gap-2 shrink-0">
             <Image
               src="/logo-td.svg"
               alt="The Debrief"
@@ -19,7 +19,7 @@ export default function AdminPage() {
             <span className="font-serif font-semibold text-sm tracking-tight">
               The Debrief
             </span>
-          </Link>
+          </a>
           <span className="text-xs font-medium tracking-[0.15em] uppercase text-muted-foreground">
             Admin
           </span>

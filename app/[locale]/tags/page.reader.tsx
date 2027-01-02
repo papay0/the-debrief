@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageViewTracker } from "@/components/page-view-tracker";
 import { isValidLocale, localePath, t } from "@/lib/i18n";
@@ -31,22 +30,20 @@ export default async function TagDirectory({ params }: Props) {
   return (
     <div className="mx-auto max-w-2xl px-4 pt-8 pb-16 sm:px-6 sm:pt-14 sm:pb-20">
       <PageViewTracker slug="_directory" pageType="tag" locale={locale} />
-      <Link
+      <a
         href={localePath(locale, "/")}
-        prefetch={false}
         className="text-sm text-muted-foreground hover:text-foreground"
       >
         <span aria-hidden="true">←</span> {t(locale, "posts.back")}
-      </Link>
+      </a>
       <h1 className="mt-4 mb-8 font-serif text-3xl font-semibold sm:text-4xl">
         {tagDirectoryTitle(locale)}
       </h1>
       <ul className="gap-x-8 sm:columns-2">
         {tags.map(([tag, count]) => (
           <li key={tag} className="break-inside-avoid border-b border-border">
-            <Link
+            <a
               href={tagPath(locale, tag)}
-              prefetch={false}
               className="flex items-baseline justify-between gap-3 py-3 hover:text-primary"
             >
               <span>{tag}</span>
@@ -54,7 +51,7 @@ export default async function TagDirectory({ params }: Props) {
                 {count}
                 <span className="sr-only"> {t(locale, count === 1 ? "tags.article" : "tags.articles")}</span>
               </span>
-            </Link>
+            </a>
           </li>
         ))}
       </ul>

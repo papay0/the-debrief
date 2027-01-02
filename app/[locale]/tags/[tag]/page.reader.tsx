@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleList } from "@/components/article-list";
 import { PageViewTracker } from "@/components/page-view-tracker";
 import { TagFilter } from "@/components/tag-filter";
-import { isValidLocale, localePath, t } from "@/lib/i18n";
+import { isValidLocale, localePath, locales, t } from "@/lib/i18n";
 import { getAllPosts, getAllTags } from "@/lib/posts";
 import { highlightedTags, tagPath } from "@/lib/tags";
 
@@ -29,7 +28,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t(locale, "tags.postsTagged", { tag }),
     description: t(locale, "tags.postsTaggedDesc", { tag }),
-    alternates: { canonical: tagPath(locale, tag) },
+    alternates: {
+      canonical: tagPath(locale, tag),
+      languages: Object.fromEntries(
+        locales.filter((l) => getAllTags(false, l).includes(tag)).map((l) => [l, tagPath(l, tag)])
+      ),
+    },
   };
 }
 
@@ -51,13 +55,12 @@ export default async function TagPage({ params }: Props) {
           </span>
         </div>
         <ArticleList posts={posts} locale={locale} />
-        <Link
+        <a
           href={localePath(locale, "/")}
-          prefetch={false}
           className="mt-6 inline-block text-sm text-muted-foreground hover:text-foreground"
         >
           <span aria-hidden="true">←</span> {t(locale, "posts.back")}
-        </Link>
+        </a>
       </div>
     </>
   );

@@ -1,7 +1,34 @@
+import { existsSync, readFileSync } from "node:fs";
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  // Route public paths at the CDN. No middleware invocation per request.
+const dev = process.env.NODE_ENV === "development";
+const reader = ["reader.tsx", "reader.ts"];
+const shared = ["shared.tsx"];
+const manifest = "public/article-images/manifest.json";
+const env = { ARTICLE_IMAGES: existsSync(manifest) ? readFileSync(manifest, "utf8") : "{}" };
+const immutable = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
+const noindex = [{ key: "X-Robots-Tag", value: "noindex" }];
+
+// The reader exports HTML. The normal Next build owns admin, APIs, metadata
+// and CDN routing. In development one server renders both sets of pages.
+const nextConfig: NextConfig = process.env.READER_BUILD === "1" ? {
+  env,
+  output: "export",
+  assetPrefix: "/edition",
+  pageExtensions: [...shared, ...reader],
+  images: { unoptimized: true },
+} : {
+  env,
+  pageExtensions: [...shared, ...(dev ? reader : []), "tsx", "ts"],
+  async headers() {
+    return [
+      { source: "/edition/_next/static/:path*", headers: immutable },
+      { source: "/article-images/:name.webp", headers: immutable },
+      { source: "/edition/:path*", headers: noindex },
+      { source: "/search-index/:path*", headers: noindex },
+      { source: "/admin/:path*", headers: noindex },
+    ];
+  },
   async redirects() {
     return [
       { source: "/en", destination: "/", permanent: false },
@@ -9,12 +36,16 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
+    const routes = ["", "/posts/:slug", "/tags", "/tags/:tag", "/page/:number"];
+    if (dev) {
+      return routes.map((path) => ({ source: path || "/", destination: "/en" + path }));
+    }
     return [
-      { source: "/", destination: "/en" },
-      { source: "/posts/:slug", destination: "/en/posts/:slug" },
-      { source: "/tags", destination: "/en/tags" },
-      { source: "/tags/:tag", destination: "/en/tags/:tag" },
-      { source: "/page/:number", destination: "/en/page/:number" },
+      ...routes.flatMap((path) => [
+        { source: path || "/", destination: "/edition/en" + path + ".html" },
+        { source: "/fr" + path, destination: "/edition/fr" + path + ".html" },
+      ]),
+      { source: "/search-index/:locale(en|fr)", destination: "/edition/search-index/:locale.json" },
     ];
   },
   serverExternalPackages: [

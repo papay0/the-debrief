@@ -7,7 +7,7 @@ export default function AnalyticsPage() {
     <div className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-40 bg-background/95 backdrop-blur-sm border-b">
         <div className="mx-auto max-w-6xl flex h-14 items-center justify-between px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-2 shrink-0">
+          <a href="/" className="flex items-center gap-2 shrink-0">
             <Image
               src="/logo-td.svg"
               alt="The Debrief"
@@ -18,7 +18,7 @@ export default function AnalyticsPage() {
             <span className="font-serif font-semibold text-sm tracking-tight">
               The Debrief
             </span>
-          </Link>
+          </a>
           <nav className="flex items-center gap-1 text-xs text-muted-foreground">
             <Link
               href="/admin"

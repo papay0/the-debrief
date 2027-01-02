@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -35,12 +34,12 @@ export default function NotFound() {
           Let&apos;s get you back to the latest AI news.
         </p>
 
-        <Link href="/">
+        <a href="/">
           <Button variant="outline" size="lg" className="gap-2">
             <ArrowLeft className="h-4 w-4" />
             Back to homepage
           </Button>
-        </Link>
+        </a>
       </div>
     </div>
   );

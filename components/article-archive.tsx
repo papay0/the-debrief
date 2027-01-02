@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 import { notFound } from "next/navigation"
 import { ArticleList } from "@/components/article-list"
@@ -23,19 +22,19 @@ export function ArticleArchive({ locale, page }: { locale: Locale; page: number 
         <ArticleList posts={posts.slice(start, start + PAGE_SIZE)} locale={locale} showFeatured={page === 1} />
         <nav className="mt-8 flex items-center justify-between gap-3 text-sm font-medium" aria-label="Archives">
           {page > 1 && (
-            <Link prefetch={false} rel="prev" href={archivePath(locale, page - 1)}
+            <a rel="prev" href={archivePath(locale, page - 1)}
               className="flex items-center gap-1 hover:underline">
               <ArrowLeft className="size-4" aria-hidden />{fr ? "Plus récents" : "Newer"}
-            </Link>
+            </a>
           )}
-          <Link prefetch={false} href={localePath(locale, "/tags")} className="text-muted-foreground hover:underline">
+          <a href={localePath(locale, "/tags")} className="text-muted-foreground hover:underline">
             {tagDirectoryTitle(locale)}
-          </Link>
+          </a>
           {page < pages && (
-            <Link prefetch={false} rel="next" href={archivePath(locale, page + 1)}
+            <a rel="next" href={archivePath(locale, page + 1)}
               className="flex items-center gap-1 hover:underline">
               {fr ? "Plus anciens" : "Older"}<ArrowRight className="size-4" aria-hidden />
-            </Link>
+            </a>
           )}
         </nav>
       </div>

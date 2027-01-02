@@ -48,3 +48,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Generated static reader and responsive image variants
+/public/edition/
+/public/article-images/
